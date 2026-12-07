@@ -638,7 +638,7 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
       <label>Full name<input id="fname" name="name" autocomplete="name" required></label>
       <label>Email<input id="femail" name="email" type="email" autocomplete="email" required></label>
       <label>Client type<select id="ftype" name="type"><option>Individual</option><option>Family office</option><option>Company treasury</option><option>Other</option></select></label>
-      <label>Amount to invest<select id="famt" name="amount"><option>Under $25,000</option><option>$25,000 to $250,000</option><option>$250,000 to $1m</option><option>Over $1m</option></select></label>
+      <label>Amount to invest<select id="famt" name="amount"><option>$1,000 to $25,000</option><option>$25,000 to $250,000</option><option>$250,000 to $1m</option><option>Over $1m</option></select></label>
       <label class="full">What would you like to discuss?<textarea id="fmsg" name="msg"></textarea></label>
       <label class="chk full"><input type="checkbox" id="frisk" required><span>I understand crypto assets are high-risk and I could lose all the money I invest.</span></label>
       <p class="small full">We use your details only to reply to you and arrange the call. See our <a href="#privacy-policy">privacy policy</a>.</p>
@@ -964,9 +964,9 @@ const assets=[
   {k:"usd",n:"Stablecoins and cash",c:"var(--a4)"}
 ];
 const strategies=[
-  {n:"Preserve",risk:"Lower volatility",w:{btc:40,eth:15,alt:0,usd:45},min:"$25,000",reb:"Quarterly",pts:["Bitcoin-led core with a large cash buffer","Stablecoins held in fully reserved, audited issuers only","For first-time crypto investors"]},
-  {n:"Balance",risk:"Moderate volatility",w:{btc:50,eth:25,alt:10,usd:15},min:"$25,000",reb:"Monthly",pts:["Our most chosen strategy","Adds a basket of the ten largest assets by market value","Rebalanced when any weight drifts 5 points"]},
-  {n:"Growth",risk:"Highest volatility",w:{btc:45,eth:30,alt:22,usd:3},min:"$100,000",reb:"Monthly",pts:["Fully invested with a small cash reserve","Widest exposure, largest swings","For clients with a long horizon"]}
+  {n:"Preserve",risk:"Lower volatility",w:{btc:40,eth:15,alt:0,usd:45},min:"$1,000",reb:"Quarterly",pts:["Bitcoin-led core with a large cash buffer","Stablecoins held in fully reserved, audited issuers only","For first-time crypto investors"]},
+  {n:"Balance",risk:"Moderate volatility",w:{btc:50,eth:25,alt:10,usd:15},min:"$5,000",reb:"Monthly",pts:["Our most chosen strategy","Adds a basket of the ten largest assets by market value","Rebalanced when any weight drifts 5 points"]},
+  {n:"Growth",risk:"Highest volatility",w:{btc:45,eth:30,alt:22,usd:3},min:"$20,000",reb:"Monthly",pts:["Fully invested with a small cash reserve","Widest exposure, largest swings","For clients with a long horizon"]}
 ];
 const steps=[
   {t:"Intro call",d:"We learn your goals, horizon and tax position, and say plainly if crypto is not right for you.",i:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'},
@@ -982,7 +982,7 @@ const sec=[
   {t:"Independent audits",d:"Annual security and controls audits by an outside firm; reports shared with clients on request."}
 ];
 const fees=[
-  ["$25,000 to $250,000","1.50%","$3,750","All strategies, monthly report, quarterly review call"],
+  ["$1,000 to $250,000","1.50%","$3,750","All strategies, monthly report, quarterly review call"],
   ["$250,000 to $1m","1.20%","$3,000","Plus a named adviser and tax lot reporting"],
   ["Over $1m","0.90%","$2,250","Plus custom strategy limits and entity accounts"]
 ];
