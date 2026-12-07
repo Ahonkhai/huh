@@ -176,6 +176,13 @@ input[aria-invalid=true]{border-color:var(--dn)}
           <label>Password<div class="pw"><input type="password" id="up-pw" autocomplete="new-password" required><button type="button" data-show="up-pw">Show</button></div>
             <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="mhint" id="mh">At least 12 characters, with a number and a symbol.</span></label>
           <label class="chk"><input type="checkbox" id="up-t" required><span>I agree to the <a href="index.html#terms">terms of use</a> and have read the <a href="index.html#privacy-policy">privacy policy</a>.</span></label>
+          <label>Security check
+            <div style="display:flex;gap:10px;align-items:center">
+              <canvas id="cap" width="170" height="52" role="img" aria-label="Captcha image" style="border-radius:10px;border:1px solid var(--edge);background:var(--bg);flex:none"></canvas>
+              <button type="button" class="linkbtn" id="cap-new" aria-label="Get a new code">New code</button>
+            </div>
+            <input id="up-cap" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="Type the characters above" required>
+          </label>
           <p class="err" id="up-err" aria-live="polite"></p>
           <button class="btn pri" type="submit">Create account</button>
           <p class="note">Already a client? <button class="linkbtn" type="button" data-tab="in">Sign in</button></p>
@@ -212,14 +219,17 @@ const fail=(el,msg,box)=>{el.setAttribute('aria-invalid','true');$(box).textCont
 const clear=f=>{for(const i of f.querySelectorAll('[aria-invalid]'))i.removeAttribute('aria-invalid')};
 
 /* Test account only: no real sign-in exists yet. */
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const getAcc=()=>{try{return JSON.parse(localStorage.getItem('hailden-accounts')||'{}')}catch(x){return{}}};
 const TEST='4d1139f36681a4f1ff593109ce822eb00531d917ee5d355fcac20cffbf7a7338';
 function signIn(who){try{(document.getElementById('keep').checked?localStorage:sessionStorage).setItem('hailden-session',who)}catch(x){}}
 $('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').textContent='';
   if(!okEmail($('in-email').value))return fail($('in-email'),'Enter the email address you signed up with.','in-err');
   if(!$('in-pw').value)return fail($('in-pw'),'Enter your password.','in-err');
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
-  let ok=false;try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('in-email').value.trim().toLowerCase()+':'+$('in-pw').value));
-    ok=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===TEST}catch(x){}
+  let ok=false,acc=null;try{const em=$('in-email').value.trim().toLowerCase(),h=await sha(em+':'+$('in-pw').value);
+    ok=h===TEST;acc=getAcc()[em];if(acc&&acc.h===h){ok=true;try{localStorage.setItem('hailden-profile',JSON.stringify(acc.p))}catch(x){}}else acc=null;
+    if(ok&&!acc)try{localStorage.removeItem('hailden-profile')}catch(x){}}catch(x){}
   btn.disabled=false;$('in-pw').value='';
   if(!ok)return fail($('in-pw'),'Email or password is incorrect.','in-err');
   signIn('test');location.href='dashboard.html'};
@@ -235,17 +245,30 @@ $('f-forgot').onsubmit=e=>{e.preventDefault();clear(e.target);$('fg-err').textCo
   if(!okEmail($('fg-email').value))return fail($('fg-email'),'Enter a valid email address.','fg-err');
   $('sent-to').textContent=$('fg-email').value;show('s-sent')};
 
+let capText='';
+function newCap(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';capText='';const rr=n=>Math.floor(Math.random()*n);for(let i=0;i<5;i++)capText+=A[rr(A.length)];
+  const c=$('cap'),x=c.getContext('2d'),ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#fff',sky=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim()||'#8cf';
+  x.clearRect(0,0,c.width,c.height);
+  for(let i=0;i<7;i++){x.strokeStyle=sky;x.globalAlpha=.55;x.lineWidth=1.5;x.beginPath();x.moveTo(rr(170),rr(52));x.bezierCurveTo(rr(170),rr(52),rr(170),rr(52),rr(170),rr(52));x.stroke()}
+  x.globalAlpha=1;x.fillStyle=ink;x.textBaseline='middle';
+  [...capText].forEach((ch,i)=>{x.save();x.font='bold '+(26+rr(8))+'px sans-serif';x.translate(16+i*30,26+rr(10)-5);x.rotate((rr(50)-25)*Math.PI/180);x.fillText(ch,0,0);x.restore()});
+  for(let i=0;i<40;i++){x.fillStyle=sky;x.globalAlpha=.6;x.fillRect(rr(170),rr(52),2,2)}x.globalAlpha=1;$('up-cap').value=''}
+$('cap-new').onclick=newCap;newCap();
 const bars=[...document.querySelectorAll('.meter i')];
 $('up-pw').addEventListener('input',()=>{const v=$('up-pw').value;let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/\d/.test(v)&&/[a-z]/i.test(v))s++;if(/[^a-z0-9]/i.test(v))s++;
   const c=['var(--dn)','var(--dn)','var(--sky)','var(--up)','var(--up)'][s];bars.forEach((b,i)=>b.style.background=i<s?c:'');
   $('mh').textContent=v?['Too short','Weak','Fair: add a number and a symbol','Good','Strong'][s]:'At least 12 characters, with a number and a symbol.'});
-$('f-up').onsubmit=e=>{e.preventDefault();clear(e.target);$('up-err').textContent='';
+$('f-up').onsubmit=async e=>{e.preventDefault();clear(e.target);$('up-err').textContent='';
   if(!$('up-fn').value.trim())return fail($('up-fn'),'Enter your first name.','up-err');
   if(!$('up-ln').value.trim())return fail($('up-ln'),'Enter your last name.','up-err');
   if(!okEmail($('up-email').value))return fail($('up-email'),'Enter a valid email address.','up-err');
   if(!$('up-c').value)return fail($('up-c'),'Choose your country of residence.','up-err');
   const p=$('up-pw').value;if(p.length<12||!/\d/.test(p)||!/[^a-z0-9]/i.test(p))return fail($('up-pw'),'Use at least 12 characters, including a number and a symbol.','up-err');
   if(!$('up-t').checked)return fail($('up-t'),'Please agree to the terms to continue.','up-err');
+  if($('up-cap').value.trim().toUpperCase()!==capText){newCap();return fail($('up-cap'),'The characters did not match. Try the new code.','up-err')}
+  const em=$('up-email').value.trim().toLowerCase();
+  try{const a=getAcc(),prof={fn:$('up-fn').value.trim(),ln:$('up-ln').value.trim(),em:$('up-email').value.trim()};
+    a[em]={h:await sha(em+':'+p),p:prof};localStorage.setItem('hailden-accounts',JSON.stringify(a));localStorage.setItem('hailden-profile',JSON.stringify(prof))}catch(x){}
   $('up-pw').value='';$('ver-to').textContent=$('up-email').value;show('s-verify')};
 $('resend').onclick=()=>{$('resend').textContent='Sent';setTimeout(()=>$('resend').textContent='Send again',2500)};
 
