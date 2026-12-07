@@ -462,7 +462,6 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
 </nav>
 
 <main class="view" id="v-home">
-<div class="tick" id="tick" aria-label="Live crypto prices"><div class="msg" id="tick-msg">Loading live prices…</div></div>
 <header class="band hero" id="top">
   <div class="hbg" aria-hidden="true"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="" decoding="async" fetchpriority="high" onload="var e=this.closest('.hbg');requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('ok')})})"></picture></div>
   <canvas id="net" aria-hidden="true"></canvas>
@@ -1199,7 +1198,7 @@ f.addEventListener('submit',e=>{
       return '<tr class="'+fl+'"><td><span class="coin">'+logo(c,34)+'<span>'+esc(c.name)+'<small>'+esc(String(c.symbol||'').toUpperCase())+'</small></span></span></td><td class="n">'+usd(c.current_price)+'</td><td class="n">'+pct(c.price_change_percentage_24h)+'</td><td class="n hide-m">'+spark(c.sparkline_in_7d&&c.sparkline_in_7d.price)+'</td><td class="n hide-s">'+cap(c.market_cap)+'</td></tr>'}).join('');
     for(const c of data)last[c.id]=c.current_price;
     const items=data.map(c=>'<span class="it">'+logo(c,22)+'<b>'+esc(String(c.symbol||'').toUpperCase())+'</b>'+usd(c.current_price)+' '+pct(c.price_change_percentage_24h)+'</span>').join('');
-    tick.innerHTML='<div class="rail">'+items+items+'</div>';
+    if(tick)tick.innerHTML='<div class="rail">'+items+items+'</div>';
     fallback(rows,data);fallback(tick,data);
     live.classList.remove('off');
     stat.textContent='Live · updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -1209,7 +1208,7 @@ f.addEventListener('submit',e=>{
     if(!Object.keys(last).length){
       rows.innerHTML='<tr><td colspan="5"><div class="merr"><b>Live prices could not be loaded.</b><span class="mute">The price service may be busy or blocked on this network. The site will try again shortly.</span><button class="btn sec" type="button" id="mretry">Try again</button></div></td></tr>';
       document.getElementById('mretry').addEventListener('click',load);
-      tick.innerHTML='<div class="msg">Live prices are unavailable right now.</div>'}};
+      if(tick)tick.innerHTML='<div class="msg">Live prices are unavailable right now.</div>'}};
   async function load(){
     clearTimeout(timer);
     try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
