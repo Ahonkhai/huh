@@ -673,6 +673,11 @@ $('menu').innerHTML=nav.map(link).join('');
 $('tabbar').innerHTML=nav.slice(0,4).map(link).join('')+'<a href="#" id="morebtn" data-p="more">'+svg('dots')+'More</a>';
 $('moremenu').innerHTML=nav.slice(4).map(link).join('')+'<button class="out" type="button" data-logout>'+svg('lo')+'Log out</button>';
 const titles={deposit:['Deposit','Add money to your account'],withdraw:['Withdraw','Take money out to a verified account'],transactions:['Transactions','Every deposit, withdrawal, trade and fee'],referrals:['Referrals','Invite people you know'],support:['Support','Get help from our team'],profile:['Profile','Your details, security and preferences']};
+/* account: each user has an id; the test account keeps the example data, every new account starts at zero */
+const SID=(()=>{try{return sessionStorage.getItem('hailden-session')||localStorage.getItem('hailden-session')}catch(e){return null}})();
+const ACC=(()=>{try{return Object.values(JSON.parse(localStorage.getItem('hailden-accounts')||'{}')).find(a=>a.id===SID)||null}catch(e){return null}})();
+if(SID!=='test'&&!ACC)location.replace('login.html');
+const ZERO=SID!=='test',ACCID=ZERO&&ACC?ACC.id:'HD-204817';
 /* profile: saved in this browser so changes show everywhere */
 const PDEF={fn:'Alex',ln:'Morgan',em:'alex.morgan@example.com',ph:'+1 (000) 000-0000',ad:'Address on file'};
 let P={...PDEF};try{Object.assign(P,JSON.parse(localStorage.getItem('hailden-profile')||'{}'))}catch(e){}
@@ -681,7 +686,7 @@ function go(){let p=location.hash.slice(1);if(!$('p-'+p))p='dashboard';
  for(const s of document.querySelectorAll('.pg'))s.hidden=s.id!=='p-'+p;
  for(const a of document.querySelectorAll('[data-p]'))a.toggleAttribute('aria-current',a.dataset.p===p||(a.dataset.p==='more'&&nav.slice(4).some(n=>n[0]===p)));
  $('hello').textContent=p==='dashboard'?hello():titles[p][0];
- $('sub').innerHTML=p==='dashboard'?'Balance strategy · Account HD-<span class="num">204817</span>':titles[p][1];
+ $('sub').innerHTML=p==='dashboard'?'Balance strategy · Account <span class="num">'+ACCID+'</span>':titles[p][1];
  $('more').hidden=true;document.title=(p==='dashboard'?'Dashboard':titles[p][0])+' · Hailden';
  if(p==='dashboard'){requestAnimationFrame(draw);intro()}scrollTo(0,0)}
 addEventListener('hashchange',go);
@@ -698,15 +703,16 @@ const H=[
 const fr=x=>x-Math.floor(x),rd=k=>k===ELAPSED?.03+.04*fr(Math.sin((k+3)*39.346)*43758.5453):.04+.01*fr(Math.sin((k+1)*12.9898)*43758.5453);
 const ELAPSED=Math.max(0,Math.floor((Date.now()-Date.UTC(2026,11,7))/864e5));
 let G=1;for(let k=1;k<=ELAPSED;k++)G*=1+rd(k);
-H.forEach((a,i)=>{if(a.s==='USD')a.q*=G;else a.p*=G;a.ch=3+4*fr(Math.sin((i+1)*78.233+ELAPSED*3.1)*43758.5453)});
+if(!ZERO)H.forEach((a,i)=>{if(a.s==='USD')a.q*=G;else a.p*=G;a.ch=3+4*fr(Math.sin((i+1)*78.233+ELAPSED*3.1)*43758.5453)});
+if(ZERO)H.forEach(a=>{a.q=a.s==='USD'?(ACC&&ACC.bal||0):0;a.ch=0});
 H.forEach(a=>a.v=a.q*a.p);
-const total=H.reduce((s,a)=>s+a.v,0);H.forEach(a=>a.w=a.v/total*100);
+const total=H.reduce((s,a)=>s+a.v,0);H.forEach(a=>a.w=total?a.v/total*100:0);
 
 /* history: seeded walk ending at total */
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const days=1000,raw=[1];for(let i=1;i<days;i++)raw.push(raw[i-1]*(1+(rnd()-.47)*.034));
 const scale=total/raw[days-1],hist=raw.map(v=>v*scale);
-{const t=ELAPSED+1,m=days-1-t,old=hist[m];hist[days-1]=total;
+if(ZERO)hist.fill(total);else{const t=ELAPSED+1,m=days-1-t,old=hist[m];hist[days-1]=total;
  for(let j=1;j<=t;j++)hist[days-1-j]=hist[days-j]/(1+rd(ELAPSED-j+1));
  for(let i=0;i<m;i++)hist[i]*=hist[m]/old}
 const end=new Date();const dateAt=i=>{const d=new Date(end);d.setDate(d.getDate()-(days-1-i));return d};
@@ -718,20 +724,20 @@ const timeAt=i=>new Date(Date.now()-(STEPS-i)*15*60000);
 const fmtT=d=>(d.getDate()===new Date().getDate()?'Today ':'Yesterday ')+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 
 $('bal').textContent=usd(total);
-const dep=40000;$('gain').textContent='+'+usd(total-dep);$('gainp').textContent='+'+((total/dep-1)*100).toFixed(1)+'% on money deposited';
+const dep=ZERO?0:40000;
 $('avail').textContent=usd(total);
 
 const MULT={'1D':1,'1M':2,'3M':1.5,'1Y':1.2,'ALL':1},BOOST=1.15;
 let liveTotal=total,range='1Y',animNext=true,lastW=0;
-const adj=(total-hist[0])*(BOOST-1);
+const adj=ZERO?0:(total-hist[0])*(BOOST-1);
 
-function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent='+'+((v/dep-1)*100).toFixed(1)+'% on money deposited'}
+function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent=dep?'+'+((v/dep-1)*100).toFixed(1)+'% on money deposited':'No deposits yet'}
 function draw(){
   const day=range==='1D',n=day?D1.length:R[range],raw0=day?D1:hist.slice(-n),m=MULT[range]*BOOST,pts=raw0.map(v=>raw0[n-1]+adj+(v-raw0[n-1])*m),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
   const an=animNext&&!RM;animNext=false;
   const lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
   const PW=W-62,X=i=>i/(n-1)*PW,Y=v=>Ht-(v-y0)/(y1-y0)*Ht;
-  const first=pts[0],last=pts[n-1],d=last-first,pc=d/first*100,neg=d<0;
+  const first=pts[0],last=pts[n-1],d=last-first,pc=first?d/first*100:0,neg=d<0;
   showBal(liveTotal);
   $('chg').classList.toggle('neg',neg);$('chg').classList.toggle('up',!neg);$('chg').classList.toggle('dn',neg);
   $('chgp').textContent=(neg?'':'+')+pc.toFixed(2)+'%';$('chga').textContent=(neg?'−':'+')+usd(Math.abs(d));
@@ -754,9 +760,9 @@ $('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 new ResizeObserver(()=>{if(!$('p-dashboard').hidden&&Math.abs($('cb').getBoundingClientRect().width-lastW)>1)draw()}).observe($('cb'));
 
 /* donut + legend */
-let off=0;$('dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:var(--deep)" stroke-width="6"/>'+H.map((a,i)=>{const s='<circle class="seg" cx="21" cy="21" r="15.9" fill="none" style="stroke:'+a.c+';stroke-dasharray:0 100;transition:stroke-dasharray .9s cubic-bezier(.3,0,.2,1) '+(.15+i*.15)+'s" data-d="'+(a.w-.6).toFixed(2)+' '+(100-a.w+.6).toFixed(2)+'" stroke-width="6" stroke-dashoffset="'+(-off).toFixed(2)+'" pathLength="100"/>';off+=a.w;return s}).join('');
+let off=0;$('dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:var(--deep)" stroke-width="6"/>'+H.map((a,i)=>{const s='<circle class="seg" cx="21" cy="21" r="15.9" fill="none" style="stroke:'+a.c+';'+(total?'':'display:none;')+'stroke-dasharray:0 100;transition:stroke-dasharray .9s cubic-bezier(.3,0,.2,1) '+(.15+i*.15)+'s" data-d="'+Math.max(0,a.w-.6).toFixed(2)+' '+(100-Math.max(0,a.w-.6)).toFixed(2)+'" stroke-width="6" stroke-dashoffset="'+(-off).toFixed(2)+'" pathLength="100"/>';off+=a.w;return s}).join('');
 $('leg').innerHTML=H.map(a=>'<li><i style="background:'+a.c+'"></i><span>'+a.n+'<small>Target '+a.t+'%</small></span><b class="num">'+a.w.toFixed(1)+'%</b></li>').join('');
-$('dr').textContent=Math.max(...H.map(a=>Math.abs(a.w-a.t))).toFixed(1)+' pts';
+$('dr').textContent=total?Math.max(...H.map(a=>Math.abs(a.w-a.t))).toFixed(1)+' pts':'0.0 pts';
 
 /* holdings table */
 const LOGO={
@@ -781,11 +787,13 @@ const A=[
  ['swap','Invested deposit','Bought to Balance weights over 3 days','18–20 Nov 2026','$5,000.00',''],
  ['fee','Management fee','October 2026','1 Nov 2026','−$51.40','dn']
 ];
-$('act').innerHTML=A.map(a=>'<li><span class="ai">'+svg(a[0])+'</span><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><div class="r"><b class="num '+a[5]+'">'+a[4]+'</b><small>'+a[3]+'</small></div></li>').join('');
+if(ZERO)A.length=0;
+$('act').innerHTML=A.length?A.map(a=>'<li><span class="ai">'+svg(a[0])+'</span><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><div class="r"><b class="num '+a[5]+'">'+a[4]+'</b><small>'+a[3]+'</small></div></li>').join(''):'<li class="mute" style="padding:14px 0">No activity yet. Deposits, trades and fees will show here.</li>';
 
 /* documents */
 const D=[['November 2026 statement','Holdings, trades and fees · PDF'],['October 2026 statement','Holdings, trades and fees · PDF'],['2025 tax report','Cost basis and gains · CSV'],['Investment policy: Balance','Signed March 2024 · PDF']];
-$('docs').innerHTML=D.map(d=>'<li><a href="#">'+svg('doc')+'<div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+svg('dl','ic dl')+'</a></li>').join('');
+if(ZERO)D.length=0;
+$('docs').innerHTML=D.length?D.map(d=>'<li><a href="#">'+svg('doc')+'<div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+svg('dl','ic dl')+'</a></li>').join(''):'<li class="mute" style="padding:14px 0">Statements and reports will appear here.</li>';
 
 /* withdraw */
 $('wavail').textContent=usd(total);
@@ -812,6 +820,7 @@ const TX=[
  ['1 Sep 2026','Fee','Management fee, August','−$55.91','Completed'],
  ['3 Jun 2026','Deposit','Crypto transfer, 0.05 BTC','+$3,410.00','Completed']
 ];
+if(ZERO)TX.length=0;
 let tf='all';
 function txr(){const q=$('tq').value.toLowerCase();const rows=TX.filter(r=>(tf==='all'||r[1]===tf)&&(!q||r.join(' ').toLowerCase().includes(q)));
  $('txb').innerHTML=rows.map(r=>'<tr><td class="num nowrap">'+r[0]+'</td><td><span class="badge t-'+r[1].toLowerCase()+'">'+r[1]+'</span></td><td class="hide-s mute">'+r[2]+'</td><td class="r num '+(r[3][0]==='+'?'up':r[3][0]==='−'&&r[1]!=='Fee'?'':'')+'"><b>'+r[3]+'</b></td><td class="r hide-s"><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></td></tr>').join('')||'<tr><td colspan="5" class="mute">No transactions match.</td></tr>';
@@ -819,10 +828,10 @@ function txr(){const q=$('tq').value.toLowerCase();const rows=TX.filter(r=>(tf==
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.f;for(const x of $('tf').children)x.setAttribute('aria-pressed',x===b);txr()});
 $('tq').addEventListener('input',txr);txr();
 /* referrals */
-$('refl').innerHTML=[['JS','Jordan S.','Account opened','12 Nov 2026'],['PR','Priya R.','Account opened','3 Sep 2026'],['TK','Tom K.','Invited','28 Nov 2026'],['ML','Maria L.','Invited','20 Nov 2026']].map(r=>'<li><span class="av" style="width:38px;height:38px">'+r[0]+'</span><div><b>'+r[1]+'</b><small>'+r[3]+'</small></div><span class="badge '+(r[2]==='Invited'?'':'ok2')+'">'+r[2]+'</span></li>').join('');
+$('refl').innerHTML=(ZERO?[]:[['JS','Jordan S.','Account opened','12 Nov 2026'],['PR','Priya R.','Account opened','3 Sep 2026'],['TK','Tom K.','Invited','28 Nov 2026'],['ML','Maria L.','Invited','20 Nov 2026']]).map(r=>'<li><span class="av" style="width:38px;height:38px">'+r[0]+'</span><div><b>'+r[1]+'</b><small>'+r[3]+'</small></div><span class="badge '+(r[2]==='Invited'?'':'ok2')+'">'+r[2]+'</span></li>').join('')||'<li class="mute" style="padding:14px 0">No referrals yet.</li>';
 $('rcopy').onclick=()=>{const i=$('rlink');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){}$('rcopy').textContent='Copied';setTimeout(()=>$('rcopy').textContent='Copy link',1800)};
 /* tickets */
-$('tkl').innerHTML=[['#HD-1042','Statement for October not showing','Answered','28 Nov 2026','ok2'],['#HD-0987','Adding a second bank account','Closed','2 Oct 2026','']].map(t=>'<li><div><b>'+t[1]+'</b><small>'+t[0]+' · '+t[3]+'</small></div><span class="badge '+t[4]+'">'+t[2]+'</span></li>').join('');
+$('tkl').innerHTML=(ZERO?[]:[['#HD-1042','Statement for October not showing','Answered','28 Nov 2026','ok2'],['#HD-0987','Adding a second bank account','Closed','2 Oct 2026','']]).map(t=>'<li><div><b>'+t[1]+'</b><small>'+t[0]+' · '+t[3]+'</small></div><span class="badge '+t[4]+'">'+t[2]+'</span></li>').join('')||'<li class="mute" style="padding:14px 0">No support tickets yet.</li>';
 /* intro motion: balance count-up, chart draw-in, donut sweep, daily summary */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let introDone=false;
@@ -835,7 +844,7 @@ function intro(){if(introDone)return;introDone=true;
   if(RM)document.querySelectorAll('#dn .seg').forEach(c=>c.style.transition='none');
   requestAnimationFrame(()=>requestAnimationFrame(sweep));
   let seen=null;try{seen=localStorage.getItem('hailden-daily')}catch(e){}
-  if(seen!==dayKey()||forceDaily!==null)setTimeout(()=>daily(forceDaily),RM?300:1700)}
+  if(!ZERO&&(seen!==dayKey()||forceDaily!==null))setTimeout(()=>daily(forceDaily),RM?300:1700)}
 let forceDaily=null;
 function daily(sim){
   const prev=sim==null?hist[days-2]:total/(1+sim/100),d=total-prev,pc=d/prev*100,neg=d<0,sg=v=>(v<0?'−':'+');
@@ -865,7 +874,7 @@ function tick(){if(document.hidden||$('p-dashboard').hidden||!introDone)return;
     const row=$('hold').querySelector('[data-i="'+i+'"]');const hv=row.querySelector('.hv'),hc=row.querySelector('.hc');
     hv.textContent=usd(a.v);if(Math.abs(a.v-old)>.005)flash(hv,a.v>old);
     hc.className='r num hide-s hc '+(a.ch>0?'up':a.ch<0?'dn':'mute');hc.textContent=(a.ch>0?'+':'')+a.ch.toFixed(2)+'%'});
-  const nt=H.reduce((s,a)=>s+a.v,0);H.forEach((a,i)=>{a.w=a.v/nt*100;const row=$('hold').querySelector('[data-i="'+i+'"]');row.querySelector('.wb i').style.width=a.w+'%';row.querySelector('.wbar em').textContent=a.w.toFixed(1)+'%'});
+  const nt=H.reduce((s,a)=>s+a.v,0);H.forEach((a,i)=>{a.w=nt?a.v/nt*100:0;const row=$('hold').querySelector('[data-i="'+i+'"]');row.querySelector('.wb i').style.width=a.w+'%';row.querySelector('.wbar em').textContent=a.w.toFixed(1)+'%'});
   const up=nt>liveTotal;liveTotal=nt;
   if(range==='1D'){D1[STEPS]=nt;draw()}else if(performance.now()>balReady)showBal(nt)
   else $('avail').textContent=usd(nt+adj);
@@ -982,10 +991,10 @@ df.addEventListener('submit',e=>{e.preventDefault();const err=$('derr');err.clas
   if(!(a>0)){err.textContent='Enter how much you want to deposit.';$('damt').focus();return}
   if(a<1000){err.textContent='The minimum deposit is $1,000.';$('damt').focus();return}
   dLast=a;err.textContent='';
-  $('dcd').innerHTML=[['Amount',usd(a)],['Pay to','Hailden Digital Assets (client account)'],['Account number','To add'],['Sort code / IBAN','To add'],['Reference','HD-204817',1]].map(r=>'<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="mono"':'')+'>'+r[1]+'</dd></div>').join('');
+  $('dcd').innerHTML=[['Amount',usd(a)],['Pay to','Hailden Digital Assets (client account)'],['Account number','To add'],['Sort code / IBAN','To add'],['Reference',ACCID,1]].map(r=>'<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="mono"':'')+'>'+r[1]+'</dd></div>').join('');
   $('dc1').hidden=false;$('dc2').hidden=true;$('dconf').hidden=false;$('dcok').focus()});
 $('dcok').onclick=()=>{dPending(usd(dLast)+' bank transfer',$('dbank').value.replace(' (verified)',''),'Awaiting funds','Bank transfer from '+$('dbank').value.replace(' (verified)','').toLowerCase(),'+'+usd(dLast));
-  $('dcdone').textContent='As soon as your transfer of '+usd(dLast)+' arrives with reference HD-204817, we add it to your account and email you.';
+  $('dcdone').textContent='As soon as your transfer of '+usd(dLast)+' arrives with reference '+ACCID+', we add it to your account and email you.';
   $('dc1').hidden=true;$('dc2').hidden=false;$('dcclose').focus();df.reset();dUpdate()};
 const dClose=()=>{$('dconf').hidden=true};$('dcb').onclick=dClose;$('dcclose').onclick=dClose;$('dctx').addEventListener('click',dClose);
 $('dconf').addEventListener('click',e=>{if(e.target===$('dconf'))dClose()});addEventListener('keydown',e=>{if(e.key==='Escape')dClose()});
@@ -1019,7 +1028,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSm()});
 $('pwbtn').onclick=()=>{openSm('<h2 id="smt">Change password</h2><form id="pwf" style="display:grid;gap:16px"><label>Current password<input type="password" id="pw0" autocomplete="current-password" required></label><label>New password<input type="password" id="pw1" autocomplete="new-password" minlength="8" required></label><label>Confirm new password<input type="password" id="pw2" autocomplete="new-password" required></label><p class="msg" id="pwe" style="color:var(--dn)"></p><div class="row"><button class="btn sec" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Update password</button></div></form>');
   $('pwf').onsubmit=e=>{e.preventDefault();const e1=$('pwe');if($('pw1').value.length<8){e1.textContent='Use at least 8 characters.';return}if($('pw1').value!==$('pw2').value){e1.textContent='The new passwords do not match.';return}
     $('pwwhen').textContent='Last changed just now';closeSm()}};
-let DEV=[['This device','Windows · Chrome · Active now'],['iPhone 15','iOS · Safari · 2 days ago']];
+let DEV=ZERO?[['This device','This browser · Active now']]:[['This device','Windows · Chrome · Active now'],['iPhone 15','iOS · Safari · 2 days ago']];
 function devList(){$('devn').textContent=DEV.length+(DEV.length===1?' device':' devices');
   openSm('<h2 id="smt">Signed-in devices</h2><ul class="set" style="margin:0">'+DEV.map((d,i)=>'<li><div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+(i?'<button class="btn sec sm" type="button" data-out="'+i+'">Sign out</button>':'<span class="badge ok2">Current</span>')+'</li>').join('')+'</ul><div class="row"><button class="btn pri" type="button" data-close>Done</button></div>');
   smb.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{DEV.splice(+b.dataset.out,1);devList()})}
@@ -1032,9 +1041,25 @@ $('addbtn').onclick=()=>{openSm('<h2 id="smt">Add payment destination</h2><form 
     if(t!=='bank'&&v.length<20){$('ade').textContent='Enter a valid wallet address.';return}
     const nm=t==='bank'?'Bank account ending '+v.replace(/\s/g,'').slice(-4):(t==='btc'?'Bitcoin':'Ethereum')+' wallet '+v.slice(0,4)+'…'+v.slice(-4);
     const li=document.createElement('li');li.innerHTML='<div><b></b><small></small></div><span class="badge">Pending verification</span>';li.querySelector('b').textContent=nm;li.querySelector('small').textContent='Added '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-    $('dests').append(li);closeSm()}};
+    if($('nodest'))$('nodest').remove();$('dests').append(li);closeSm()}};
 for(const o of [lo,more])o.addEventListener('click',e=>{if(e.target===o)o.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){lo.hidden=true;more.hidden=true}});
+if(ZERO){
+  const set=(sel,t)=>{const e=document.querySelector(sel);if(e)e.textContent=t};
+  const cards=[...document.querySelectorAll('.card.stat')];
+  for(const c of cards){const l=c.querySelector('.lbl').textContent;
+    if(l==='Total deposited'){c.querySelector('b').textContent='$0.00';c.querySelector('small').textContent='No deposits yet'}
+    if(l==='Fees this year'){c.querySelector('b').textContent='$0.00';c.querySelector('small').textContent='1.50% annual, charged monthly'}
+    if(l==='Rewards earned'){c.querySelector('b').textContent='$0';c.querySelector('small').textContent='0 friends joined'}}
+  const nr=[...document.querySelectorAll('.drift')].find(d=>d.textContent.includes('Next scheduled rebalance'));if(nr)nr.querySelector('b').textContent='After your first deposit';
+  const dl=[...document.querySelectorAll('.drift')].find(d=>d.textContent.includes('Largest drift'));if(dl)dl.querySelector('.ok').innerHTML='<i></i><span class="num" id="dr">0.0 pts</span> · no holdings yet';
+  const nl=document.querySelector('#npop ul');if(nl)nl.innerHTML='<li><b>Welcome to Hailden</b><span>Your account is ready. Make a deposit to start investing.</span><small>Just now</small></li>';
+  const dst=$('dests');if(dst)dst.innerHTML='<li class="mute" id="nodest">No payment destinations yet.</li>';
+  set('#pwwhen','Never changed');set('#devn','1 device');
+  set('.donut .c b','0');for(const c of cards){const l=c.querySelector('.lbl').textContent;if(l==='Friends invited'||l==='Accounts opened')c.querySelector('b').textContent='0'}
+  if($('dbank'))$('dbank').innerHTML='<option>Bank transfer, using your reference</option>';
+  if($('wbank'))$('wbank').innerHTML='<option>No verified bank account yet</option>';
+}
 go();
 $('bell').onclick=e=>{e.stopPropagation();const o=$('npop').hidden;$('npop').hidden=!o;$('bell').setAttribute('aria-expanded',o);if(o){const d=$('bell').querySelector('.dot');if(d)d.remove();$('bell').setAttribute('aria-label','Notifications')}};
 document.addEventListener('click',e=>{if(!$('npop').hidden&&!e.target.closest('#npop')){$('npop').hidden=true;$('bell').setAttribute('aria-expanded',false)}});
