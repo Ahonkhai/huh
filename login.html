@@ -221,7 +221,7 @@ const clear=f=>{for(const i of f.querySelectorAll('[aria-invalid]'))i.removeAttr
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const getAcc=()=>{try{return JSON.parse(localStorage.getItem('hailden-accounts')||'{}')}catch(x){return{}}};
 const TEST='4d1139f36681a4f1ff593109ce822eb00531d917ee5d355fcac20cffbf7a7338';
-function signIn(who){try{(document.getElementById('keep').checked?localStorage:sessionStorage).setItem('hailden-session',who)}catch(x){}}
+function signIn(who){try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session')}catch(x){}try{(document.getElementById('keep').checked?localStorage:sessionStorage).setItem('hailden-session',who)}catch(x){}}
 $('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').textContent='';
   if(!okEmail($('in-email').value))return fail($('in-email'),'Enter the email address you signed up with.','in-err');
   if(!$('in-pw').value)return fail($('in-pw'),'Enter your password.','in-err');
