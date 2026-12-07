@@ -317,7 +317,7 @@ td,th{padding-left:8px;padding-right:8px}
             <a class="btn sec" href="#withdraw"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Withdraw</a>
           </div>
         </div>
-        <div class="chartfoot" style="margin-top:20px"><span>Value over time</span><div class="seg" role="group" aria-label="Chart range" id="rng"><button type="button" data-r="1M">1M</button><button type="button" data-r="3M">3M</button><button type="button" data-r="1Y" aria-pressed="true">1Y</button><button type="button" data-r="ALL">All</button></div></div>
+        <div class="chartfoot" style="margin-top:20px"><span>Value over time</span><div class="seg" role="group" aria-label="Chart range" id="rng"><button type="button" data-r="1D">1D</button><button type="button" data-r="1M">1M</button><button type="button" data-r="3M">3M</button><button type="button" data-r="1Y" aria-pressed="true">1Y</button><button type="button" data-r="ALL">All</button></div></div>
         <div class="chartbox" id="cb"><svg id="ch" role="img" aria-label="Portfolio value chart"></svg><div class="tip" id="tip"></div></div>
         <div class="chartfoot" style="padding-right:62px"><span id="c0"></span><span id="c1"></span></div>
       </section>
@@ -599,6 +599,11 @@ const days=1000,raw=[1];for(let i=1;i<days;i++)raw.push(raw[i-1]*(1+(rnd()-.47)*
 const scale=total/raw[days-1],hist=raw.map(v=>v*scale);
 const end=new Date();const dateAt=i=>{const d=new Date(end);d.setDate(d.getDate()-(days-1-i));return d};
 const R={'1M':30,'3M':90,'1Y':365,'ALL':days};
+/* sample intraday: last 24 hours in 15-minute steps, from yesterday's close to today's value */
+const STEPS=96,D1=(()=>{const w=[0];for(let i=1;i<=STEPS;i++)w.push(w[i-1]+(rnd()-.5)*.0042);const a=hist[days-2];
+  return w.map((x,i)=>a+(total-a)*i/STEPS+(x-w[STEPS]*i/STEPS)*a)})();
+const timeAt=i=>new Date(Date.now()-(STEPS-i)*15*60000);
+const fmtT=d=>(d.getDate()===new Date().getDate()?'Today ':'Yesterday ')+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 
 $('bal').textContent=usd(total);
 const dep=40000;$('gain').textContent='+'+usd(total-dep);$('gainp').textContent='+'+((total/dep-1)*100).toFixed(1)+'% on money deposited';
@@ -606,16 +611,16 @@ $('avail').textContent=usd(total);
 
 let range='1Y',animNext=true,lastW=0;
 function draw(){
-  const n=R[range],pts=hist.slice(-n),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
+  const day=range==='1D',n=day?D1.length:R[range],pts=day?D1:hist.slice(-n),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
   const an=animNext&&!RM;animNext=false;
   const lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
   const PW=W-62,X=i=>i/(n-1)*PW,Y=v=>Ht-(v-y0)/(y1-y0)*Ht;
   const first=pts[0],last=pts[n-1],d=last-first,pc=d/first*100,neg=d<0;
   $('chg').classList.toggle('neg',neg);$('chg').classList.toggle('up',!neg);$('chg').classList.toggle('dn',neg);
   $('chgp').textContent=(neg?'':'+')+pc.toFixed(2)+'%';$('chga').textContent=(neg?'−':'+')+usd(Math.abs(d));
-  $('chgl').textContent={'1M':'past month','3M':'past 3 months','1Y':'past year','ALL':'since you joined'}[range];
+  $('chgl').textContent={'1D':'past 24 hours','1M':'past month','3M':'past 3 months','1Y':'past year','ALL':'since you joined'}[range];
   const fmt=dt=>dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-  $('c0').textContent=fmt(dateAt(days-n));$('c1').textContent='Today';
+  $('c0').textContent=day?fmtT(timeAt(0)):fmt(dateAt(days-n));$('c1').textContent=day?'Now':'Today';
   let line='';pts.forEach((v,i)=>line+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1));
   const col=neg?'var(--dn)':'var(--sky)';
   let grid='';for(let k=0;k<4;k++){const yy=(k+.5)*Ht/4;const val=y1-(yy/Ht)*(y1-y0);grid+='<line x1="0" x2="'+PW+'" y1="'+yy+'" y2="'+yy+'" style="stroke:var(--line)" stroke-dasharray="3 5"/><text x="'+W+'" y="'+(yy+4)+'" text-anchor="end" style="fill:var(--mute);font-size:11px">'+usd(val,0)+'</text>'}
@@ -625,7 +630,7 @@ function draw(){
   const cb=$('cb'),tip=$('tip');
   cb.onpointermove=e=>{const r=cb.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/PW*(n-1)))),x=X(i),yy=Y(pts[i]);
     const hx=$('hx'),hc=$('hc');hx.setAttribute('x1',x);hx.setAttribute('x2',x);hx.setAttribute('opacity',1);hc.setAttribute('cx',x);hc.setAttribute('cy',yy);hc.setAttribute('opacity',1);
-    tip.innerHTML='<b class="num">'+usd(pts[i])+'</b>'+fmt(dateAt(days-n+i));tip.style.left=Math.max(70,Math.min(PW-40,x))+'px';tip.style.top=yy+'px';tip.style.opacity=1};
+    tip.innerHTML='<b class="num">'+usd(pts[i])+'</b>'+(day?fmtT(timeAt(i)):fmt(dateAt(days-n+i)));tip.style.left=Math.max(70,Math.min(PW-40,x))+'px';tip.style.top=yy+'px';tip.style.opacity=1};
   cb.onpointerleave=()=>{tip.style.opacity=0;$('hx').setAttribute('opacity',0);$('hc').setAttribute('opacity',0)};
 }
 $('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;animNext=true;for(const x of $('rng').children)x.setAttribute('aria-pressed',x===b);draw()});
@@ -745,7 +750,8 @@ function tick(){if(document.hidden||$('p-dashboard').hidden||!introDone)return;
     hc.className='r num hide-s hc '+(a.ch>0?'up':a.ch<0?'dn':'mute');hc.textContent=(a.ch>0?'+':'')+a.ch.toFixed(2)+'%'});
   const nt=H.reduce((s,a)=>s+a.v,0);H.forEach((a,i)=>{a.w=a.v/nt*100;const row=$('hold').querySelector('[data-i="'+i+'"]');row.querySelector('.wb i').style.width=a.w+'%';row.querySelector('.wbar em').textContent=a.w.toFixed(1)+'%'});
   if(performance.now()>balReady){$('bal').textContent=usd(nt);flash($('bal'),nt>liveTotal)}
-  $('avail').textContent=usd(nt);liveTotal=nt}
+  $('avail').textContent=usd(nt);liveTotal=nt;
+  if(range==='1D'){D1[STEPS]=nt;draw()}}
 let balReady=0,tickMs=3000,tickT=setInterval(tick,tickMs);
 /* test panel: open dashboard.html?test. Simulates market days to check the motion. Remove before launch. */
 if(new URLSearchParams(location.search).has('test')){
