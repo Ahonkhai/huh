@@ -137,6 +137,8 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;z-index:50}
 .ov[hidden]{display:none}
+.prow{display:flex;gap:10px;flex-wrap:wrap}
+.frm .btn:disabled{opacity:.5;cursor:not-allowed}
 .mstep{display:grid;gap:14px}.mstep[hidden]{display:none}
 .dep-addr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel)}
 .qr{position:relative;width:132px;height:132px;background:#fff;border-radius:8px;padding:8px}
@@ -331,7 +333,7 @@ td,th{padding-left:8px;padding-right:8px}
       <div class="tools">
         <button class="ib" id="thm" type="button" aria-label="Switch theme"><svg class="ic" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
         <button class="ib" type="button" aria-label="Notifications, 2 unread"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="dot"></span></button>
-        <span class="av" aria-hidden="true">AM</span>
+        <span class="av" id="avi" aria-hidden="true">AM</span>
       </div>
     </div>
 
@@ -535,13 +537,13 @@ td,th{padding-left:8px;padding-right:8px}
       <div class="grid">
         <div class="card">
           <div class="ch"><h2>Personal details</h2><span class="badge ok2">Verified</span></div>
-          <form class="frm" data-demo="Changes saved (demo).">
-            <div class="two"><label>First name<input value="Alex"></label><label>Last name<input value="Morgan"></label></div>
-            <label>Email<input type="email" value="alex.morgan@example.com"></label>
-            <label>Phone<input value="+1 (000) 000-0000"></label>
-            <label>Address<input value="Address on file"></label>
-            <button class="btn pri" type="submit" style="justify-self:start">Save changes</button>
-            <p class="res" aria-live="polite"></p>
+          <form class="frm" id="pform" novalidate>
+            <div class="two"><label>First name<input id="pf-fn" autocomplete="given-name"></label><label>Last name<input id="pf-ln" autocomplete="family-name"></label></div>
+            <label>Email<input type="email" id="pf-em" autocomplete="email"></label>
+            <label>Phone<input type="tel" id="pf-ph" autocomplete="tel"></label>
+            <label>Address<input id="pf-ad" autocomplete="street-address"></label>
+            <div class="prow"><button class="btn pri" type="submit" id="pf-save" disabled>Save changes</button><button class="btn sec" type="button" id="pf-undo" hidden>Cancel</button></div>
+            <p class="res" id="pf-res" aria-live="polite"></p>
           </form>
         </div>
         <div style="display:grid;gap:22px;align-content:start">
@@ -660,7 +662,10 @@ $('menu').innerHTML=nav.map(link).join('');
 $('tabbar').innerHTML=nav.slice(0,4).map(link).join('')+'<a href="#" id="morebtn" data-p="more">'+svg('dots')+'More</a>';
 $('moremenu').innerHTML=nav.slice(4).map(link).join('')+'<button class="out" type="button" data-logout>'+svg('lo')+'Log out</button>';
 const titles={deposit:['Deposit','Add money to your account'],withdraw:['Withdraw','Take money out to a verified account'],transactions:['Transactions','Every deposit, withdrawal, trade and fee'],referrals:['Referrals','Invite people you know'],support:['Support','Get help from our team'],profile:['Profile','Your details, security and preferences']};
-const hello=()=>{const h=new Date().getHours();return (h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Alex'};
+/* profile: saved in this browser so changes show everywhere */
+const PDEF={fn:'Alex',ln:'Morgan',em:'alex.morgan@example.com',ph:'+1 (000) 000-0000',ad:'Address on file'};
+let P={...PDEF};try{Object.assign(P,JSON.parse(localStorage.getItem('hailden-profile')||'{}'))}catch(e){}
+const hello=()=>{const h=new Date().getHours();return (h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+P.fn};
 function go(){let p=location.hash.slice(1);if(!$('p-'+p))p='dashboard';
  for(const s of document.querySelectorAll('.pg'))s.hidden=s.id!=='p-'+p;
  for(const a of document.querySelectorAll('[data-p]'))a.toggleAttribute('aria-current',a.dataset.p===p||(a.dataset.p==='more'&&nav.slice(4).some(n=>n[0]===p)));
@@ -944,6 +949,22 @@ $('dcok').onclick=()=>{dPending(usd(dLast)+' bank transfer',$('dbank').value.rep
 const dClose=()=>{$('dconf').hidden=true};$('dcb').onclick=dClose;$('dcclose').onclick=dClose;$('dctx').addEventListener('click',dClose);
 $('dconf').addEventListener('click',e=>{if(e.target===$('dconf'))dClose()});addEventListener('keydown',e=>{if(e.key==='Escape')dClose()});
 dUpdate();
+/* profile form */
+const PF=['fn','ln','em','ph','ad'];
+function pFill(){for(const k of PF)$('pf-'+k).value=P[k];$('avi').textContent=(P.fn[0]+P.ln[0]).toUpperCase();$('avi').title=P.fn+' '+P.ln;
+  if(!$('p-dashboard').hidden)$('hello').textContent=hello();$('pf-save').disabled=true;$('pf-undo').hidden=true}
+const pDirty=()=>PF.some(k=>$('pf-'+k).value.trim()!==P[k]);
+$('pform').addEventListener('input',()=>{const d=pDirty();$('pf-save').disabled=!d;$('pf-undo').hidden=!d;$('pf-res').textContent=''});
+$('pf-undo').onclick=()=>{pFill();$('pf-res').textContent=''};
+$('pform').addEventListener('submit',e=>{e.preventDefault();const r=$('pf-res'),v={};for(const k of PF)v[k]=$('pf-'+k).value.trim();
+  for(const x of $('pform').querySelectorAll('[aria-invalid]'))x.removeAttribute('aria-invalid');
+  const bad=(k,m)=>{r.textContent=m;r.className='res dn';$('pf-'+k).setAttribute('aria-invalid','true');$('pf-'+k).focus()};
+  if(!v.fn)return bad('fn','Enter your first name.');if(!v.ln)return bad('ln','Enter your last name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.em))return bad('em','Enter a valid email address.');
+  if(v.ph&&!/^[+()\d\s.-]{7,}$/.test(v.ph))return bad('ph','Enter a valid phone number.');
+  const emailChanged=v.em!==P.em;P=v;try{localStorage.setItem('hailden-profile',JSON.stringify(P))}catch(x){}pFill();
+  r.className='res up';r.textContent='Saved. Your details are updated.'+(emailChanged?' In the live app we would email '+P.em+' to confirm the change.':'')});
+pFill();
 /* logout + more */
 const lo=$('lo'),more=$('more');
 document.addEventListener('click',e=>{if(e.target.closest('[data-logout]')){more.hidden=true;lo.hidden=false;$('lox').focus()}
