@@ -680,7 +680,8 @@ const SID=(()=>{try{return sessionStorage.getItem('hailden-session')||localStora
 const ACC=(()=>{try{const rm=JSON.parse(localStorage.getItem('hailden-remote')||'null');if(rm&&rm.id===SID)return rm;return Object.values(JSON.parse(localStorage.getItem('hailden-accounts')||'{}')).find(a=>a.id===SID)||null}catch(e){return null}})();
 /* signed-in accounts are kept in Supabase: check the session and refresh the balance */
 (async()=>{const c=window.HAILDEN_SUPABASE||{};if(!(c.url&&c.key&&window.supabase)||!ACC||!localStorage.getItem('hailden-remote'))return;
-  const sb=window.supabase.createClient(c.url,c.key);const {data:{user}}=await sb.auth.getUser();
+  const sb=window.supabase.createClient(c.url,c.key);let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){return}
+  const user=session&&session.user;
   if(!user){try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session');localStorage.removeItem('hailden-remote')}catch(e){}location.replace('login.html');return}
   const {data:pr}=await sb.from('profiles').select('*').eq('id',user.id).single();
   if(pr&&(Number(pr.balance)!==Number(ACC.bal)||pr.account_id!==ACC.id)){localStorage.setItem('hailden-remote',JSON.stringify({id:pr.account_id,bal:Number(pr.balance),p:{fn:pr.first_name,ln:pr.last_name,em:pr.email}}));try{sessionStorage.setItem('hailden-session',pr.account_id)}catch(e){}if(localStorage.getItem('hailden-session'))localStorage.setItem('hailden-session',pr.account_id);location.reload()}})();
