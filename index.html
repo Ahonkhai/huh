@@ -28,6 +28,10 @@ body,.nav,.tick,.band,.card,.panel,.mkt,.xp,.tst,footer{transition:background-co
 .thm .mo{fill:none;stroke:currentColor;stroke-width:1.8}
 :root[data-skin=onyx] .thm{background:var(--btn);color:#0f0f10;border-color:var(--btn)}
 :root[data-skin=onyx] .thm .mo{fill:currentColor}
+.promo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--sky);color:var(--on,#0f0f10);font-size:15px;text-align:center}
+.promo b{font-weight:700}
+.promo a{color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap}
+.promo small{opacity:.8;font-size:12px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -537,6 +541,7 @@ table.stack code{word-break:break-all}
 </style>
 </head>
 <body>
+<div class="promo"><span><b>100% bonus</b> on your first deposit. <small>First deposit only. Terms apply.</small></span><a href="login.html">Get started</a></div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
