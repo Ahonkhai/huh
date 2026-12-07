@@ -462,7 +462,7 @@ td,th{padding-left:8px;padding-right:8px}
             <label class="w-crypto w-net" hidden>Network<select id="wnet"><option value="ERC20">Ethereum (ERC-20)</option><option value="TRC20">Tron (TRC-20)</option><option value="SPL">Solana</option></select></label>
             <p class="netfix w-crypto" id="wnetfix" hidden></p>
             <label class="w-crypto" hidden>Your wallet address<span class="addr"><input name="waddr" id="waddr" autocomplete="off" spellcheck="false" placeholder="bc1q…"><button type="button" id="wpaste">Paste</button></span></label>
-            <label>Amount (USD)<input name="wamt" id="wamt" inputmode="decimal" placeholder="1,000.00"></label>
+            <label>Amount (USD)<input name="wamt" id="wamt" inputmode="decimal" placeholder="Minimum $100"></label>
             <div class="quick" data-for="wamt"><button type="button">25%</button><button type="button">50%</button><button type="button">All</button></div>
             <div class="box sum" id="wsum"></div>
             <p class="res" id="werr" aria-live="polite"></p>
@@ -877,7 +877,7 @@ function wUpdate(){const m=wv('wm'),cr=m==='crypto';
   if(cr){const usdt=i.c==='USDT';wf.querySelector('.w-net').hidden=!usdt;$('wnetfix').hidden=usdt;$('wnetfix').textContent='Network: '+i.net+'. Only send to a '+WC[i.c].n+' address on this network.';$('waddr').placeholder=i.ph}
   const get=Math.max(0,i.amt-i.fee);
   $('wsum').innerHTML='<div><span>Amount</span><b class="num">'+usd(i.amt)+'</b></div><div><span>'+(cr?'Network fee (estimate)':'Fee')+'</span><b class="num">'+(i.fee?usd(i.fee):'Free')+'</b></div>'
-   +'<div><span>Arrives</span><b>'+i.eta+'</b></div><div class="tot"><span>You receive</span><b class="num">'+(cr?(i.c==='USDT'?get.toFixed(2):(get/i.price).toFixed(i.dp))+' '+i.c:usd(get))+'</b></div>'}
+   +'<div><span>Minimum</span><b>$100</b></div><div><span>Arrives</span><b>'+i.eta+'</b></div><div class="tot"><span>You receive</span><b class="num">'+(cr?(i.c==='USDT'?get.toFixed(2):(get/i.price).toFixed(i.dp))+' '+i.c:usd(get))+'</b></div>'}
 wf.addEventListener('input',wUpdate);wf.addEventListener('change',wUpdate);
 wf.querySelector('.quick').addEventListener('click',()=>setTimeout(wUpdate));
 $('wpaste').onclick=async()=>{try{$('waddr').value=(await navigator.clipboard.readText()).trim();wUpdate()}catch(e){$('waddr').focus()}};
@@ -888,6 +888,7 @@ wf.addEventListener('submit',e=>{e.preventDefault();const i=wInfo(),err=$('werr'
   if(i.m==='crypto'){const a=$('waddr').value.trim();if(!a)return bad($('waddr'),'Paste your wallet address.');if(!i.re.test(a))return bad($('waddr'),'That does not look like a '+WC[i.c].n+' address on '+i.net+'. Check it and try again.');i.addr=a}
   if(!(i.amt>0))return bad($('wamt'),'Enter how much you want to withdraw.');
   if(i.amt>liveTotal)return bad($('wamt'),'That is more than your available balance of '+usd(liveTotal)+'.');
+  if(i.amt<100&&Math.abs(i.amt-liveTotal)>.01)return bad($('wamt'),'The minimum withdrawal is $100, or your full balance if it is less.');
   if(i.amt<=i.fee)return bad($('wamt'),'The amount must be more than the network fee.');
   err.textContent='';wLast=i;const get=i.amt-i.fee,cr=i.m==='crypto';
   const rec=cr?(i.c==='USDT'?get.toFixed(2):(get/i.price).toFixed(i.dp))+' '+i.c:usd(get);i.rec=rec;
