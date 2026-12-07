@@ -110,6 +110,7 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding
 .r{text-align:right}
 .asset{display:flex;align-items:center;gap:12px}
 .coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--on);flex:none}
+.coin.logo{display:block;padding:0;overflow:hidden}.coin.logo svg{width:100%;height:100%;display:block}
 .asset small{display:block;color:var(--mute);font-size:13px}
 .wbar{display:flex;align-items:center;gap:10px;justify-content:flex-end}
 .wbar em{font-style:normal;font-size:14px;font-weight:600}.tg{display:block;white-space:nowrap;color:var(--mute);font-size:12px;margin-top:2px}
@@ -591,7 +592,12 @@ $('leg').innerHTML=H.map(a=>'<li><i style="background:'+a.c+'"></i><span>'+a.n+'
 $('dr').textContent=Math.max(...H.map(a=>Math.abs(a.w-a.t))).toFixed(1)+' pts';
 
 /* holdings table */
-$('hold').innerHTML=H.map(a=>'<tr><td><div class="asset"><span class="coin" style="background:'+a.c+'">'+a.s+'</span><div><b>'+a.n+'</b><small>'+(a.s==='USD'?'USDC and cash':a.s==='L10'?'Top 10 by value, ex BTC and ETH':a.s)+'</small></div></div></td>'
+const LOGO={
+ BTC:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F7931A"/><g transform="rotate(14 16 16)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 9h6.2a3 3 0 0 1 0 6h-6.2M11.5 15h7a3.2 3.2 0 0 1 0 6.4h-7M12.5 9v12.4M14 6.8V9M17 6.8V9M14 21.4v2.2M17 21.4v2.2"/></g></svg>',
+ ETH:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#fff" fill-opacity=".6" d="M16 5v8.1l6.9 3.1z"/><path fill="#fff" d="M16 5L9.1 16.2l6.9-3.1z"/><path fill="#fff" fill-opacity=".6" d="M16 21.5V27l6.9-9.6z"/><path fill="#fff" d="M16 27v-5.5l-6.9-4.1z"/><path fill="#fff" fill-opacity=".2" d="M16 20.2l6.9-4-6.9-3.1z"/><path fill="#fff" fill-opacity=".6" d="M9.1 16.2l6.9 4v-7.1z"/></svg>',
+ L10:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#3A4A66"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M16 8l8 4-8 4-8-4z"/><path d="M8 16l8 4 8-4" stroke-opacity=".8"/><path d="M8 20l8 4 8-4" stroke-opacity=".55"/></g></svg>',
+ USD:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2775CA"/><g fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="2" d="M19.4 12.6c-.2-1.6-1.6-2.6-3.4-2.6-2 0-3.4 1-3.4 2.5 0 3.6 7.1 2 7.1 5.8 0 1.6-1.6 2.7-3.7 2.7-2 0-3.5-1.1-3.7-2.8M16 8v2M16 21v2.2"/><path stroke-width="1.6" d="M12 6.6a10.4 10.4 0 0 0 0 18.8M20 6.6a10.4 10.4 0 0 1 0 18.8"/></g></svg>'};
+$('hold').innerHTML=H.map(a=>'<tr><td><div class="asset"><span class="coin logo" title="'+a.n+'">'+LOGO[a.s]+'</span><div><b>'+a.n+'</b><small>'+(a.s==='USD'?'USDC and cash':a.s==='L10'?'Top 10 by value, ex BTC and ETH':a.s)+'</small></div></div></td>'
  +'<td class="r num hide-s">'+(a.s==='USD'||a.s==='L10'?'–':a.q.toLocaleString('en-US',{maximumFractionDigits:4}))+'</td>'
  +'<td class="r num"><b>'+usd(a.v)+'</b></td>'
  +'<td class="r num hide-s '+(a.ch>0?'up':a.ch<0?'dn':'mute')+'">'+(a.ch>0?'+':'')+a.ch.toFixed(2)+'%</td>'
