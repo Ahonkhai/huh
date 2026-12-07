@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Client dashboard · Hailden</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20273%20259'%3E%3Crect%20width='273'%20height='259'%20rx='56'%20fill='%23000'/%3E%3Cpath%20d='M76%20150L126%20100L146%20122L205%2063M180%2063H205V88M90%20182L122%20150M132%20184L162%20154'%20fill='none'%20stroke='%23f2f2f2'%20stroke-width='17'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a2540">
+<script>try{if(localStorage.getItem("hailden-theme")==="onyx")document.documentElement.dataset.skin="onyx"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--panel:#0f2f50;--line:#1f4468;--ink:#ffffff;--mute:#b7cce0;--sky:#8fd3ff;--pink:#ff5c8a;--s2:var(--a3);--s3:var(--a4);--s4:var(--a1);--edge:#3a6690;--a1:#c9e9ff;--a2:#8fd3ff;--a3:#4fa7e0;--a4:#2a6ea8;--v1:#1f4f7c;--v2:#0c2a48;--v3:#0f3860;--hz:#1b4a78;--pinkl:#ffd0dd;--pinkm:#ff9ab6;--on:#071a2e;--up:#22c55e;--dn:#ef4444;--btn:#ff5c8a;--btn-ink:#1a0610;--btn-h:#ff7aa0;--alone:#6f8fae;--ct:#9fb8d0;--sk1:#16395c;--sk2:#21507c;--net:143,211,255;--net2:255,92,138;--cl:#8fd3ff;--mk:#ff5c8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-skin=onyx]{--bg:#0f0f10;--deep:#080808;--panel:#18181b;--line:#2c2c31;--mute:#b8b8bf;--edge:#45454d;--sky:#f2b84b;--pink:#2fc4b2;--a1:#c9e9ff;--a2:#8fd3ff;--a3:#4fa7e0;--a4:#2a6ea8;--v1:#2b2b30;--v2:#141416;--v3:#1f1f23;--hz:#1d2a2a;--pinkl:#a8f0e6;--pinkm:#6fdccf;--on:#0f0f10;--up:#22c55e;--dn:#ef4444;--btn:#f2b84b;--btn-ink:#0f0f10;--btn-h:#ffc965;--alone:#8a8a92;--ct:#a9a9b0;--sk1:#1c1c20;--sk2:#2a2a30;--net:242,184,75;--net2:47,196,178;--cl:#8fd3ff;--mk:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--deep);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--sky)}
+button{font-family:inherit}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}
+
+.demo{background:var(--btn);color:var(--btn-ink);text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 34px)}
+
+/* sidebar */
+.side{background:var(--bg);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;padding:0 10px}
+.menu{display:grid;gap:2px}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:500}
+.menu a:hover{background:var(--panel);color:var(--ink)}
+.menu a[aria-current]{background:var(--panel);color:var(--ink);box-shadow:inset 3px 0 0 var(--sky)}
+.menu svg,.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.adv{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;background:var(--panel)}
+.adv .who{display:flex;gap:12px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.adv small{display:block;color:var(--mute);font-size:13px}
+
+/* main */
+.main{padding:26px clamp(18px,3vw,40px) 60px;display:grid;gap:22px;align-content:start}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{font-size:clamp(24px,2.6vw,32px)}
+.top p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tools{display:flex;gap:10px;align-items:center}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;position:relative}
+.ib:hover{border-color:var(--edge)}
+.ib .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--btn);border:2px solid var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--btn);color:var(--btn-ink)}.btn.pri:hover{background:var(--btn-h)}
+.btn.sec{background:transparent;border-color:var(--sky);color:var(--sky)}.btn.sec:hover{background:color-mix(in srgb,var(--sky) 12%,transparent)}
+.btn:focus-visible,.ib:focus-visible,.menu a:focus-visible,.seg button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,26px)}
+.card h2{font-size:18px;font-weight:600}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.ch a{font-size:14px;text-decoration:none}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px}
+
+/* balance + chart */
+.bal{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.bal .lbl{color:var(--mute);font-size:14px}
+.bal .big{font-size:clamp(34px,4.4vw,52px);font-weight:400;line-height:1.05;margin:4px 0 8px;letter-spacing:-.02em}
+.chg{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px}
+.chg .pill{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--up) 16%,transparent)}
+.chg.neg .pill{background:color-mix(in srgb,var(--dn) 16%,transparent)}
+.bal .acts{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--deep);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink)}
+.chartbox{position:relative;height:260px;margin-top:18px}
+.chartbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .15s}
+.tip b{display:block;font-size:15px}
+.chartfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.stat{padding:18px 20px}
+.stat .lbl{color:var(--mute);font-size:13px}
+.stat b{display:block;font-size:22px;font-weight:600;margin-top:4px}
+.stat small{color:var(--mute);font-size:13px}
+
+/* allocation */
+.alloc{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center}
+.donut{position:relative;aspect-ratio:1}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .c b{font-size:20px;font-weight:600}
+.donut .c span{font-size:12px;color:var(--mute)}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.leg li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.leg i{width:10px;height:10px;border-radius:3px}
+.leg li i{align-self:start;margin-top:6px}.leg small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.drift{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.ok{display:inline-flex;align-items:center;gap:6px;color:var(--up);font-weight:600}
+.ok i{width:8px;height:8px;border-radius:50%;background:var(--up)}
+
+/* holdings */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:0 12px 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.r{text-align:right}
+.asset{display:flex;align-items:center;gap:12px}
+.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--on);flex:none}
+.asset small{display:block;color:var(--mute);font-size:13px}
+.wbar{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.wbar em{font-style:normal;font-size:14px;font-weight:600}.tg{display:block;white-space:nowrap;color:var(--mute);font-size:12px;margin-top:2px}
+.wbar span{width:70px;height:6px;border-radius:3px;background:var(--deep);position:relative;overflow:hidden}
+.wbar span i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+
+/* activity */
+.acts-list{list-style:none;margin:0;padding:0}
+.acts-list li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.acts-list li:last-child{border-bottom:0}
+.ai{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--sky)}
+.acts-list small{display:block;color:var(--mute);font-size:13px}
+.acts-list .r b{display:block;font-weight:600}
+
+.docs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.docs li a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.docs li a:hover{border-color:var(--edge)}
+.docs small{display:block;color:var(--mute);font-size:13px}
+.docs .ic{color:var(--sky)}
+.docs .dl{margin-left:auto;color:var(--mute)}
+
+.note{font-size:13px;color:var(--mute);max-width:90ch}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;z-index:50}
+.ov[hidden]{display:none}
+.modal{width:min(440px,100%);background:var(--bg);border:1px solid var(--edge);border-radius:14px;padding:24px;display:grid;gap:16px}
+.modal h2{font-size:22px}
+.modal label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.modal input,.modal select{height:46px;border-radius:8px;border:1px solid var(--edge);background:var(--deep);color:var(--ink);padding:0 12px;font:inherit;font-weight:400}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.modal .msg{font-size:14px;color:var(--mute);margin:0}
+
+/* mobile tab bar */
+.tabbar{display:none}
+
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){
+.app{grid-template-columns:minmax(0,1fr)}
+.side{display:none}
+.grid{grid-template-columns:minmax(0,1fr)}
+.main{padding-bottom:96px}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+.tabbar a{display:grid;justify-items:center;gap:3px;padding:6px 2px;color:var(--mute);text-decoration:none;font-size:11px;font-weight:600}
+.tabbar a[aria-current]{color:var(--sky)}
+.mlogo{display:flex!important}
+}
+.mlogo{display:none;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+@media(max-width:600px){
+.main{padding:18px 16px 96px;gap:16px}
+.top h1{font-size:22px}
+.bal .acts{width:100%}.bal .acts .btn{flex:1}
+.chartbox{height:200px}
+.stats{gap:12px}
+.stat{padding:14px 16px}.stat b{font-size:18px}
+.alloc{grid-template-columns:110px minmax(0,1fr);gap:16px}
+.hide-s{display:none}
+.top .tools{order:1;margin-left:auto}.top>div:not(.tools){order:2;flex-basis:100%}
+.wb{display:none!important}.asset small{display:none}.asset{gap:10px}td{padding-top:12px;padding-bottom:12px}
+.alloc{grid-template-columns:104px minmax(0,1fr)}
+td,th{padding-left:8px;padding-right:8px}
+.coin{width:30px;height:30px}
+.card{border-radius:12px}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo dashboard with sample data. This is a design preview, not a real account.</div>
+<div class="app">
+  <aside class="side" aria-label="Account navigation">
+    <a class="logo" href="index.html"><svg width="28" height="28" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
+    <nav class="menu" id="menu"></nav>
+    <div class="adv">
+      <div class="who"><span class="av">AN</span><div><b>Your adviser</b><small>Adviser name to add</small></div></div>
+      <a class="btn sec" href="index.html#contact" style="min-height:38px;font-size:14px">Book a review call</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <a class="mlogo" href="index.html"><svg width="24" height="24" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
+      <div style="flex:1 1 220px">
+        <h1 id="hello">Good morning, Alex</h1>
+        <p>Balance strategy · Account HD-<span class="num">204817</span></p>
+      </div>
+      <div class="tools">
+        <button class="ib" id="thm" type="button" aria-label="Switch theme"><svg class="ic" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+        <button class="ib" type="button" aria-label="Notifications, 2 unread"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="dot"></span></button>
+        <span class="av" aria-hidden="true">AM</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="pv">
+        <div class="bal">
+          <div>
+            <div class="lbl" id="pv">Portfolio value</div>
+            <div class="big num" id="bal">$0</div>
+            <div class="chg" id="chg"><span class="pill num" id="chgp"></span><span class="num" id="chga"></span><span class="mute" id="chgl" style="font-weight:400"></span></div>
+          </div>
+          <div class="acts">
+            <button class="btn pri" type="button" data-open="dep"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Deposit</button>
+            <button class="btn sec" type="button" data-open="wd"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Withdraw</button>
+          </div>
+        </div>
+        <div class="chartfoot" style="margin-top:20px"><span>Value over time</span><div class="seg" role="group" aria-label="Chart range" id="rng"><button type="button" data-r="1M">1M</button><button type="button" data-r="3M">3M</button><button type="button" data-r="1Y" aria-pressed="true">1Y</button><button type="button" data-r="ALL">All</button></div></div>
+        <div class="chartbox" id="cb"><svg id="ch" role="img" aria-label="Portfolio value chart"></svg><div class="tip" id="tip"></div></div>
+        <div class="chartfoot" style="padding-right:62px"><span id="c0"></span><span id="c1"></span></div>
+      </section>
+
+      <section class="card" aria-labelledby="al">
+        <div class="ch"><h2 id="al">Allocation</h2><span class="mute" style="font-size:14px">Balance policy</span></div>
+        <div class="alloc">
+          <div class="donut"><svg viewBox="0 0 42 42" id="dn"></svg><div class="c"><b class="num">4</b><span>assets</span></div></div>
+          <ul class="leg" id="leg"></ul>
+        </div>
+        <div class="drift"><span class="mute">Largest drift from target</span><span class="ok"><i></i><span class="num" id="dr"></span> · within band</span></div>
+        <div class="drift" style="border:0;padding-top:0;margin-top:10px"><span class="mute">Next scheduled rebalance</span><b>2 January 2027</b></div>
+      </section>
+    </div>
+
+    <div class="stats">
+      <div class="card stat"><div class="lbl">Total deposited</div><b class="num">$40,000.00</b><small>Since March 2024</small></div>
+      <div class="card stat"><div class="lbl">Gain since start</div><b class="num up" id="gain"></b><small id="gainp"></small></div>
+      <div class="card stat"><div class="lbl">Fees this year</div><b class="num">$612.40</b><small>1.50% annual, charged monthly</small></div>
+      <div class="card stat"><div class="lbl">Available to withdraw</div><b class="num" id="avail"></b><small>Paid to verified accounts</small></div>
+    </div>
+
+    <section class="card" aria-labelledby="hd">
+      <div class="ch"><h2 id="hd">Holdings</h2><a href="#">Download CSV</a></div>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Asset</th><th class="r hide-s">Quantity</th><th class="r">Value</th><th class="r hide-s">24h</th><th class="r">Weight</th></tr></thead>
+        <tbody id="hold"></tbody>
+      </table>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="ac">
+        <div class="ch"><h2 id="ac">Recent activity</h2><a href="#">View all</a></div>
+        <ul class="acts-list" id="act"></ul>
+      </section>
+      <section class="card" aria-labelledby="dc">
+        <div class="ch"><h2 id="dc">Statements and documents</h2></div>
+        <ul class="docs" id="docs"></ul>
+      </section>
+    </div>
+
+    <p class="note">All figures on this page are sample data for a design preview. Crypto assets are high-risk; the value of a portfolio can go down as well as up, and past performance is not a reliable indicator of future results.</p>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Account navigation"></nav>
+
+<div class="ov" id="ov" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Deposit</h2>
+    <p class="msg" id="mmsg"></p>
+    <label>Amount (USD)<input id="amt" inputmode="decimal" placeholder="1,000.00"></label>
+    <label id="mlab">From<select id="msel"></select></label>
+    <p class="msg" id="mres" aria-live="polite"></p>
+    <div class="row"><button class="btn sec" type="button" id="mx">Cancel</button><button class="btn pri" type="button" id="mgo">Continue</button></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const usd=(v,d=2)=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ico={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ pie:'<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+ act:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>',
+ set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ in:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+ out:'<path d="M12 20V8M7 13l5-5 5 5M5 4h14"/>',
+ swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+ fee:'<circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/>',
+ dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
+};
+const svg=(k,c='ic')=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>';
+const nav=[['home','Overview'],['pie','Portfolio'],['act','Activity'],['doc','Statements'],['bank','Transfers'],['set','Settings']];
+$('menu').innerHTML=nav.map((n,i)=>'<a href="#"'+(i?'':' aria-current="page"')+'>'+svg(n[0])+n[1]+'</a>').join('');
+$('tabbar').innerHTML=nav.filter(n=>n[0]!=='set').map((n,i)=>'<a href="#"'+(i?'':' aria-current="page"')+'>'+svg(n[0])+n[1]+'</a>').join('');
+const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Alex';
+
+/* sample holdings, Balance policy */
+const H=[
+ {s:'BTC',n:'Bitcoin',q:0.2741,p:91840,ch:1.42,t:50,c:'var(--a1)'},
+ {s:'ETH',n:'Ether',q:3.912,p:3118,ch:-0.86,t:25,c:'var(--a2)'},
+ {s:'L10',n:'Large-cap basket',q:1,p:4605,ch:2.11,t:10,c:'var(--a3)'},
+ {s:'USD',n:'Stablecoins and cash',q:7180,p:1,ch:0,t:15,c:'var(--a4)'}
+];
+H.forEach(a=>a.v=a.q*a.p);
+const total=H.reduce((s,a)=>s+a.v,0);H.forEach(a=>a.w=a.v/total*100);
+
+/* sample history: seeded walk ending at total */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const days=1000,raw=[1];for(let i=1;i<days;i++)raw.push(raw[i-1]*(1+(rnd()-.47)*.034));
+const scale=total/raw[days-1],hist=raw.map(v=>v*scale);
+const end=new Date();const dateAt=i=>{const d=new Date(end);d.setDate(d.getDate()-(days-1-i));return d};
+const R={'1M':30,'3M':90,'1Y':365,'ALL':days};
+
+$('bal').textContent=usd(total);
+const dep=40000;$('gain').textContent='+'+usd(total-dep);$('gainp').textContent='+'+((total/dep-1)*100).toFixed(1)+'% on money deposited';
+$('avail').textContent=usd(total);
+
+let range='1Y';
+function draw(){
+  const n=R[range],pts=hist.slice(-n),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;
+  const lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
+  const PW=W-62,X=i=>i/(n-1)*PW,Y=v=>Ht-(v-y0)/(y1-y0)*Ht;
+  const first=pts[0],last=pts[n-1],d=last-first,pc=d/first*100,neg=d<0;
+  $('chg').classList.toggle('neg',neg);$('chg').classList.toggle('up',!neg);$('chg').classList.toggle('dn',neg);
+  $('chgp').textContent=(neg?'':'+')+pc.toFixed(2)+'%';$('chga').textContent=(neg?'−':'+')+usd(Math.abs(d));
+  $('chgl').textContent={'1M':'past month','3M':'past 3 months','1Y':'past year','ALL':'since you joined'}[range];
+  const fmt=dt=>dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  $('c0').textContent=fmt(dateAt(days-n));$('c1').textContent='Today';
+  let line='';pts.forEach((v,i)=>line+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1));
+  const col=neg?'var(--dn)':'var(--sky)';
+  let grid='';for(let k=0;k<4;k++){const yy=(k+.5)*Ht/4;const val=y1-(yy/Ht)*(y1-y0);grid+='<line x1="0" x2="'+PW+'" y1="'+yy+'" y2="'+yy+'" style="stroke:var(--line)" stroke-dasharray="3 5"/><text x="'+W+'" y="'+(yy+4)+'" text-anchor="end" style="fill:var(--mute);font-size:11px">'+usd(val,0)+'</text>'}
+  $('ch').innerHTML='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:'+col+';stop-opacity:.28"/><stop offset="1" style="stop-color:'+col+';stop-opacity:0"/></linearGradient></defs>'+grid
+   +'<path d="'+line+'L'+PW+' '+Ht+'L0 '+Ht+'Z" fill="url(#gf)"/><path d="'+line+'" fill="none" style="stroke:'+col+'" stroke-width="2.2" stroke-linejoin="round"/>'
+   +'<line id="hx" y1="0" y2="'+Ht+'" style="stroke:var(--edge)" opacity="0"/><circle id="hc" r="5" style="fill:'+col+';stroke:var(--bg)" stroke-width="2" opacity="0"/>';
+  const cb=$('cb'),tip=$('tip');
+  cb.onpointermove=e=>{const r=cb.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/PW*(n-1)))),x=X(i),yy=Y(pts[i]);
+    const hx=$('hx'),hc=$('hc');hx.setAttribute('x1',x);hx.setAttribute('x2',x);hx.setAttribute('opacity',1);hc.setAttribute('cx',x);hc.setAttribute('cy',yy);hc.setAttribute('opacity',1);
+    tip.innerHTML='<b class="num">'+usd(pts[i])+'</b>'+fmt(dateAt(days-n+i));tip.style.left=Math.max(70,Math.min(PW-40,x))+'px';tip.style.top=yy+'px';tip.style.opacity=1};
+  cb.onpointerleave=()=>{tip.style.opacity=0;$('hx').setAttribute('opacity',0);$('hc').setAttribute('opacity',0)};
+}
+$('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;for(const x of $('rng').children)x.setAttribute('aria-pressed',x===b);draw()});
+new ResizeObserver(draw).observe($('cb'));
+
+/* donut + legend */
+let off=0;$('dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:var(--deep)" stroke-width="6"/>'+H.map(a=>{const s='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:'+a.c+'" stroke-width="6" stroke-dasharray="'+(a.w-.6).toFixed(2)+' '+(100-a.w+.6).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" pathLength="100"/>';off+=a.w;return s}).join('');
+$('leg').innerHTML=H.map(a=>'<li><i style="background:'+a.c+'"></i><span>'+a.n+'<small>Target '+a.t+'%</small></span><b class="num">'+a.w.toFixed(1)+'%</b></li>').join('');
+$('dr').textContent=Math.max(...H.map(a=>Math.abs(a.w-a.t))).toFixed(1)+' pts';
+
+/* holdings table */
+$('hold').innerHTML=H.map(a=>'<tr><td><div class="asset"><span class="coin" style="background:'+a.c+'">'+a.s+'</span><div><b>'+a.n+'</b><small>'+(a.s==='USD'?'USDC and cash':a.s==='L10'?'Top 10 by value, ex BTC and ETH':a.s)+'</small></div></div></td>'
+ +'<td class="r num hide-s">'+(a.s==='USD'||a.s==='L10'?'–':a.q.toLocaleString('en-US',{maximumFractionDigits:4}))+'</td>'
+ +'<td class="r num"><b>'+usd(a.v)+'</b></td>'
+ +'<td class="r num hide-s '+(a.ch>0?'up':a.ch<0?'dn':'mute')+'">'+(a.ch>0?'+':'')+a.ch.toFixed(2)+'%</td>'
+ +'<td class="r"><div class="wbar"><span class="wb"><i style="width:'+a.w+'%;background:'+a.c+'"></i></span><em class="num">'+a.w.toFixed(1)+'%</em></div><small class="tg">Target '+a.t+'%</small></td></tr>').join('');
+
+/* activity */
+const A=[
+ ['swap','Rebalanced to policy','Sold 0.012 BTC, bought 0.41 ETH','2 Dec 2026','$1,102.18',''],
+ ['fee','Management fee','November 2026','1 Dec 2026','−$58.12','dn'],
+ ['in','Deposit','Bank transfer ending 4417','18 Nov 2026','+$5,000.00','up'],
+ ['swap','Invested deposit','Bought to Balance weights over 3 days','18–20 Nov 2026','$5,000.00',''],
+ ['fee','Management fee','October 2026','1 Nov 2026','−$51.40','dn']
+];
+$('act').innerHTML=A.map(a=>'<li><span class="ai">'+svg(a[0])+'</span><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div><div class="r"><b class="num '+a[5]+'">'+a[4]+'</b><small>'+a[3]+'</small></div></li>').join('');
+
+/* documents */
+const D=[['November 2026 statement','Holdings, trades and fees · PDF'],['October 2026 statement','Holdings, trades and fees · PDF'],['2025 tax report','Cost basis and gains · CSV'],['Investment policy: Balance','Signed March 2024 · PDF']];
+$('docs').innerHTML=D.map(d=>'<li><a href="#">'+svg('doc')+'<div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+svg('dl','ic dl')+'</a></li>').join('');
+
+/* deposit / withdraw demo modal */
+const ov=$('ov');let last=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;last=b;const dep=b.dataset.open==='dep';
+ $('mt').textContent=dep?'Deposit':'Withdraw';
+ $('mmsg').textContent=dep?'Money must come from an account in your own name.':'Withdrawals are paid only to accounts you have verified.';
+ $('mlab').firstChild.textContent=dep?'From':'To';
+ $('msel').innerHTML=dep?'<option>Bank transfer · account ending 4417</option><option>Debit card ending 0932</option>':'<option>Bank account ending 4417</option><option>Verified wallet bc1q…8f3k</option>';
+ $('amt').value='';$('mres').textContent='';ov.hidden=false;$('amt').focus()});
+const close=()=>{ov.hidden=true;if(last)last.focus()};
+$('mx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+$('mgo').onclick=()=>{const v=parseFloat($('amt').value.replace(/[^0-9.]/g,''));$('mres').textContent=v>0?'Demo only: no money is moved on this preview page.':'Enter an amount to continue.'};
+
+/* theme */
+$('thm').onclick=()=>{const r=document.documentElement;if(r.dataset.skin==='onyx')delete r.dataset.skin;else r.dataset.skin='onyx';try{localStorage.setItem('hailden-theme',r.dataset.skin||'navy')}catch(e){}draw()};
+</script>
+</body>
+</html>
