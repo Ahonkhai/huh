@@ -706,13 +706,16 @@ $('bal').textContent=usd(total);
 const dep=40000;$('gain').textContent='+'+usd(total-dep);$('gainp').textContent='+'+((total/dep-1)*100).toFixed(1)+'% on money deposited';
 $('avail').textContent=usd(total);
 
-let range='1Y',animNext=true,lastW=0;
+let liveTotal=total,range='1Y',animNext=true,lastW=0,adj=0;
+const MULT={'1D':1,'1M':2,'3M':1.5,'1Y':1.2,'ALL':1},BOOST=1.15;
+function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent='+'+((v/dep-1)*100).toFixed(1)+'% on money deposited'}
 function draw(){
-  const day=range==='1D',n=day?D1.length:R[range],pts=day?D1:hist.slice(-n),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
+  const day=range==='1D',n=day?D1.length:R[range],raw0=day?D1:hist.slice(-n),m=MULT[range]*BOOST,pts=raw0.map(v=>raw0[0]+(v-raw0[0])*m),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
   const an=animNext&&!RM;animNext=false;
   const lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
   const PW=W-62,X=i=>i/(n-1)*PW,Y=v=>Ht-(v-y0)/(y1-y0)*Ht;
   const first=pts[0],last=pts[n-1],d=last-first,pc=d/first*100,neg=d<0;
+  adj=last-raw0[n-1];showBal(liveTotal);
   $('chg').classList.toggle('neg',neg);$('chg').classList.toggle('up',!neg);$('chg').classList.toggle('dn',neg);
   $('chgp').textContent=(neg?'':'+')+pc.toFixed(2)+'%';$('chga').textContent=(neg?'−':'+')+usd(Math.abs(d));
   $('chgl').textContent={'1D':'past 24 hours','1M':'past month','3M':'past 3 months','1Y':'past year','ALL':'since you joined'}[range];
@@ -811,7 +814,7 @@ function countUp(el,to,ms,fmt){if(RM){el.textContent=fmt(to);return}const t0=per
 function sweep(){document.querySelectorAll('#dn .seg').forEach(c=>c.style.strokeDasharray=c.dataset.d)}
 const dayKey=()=>new Date().toLocaleDateString('en-CA');
 function intro(){if(introDone)return;introDone=true;
-  balReady=performance.now()+1500;countUp($('bal'),total,1400,v=>usd(v));
+  balReady=performance.now()+1500;countUp($('bal'),total+adj,1400,v=>usd(v));
   if(RM)document.querySelectorAll('#dn .seg').forEach(c=>c.style.transition='none');
   requestAnimationFrame(()=>requestAnimationFrame(sweep));
   let seen=null;try{seen=localStorage.getItem('hailden-daily')}catch(e){}
@@ -839,16 +842,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('daily').hidden)closeDail
 const LV=H.map(a=>({p24:a.p/(1+a.ch/100)}));
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const flash=(el,up)=>{el.classList.remove('fu','fd');void el.offsetWidth;el.classList.add(up?'fu':'fd');setTimeout(()=>el.classList.remove('fu','fd'),700)};
-let liveTotal=total;
+
 function tick(){if(document.hidden||$('p-dashboard').hidden||!introDone)return;
   H.forEach((a,i)=>{if(a.s==='USD')return;const old=a.v;a.p*=1+gauss()*(a.s==='L10'?.0007:.0005);a.v=a.q*a.p;a.ch=(a.p/LV[i].p24-1)*100;
     const row=$('hold').querySelector('[data-i="'+i+'"]');const hv=row.querySelector('.hv'),hc=row.querySelector('.hc');
     hv.textContent=usd(a.v);if(Math.abs(a.v-old)>.005)flash(hv,a.v>old);
     hc.className='r num hide-s hc '+(a.ch>0?'up':a.ch<0?'dn':'mute');hc.textContent=(a.ch>0?'+':'')+a.ch.toFixed(2)+'%'});
   const nt=H.reduce((s,a)=>s+a.v,0);H.forEach((a,i)=>{a.w=a.v/nt*100;const row=$('hold').querySelector('[data-i="'+i+'"]');row.querySelector('.wb i').style.width=a.w+'%';row.querySelector('.wbar em').textContent=a.w.toFixed(1)+'%'});
-  if(performance.now()>balReady){$('bal').textContent=usd(nt);flash($('bal'),nt>liveTotal)}
-  $('avail').textContent=usd(nt);liveTotal=nt;
-  if(range==='1D'){D1[STEPS]=nt;draw()}}
+  const up=nt>liveTotal;liveTotal=nt;
+  if(range==='1D'){D1[STEPS]=nt;draw()}else if(performance.now()>balReady)showBal(nt)
+  else $('avail').textContent=usd(nt+adj);
+  if(performance.now()>balReady)flash($('bal'),up)}
 let balReady=0,tickMs=3000,tickT=setInterval(tick,tickMs);
 /* test panel: open dashboard.html?test. Simulates market days to check the motion. */
 if(new URLSearchParams(location.search).has('test')){
