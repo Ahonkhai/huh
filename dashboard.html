@@ -682,7 +682,7 @@ const findAcc=id=>{if(id===MASTER.id)return MASTER;try{const rm=JSON.parse(local
 const SID=(()=>{try{const c=[sessionStorage.getItem('hailden-session'),localStorage.getItem('hailden-session')].filter(Boolean);return c.find(findAcc)||c[0]||null}catch(e){return null}})();
 const ACC=SID?findAcc(SID):null;
 if(!ACC){try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session')}catch(e){}location.replace('login.html')}
-const ZERO=true,ACCID=ACC?ACC.id:'';
+const ZERO=ACC!==MASTER,ACCID=ACC?ACC.id:'';
 /* signed-in accounts are kept in Supabase: check the session and refresh the balance */
 (async()=>{const c=window.HAILDEN_SUPABASE||{};if(!(c.url&&c.key&&window.supabase)||!ACC||ACC===MASTER||!localStorage.getItem('hailden-remote'))return;
   const sb=window.supabase.createClient(c.url,c.key);let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){return}
