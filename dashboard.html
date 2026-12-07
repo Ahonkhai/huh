@@ -7,6 +7,7 @@
 <title>Client dashboard · Hailden</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20273%20259'%3E%3Crect%20width='273'%20height='259'%20rx='56'%20fill='%23000'/%3E%3Cpath%20d='M76%20150L126%20100L146%20122L205%2063M180%2063H205V88M90%20182L122%20150M132%20184L162%20154'%20fill='none'%20stroke='%23f2f2f2'%20stroke-width='17'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0a2540">
+<script>try{if(!(sessionStorage.getItem("hailden-session")||localStorage.getItem("hailden-session")))location.replace("login.html")}catch(e){}</script>
 <script>try{if(localStorage.getItem("hailden-theme")==="onyx")document.documentElement.dataset.skin="onyx"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -493,7 +494,7 @@ td,th{padding-left:8px;padding-right:8px}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lot">
     <h2 id="lot">Log out of Hailden?</h2>
     <p class="msg">You will need to sign in again to see your account.</p>
-    <div class="row"><button class="btn sec" type="button" id="lox">Cancel</button><a class="btn pri" href="login.html">Log out</a></div>
+    <div class="row"><button class="btn sec" type="button" id="lox">Cancel</button><a class="btn pri" href="login.html" onclick="try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session')}catch(e){}">Log out</a></div>
   </div>
 </div>
 <div class="ov sheet" id="more" hidden>

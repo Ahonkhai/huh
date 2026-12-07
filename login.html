@@ -128,7 +128,7 @@ input[aria-invalid=true]{border-color:var(--dn)}
         <form id="f-in" novalidate>
           <label>Email<input type="email" id="in-email" autocomplete="username" required></label>
           <label>Password<div class="pw"><input type="password" id="in-pw" autocomplete="current-password" required><button type="button" data-show="in-pw">Show</button></div></label>
-          <div class="row"><label class="chk" style="display:grid"><input type="checkbox"><span>Keep me signed in on this device</span></label><button class="linkbtn" type="button" data-go="s-forgot">Forgot password?</button></div>
+          <div class="row"><label class="chk" style="display:grid"><input type="checkbox" id="keep"><span>Keep me signed in on this device</span></label><button class="linkbtn" type="button" data-go="s-forgot">Forgot password?</button></div>
           <p class="err" id="in-err" aria-live="polite"></p>
           <button class="btn pri" type="submit">Sign in</button>
         </form>
@@ -189,7 +189,7 @@ input[aria-invalid=true]{border-color:var(--dn)}
         <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
         <h1>Confirm your email</h1>
         <p class="sub">We sent a link to <b id="ver-to"></b>. Open it to confirm your address, then we will guide you through identity checks and choosing a strategy.</p>
-        <button class="btn pri" type="button" onclick="location.href='dashboard.html'">Preview the client area</button>
+        <button class="btn pri" type="button" onclick="signIn('preview');location.href='dashboard.html'">Preview the client area</button>
         <p class="note" style="margin-top:14px">Did not get it? <button class="linkbtn" type="button" id="resend">Send again</button></p>
       </section>
     </div>
@@ -214,10 +214,18 @@ const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const fail=(el,msg,box)=>{el.setAttribute('aria-invalid','true');$(box).textContent=msg;el.focus();return false};
 const clear=f=>{for(const i of f.querySelectorAll('[aria-invalid]'))i.removeAttribute('aria-invalid')};
 
-$('f-in').onsubmit=e=>{e.preventDefault();clear(e.target);$('in-err').textContent='';
+/* Test account only: no real sign-in exists yet. Remove before launch. */
+const TEST='4d1139f36681a4f1ff593109ce822eb00531d917ee5d355fcac20cffbf7a7338';
+function signIn(who){try{(document.getElementById('keep').checked?localStorage:sessionStorage).setItem('hailden-session',who)}catch(x){}}
+$('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').textContent='';
   if(!okEmail($('in-email').value))return fail($('in-email'),'Enter the email address you signed up with.','in-err');
   if(!$('in-pw').value)return fail($('in-pw'),'Enter your password.','in-err');
-  $('in-pw').value='';show('s-2fa');$('code').querySelector('input').focus()};
+  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+  let ok=false;try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('in-email').value.trim().toLowerCase()+':'+$('in-pw').value));
+    ok=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===TEST}catch(x){}
+  btn.disabled=false;$('in-pw').value='';
+  if(!ok)return fail($('in-pw'),'Email or password is incorrect.','in-err');
+  signIn('test');location.href='dashboard.html'};
 
 const cells=[...$('code').querySelectorAll('input')];
 cells.forEach((c,i)=>{c.addEventListener('input',()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&cells[i+1])cells[i+1].focus()});
