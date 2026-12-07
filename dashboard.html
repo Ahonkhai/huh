@@ -137,6 +137,14 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;z-index:50}
 .ov[hidden]{display:none}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);font-weight:500;margin-left:12px;vertical-align:middle;letter-spacing:.02em}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--up);animation:pls 2s infinite}
+@keyframes pls{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+#hold .hv,#bal{transition:color .8s ease}
+#hold .hv.fu,#bal.fu{color:var(--up);transition:none}#hold .hv.fd,#bal.fd{color:var(--dn);transition:none}
+.wb i{transition:width .6s ease}
+.dl li small{display:block;color:var(--mute);font-size:12px}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
 /* motion */
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drw 1.4s cubic-bezier(.45,0,.2,1) forwards}
 @keyframes drw{to{stroke-dashoffset:0}}
@@ -328,7 +336,7 @@ td,th{padding-left:8px;padding-right:8px}
     </div>
 
     <section class="card" aria-labelledby="hd">
-      <div class="ch"><h2 id="hd">Holdings</h2><a href="#">Download CSV</a></div>
+      <div class="ch"><h2 id="hd">Holdings<span class="live" title="Sample prices, updating every few seconds"><i></i>Live</span></h2><a href="#">Download CSV</a></div>
       <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Asset</th><th class="r hide-s">Quantity</th><th class="r">Value</th><th class="r hide-s">24h</th><th class="r">Weight</th></tr></thead>
@@ -573,9 +581,9 @@ addEventListener('hashchange',go);
 /* sample holdings, Balance policy */
 const H=[
  {s:'BTC',n:'Bitcoin',q:0.2741,p:91840,ch:1.42,t:50,c:'var(--a1)'},
- {s:'ETH',n:'Ether',q:3.912,p:3118,ch:-0.86,t:25,c:'var(--a2)'},
+ {s:'ETH',n:'Ether',q:3.912,p:3118,ch:-0.86,t:25,c:'var(--a2)',y:3.1,yl:'staking'},
  {s:'L10',n:'Large-cap basket',q:1,p:4605,ch:2.11,t:10,c:'var(--a3)'},
- {s:'USD',n:'Stablecoins and cash',q:7180,p:1,ch:0,t:15,c:'var(--a4)'}
+ {s:'USD',n:'Stablecoins and cash',q:7180,p:1,ch:0,t:15,c:'var(--a4)',y:4.2,yl:'yield'}
 ];
 H.forEach(a=>a.v=a.q*a.p);
 const total=H.reduce((s,a)=>s+a.v,0);H.forEach(a=>a.w=a.v/total*100);
@@ -625,14 +633,15 @@ $('dr').textContent=Math.max(...H.map(a=>Math.abs(a.w-a.t))).toFixed(1)+' pts';
 
 /* holdings table */
 const LOGO={
+ YLD:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1F7A55"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 24v-9"/><path d="M16 15c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5zM16 18c0-3-2.3-5-5.5-5 0 3 2.3 5 5.5 5z"/></g></svg>',
  BTC:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F7931A"/><g transform="rotate(14 16 16)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 9h6.2a3 3 0 0 1 0 6h-6.2M11.5 15h7a3.2 3.2 0 0 1 0 6.4h-7M12.5 9v12.4M14 6.8V9M17 6.8V9M14 21.4v2.2M17 21.4v2.2"/></g></svg>',
  ETH:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#fff" fill-opacity=".6" d="M16 5v8.1l6.9 3.1z"/><path fill="#fff" d="M16 5L9.1 16.2l6.9-3.1z"/><path fill="#fff" fill-opacity=".6" d="M16 21.5V27l6.9-9.6z"/><path fill="#fff" d="M16 27v-5.5l-6.9-4.1z"/><path fill="#fff" fill-opacity=".2" d="M16 20.2l6.9-4-6.9-3.1z"/><path fill="#fff" fill-opacity=".6" d="M9.1 16.2l6.9 4v-7.1z"/></svg>',
  L10:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#3A4A66"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M16 8l8 4-8 4-8-4z"/><path d="M8 16l8 4 8-4" stroke-opacity=".8"/><path d="M8 20l8 4 8-4" stroke-opacity=".55"/></g></svg>',
  USD:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2775CA"/><g fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="2" d="M19.4 12.6c-.2-1.6-1.6-2.6-3.4-2.6-2 0-3.4 1-3.4 2.5 0 3.6 7.1 2 7.1 5.8 0 1.6-1.6 2.7-3.7 2.7-2 0-3.5-1.1-3.7-2.8M16 8v2M16 21v2.2"/><path stroke-width="1.6" d="M12 6.6a10.4 10.4 0 0 0 0 18.8M20 6.6a10.4 10.4 0 0 1 0 18.8"/></g></svg>'};
-$('hold').innerHTML=H.map(a=>'<tr><td><div class="asset"><span class="coin logo" title="'+a.n+'">'+LOGO[a.s]+'</span><div><b>'+a.n+'</b><small>'+(a.s==='USD'?'USDC and cash':a.s==='L10'?'Top 10 by value, ex BTC and ETH':a.s)+'</small></div></div></td>'
+$('hold').innerHTML=H.map((a,i)=>'<tr data-i="'+i+'"><td><div class="asset"><span class="coin logo" title="'+a.n+'">'+LOGO[a.s]+'</span><div><b>'+a.n+'</b><small>'+(a.s==='USD'?'USDC and cash · '+a.y+'% APY, variable':a.s==='L10'?'Top 10 by value, ex BTC and ETH':a.s==='ETH'?'ETH · staked, '+a.y+'% APR, variable':a.s)+'</small></div></div></td>'
  +'<td class="r num hide-s">'+(a.s==='USD'||a.s==='L10'?'–':a.q.toLocaleString('en-US',{maximumFractionDigits:4}))+'</td>'
- +'<td class="r num"><b>'+usd(a.v)+'</b></td>'
- +'<td class="r num hide-s '+(a.ch>0?'up':a.ch<0?'dn':'mute')+'">'+(a.ch>0?'+':'')+a.ch.toFixed(2)+'%</td>'
+ +'<td class="r num"><b class="hv">'+usd(a.v)+'</b></td>'
+ +'<td class="r num hide-s hc '+(a.ch>0?'up':a.ch<0?'dn':'mute')+'">'+(a.ch>0?'+':'')+a.ch.toFixed(2)+'%</td>'
  +'<td class="r"><div class="wbar"><span class="wb"><i style="width:'+a.w+'%;background:'+a.c+'"></i></span><em class="num">'+a.w.toFixed(1)+'%</em></div><small class="tg">Target '+a.t+'%</small></td></tr>').join('');
 
 /* activity */
@@ -695,7 +704,7 @@ function countUp(el,to,ms,fmt){if(RM){el.textContent=fmt(to);return}const t0=per
 function sweep(){document.querySelectorAll('#dn .seg').forEach(c=>c.style.strokeDasharray=c.dataset.d)}
 const dayKey=()=>new Date().toLocaleDateString('en-CA');
 function intro(){if(introDone)return;introDone=true;
-  countUp($('bal'),total,1400,v=>usd(v));
+  balReady=performance.now()+1500;countUp($('bal'),total,1400,v=>usd(v));
   if(RM)document.querySelectorAll('#dn .seg').forEach(c=>c.style.transition='none');
   requestAnimationFrame(()=>requestAnimationFrame(sweep));
   let seen=null;try{seen=localStorage.getItem('hailden-daily')}catch(e){}
@@ -709,13 +718,29 @@ function daily(){
   const wk=hist.slice(-8),lo=Math.min(...wk),hi=Math.max(...wk),Y=v=>58-(v-lo)/((hi-lo)||1)*52,col=neg?'var(--dn)':'var(--up)';
   let p='';wk.forEach((v,i)=>p+=(i?'L':'M')+(i/7*(SW-6)).toFixed(1)+' '+Y(v).toFixed(1));
   $('dsp').innerHTML='<path d="'+p+'" pathLength="1" class="draw" fill="none" style="stroke:'+col+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle class="fadein" cx="'+(SW-6)+'" cy="'+Y(wk[7]).toFixed(1)+'" r="4" style="fill:'+col+'"/>';
-  $('dlist').innerHTML=H.filter(a=>a.s!=='USD').map((a,i)=>'<li style="animation-delay:'+(.35+i*.12)+'s"><span class="coin logo">'+LOGO[a.s]+'</span>'+a.n+'<b class="num '+(a.ch<0?'dn':'up')+'">'+(a.ch<0?'−':'+')+Math.abs(a.ch).toFixed(2)+'%</b></li>').join('');
+  const yd=H.reduce((s,a)=>s+(a.y?a.v*a.y/100/365:0),0);
+  $('dlist').innerHTML=H.filter(a=>a.s!=='USD').map((a,i)=>'<li style="animation-delay:'+(.35+i*.12)+'s"><span class="coin logo">'+LOGO[a.s]+'</span>'+a.n+'<b class="num '+(a.ch<0?'dn':'up')+'">'+(a.ch<0?'−':'+')+Math.abs(a.ch).toFixed(2)+'%</b></li>').join('')
+   +'<li style="animation-delay:.71s"><span class="coin logo">'+LOGO.YLD+'</span><span>Yield earned<small>ETH staking and stablecoin yield. Rates vary.</small></span><b class="num up">+'+usd(yd)+'</b></li>';
   $('daily').hidden=false;$('dok').focus();
   countUp(dp,Math.abs(pc),1100,v=>sg(d)+v.toFixed(2)+'%')}
 function closeDaily(){$('daily').hidden=true;try{localStorage.setItem('hailden-daily',dayKey())}catch(e){}}
 $('dok').onclick=closeDaily;$('dx').onclick=closeDaily;$('dv').addEventListener('click',closeDaily);
 $('daily').addEventListener('click',e=>{if(e.target===$('daily'))closeDaily()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('daily').hidden)closeDaily()});
+/* live sample prices: small random moves every few seconds */
+const LV=H.map(a=>({p24:a.p/(1+a.ch/100)}));
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const flash=(el,up)=>{el.classList.remove('fu','fd');void el.offsetWidth;el.classList.add(up?'fu':'fd');setTimeout(()=>el.classList.remove('fu','fd'),700)};
+let liveTotal=total;
+function tick(){if(document.hidden||$('p-dashboard').hidden||!introDone)return;
+  H.forEach((a,i)=>{if(a.s==='USD')return;const old=a.v;a.p*=1+gauss()*(a.s==='L10'?.0007:.0005);a.v=a.q*a.p;a.ch=(a.p/LV[i].p24-1)*100;
+    const row=$('hold').querySelector('[data-i="'+i+'"]');const hv=row.querySelector('.hv'),hc=row.querySelector('.hc');
+    hv.textContent=usd(a.v);if(Math.abs(a.v-old)>.005)flash(hv,a.v>old);
+    hc.className='r num hide-s hc '+(a.ch>0?'up':a.ch<0?'dn':'mute');hc.textContent=(a.ch>0?'+':'')+a.ch.toFixed(2)+'%'});
+  const nt=H.reduce((s,a)=>s+a.v,0);H.forEach((a,i)=>{a.w=a.v/nt*100;const row=$('hold').querySelector('[data-i="'+i+'"]');row.querySelector('.wb i').style.width=a.w+'%';row.querySelector('.wbar em').textContent=a.w.toFixed(1)+'%'});
+  if(performance.now()>balReady){$('bal').textContent=usd(nt);flash($('bal'),nt>liveTotal)}
+  $('avail').textContent=usd(nt);liveTotal=nt}
+let balReady=0;setInterval(tick,3000);
 /* logout + more */
 const lo=$('lo'),more=$('more');
 document.addEventListener('click',e=>{if(e.target.closest('[data-logout]')){more.hidden=true;lo.hidden=false;$('lox').focus()}
