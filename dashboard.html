@@ -686,11 +686,11 @@ const H=[
  {s:'L10',n:'Large-cap basket',q:1,p:4605,ch:2.11,t:10,c:'var(--a3)'},
  {s:'USD',n:'Stablecoins and cash',q:7180,p:1,ch:0,t:15,c:'var(--a4)',y:4.2,yl:'yield'}
 ];
-/* simulated growth: +4 to 5% per past day, but the latest 24 hours is +3%; anchored to the launch day (a fixed daily rate per day, same for every visit) */
-const fr=x=>x-Math.floor(x),rd=k=>k===ELAPSED?.03:.04+.01*fr(Math.sin((k+1)*12.9898)*43758.5453);
+/* simulated growth: +4 to 5% per past day, but the latest 24 hours and each asset's 24h are random 3-7%; anchored to the launch day (a fixed daily rate per day, same for every visit) */
+const fr=x=>x-Math.floor(x),rd=k=>k===ELAPSED?.03+.04*fr(Math.sin((k+3)*39.346)*43758.5453):.04+.01*fr(Math.sin((k+1)*12.9898)*43758.5453);
 const ELAPSED=Math.max(0,Math.floor((Date.now()-Date.UTC(2026,11,7))/864e5));
 let G=1;for(let k=1;k<=ELAPSED;k++)G*=1+rd(k);
-H.forEach((a,i)=>{if(a.s==='USD')a.q*=G;else{a.p*=G;a.ch=rd(ELAPSED)*100*[1,.92,1.08][i]}});
+H.forEach((a,i)=>{if(a.s==='USD')a.q*=G;else a.p*=G;a.ch=3+4*fr(Math.sin((i+1)*78.233+ELAPSED*3.1)*43758.5453)});
 H.forEach(a=>a.v=a.q*a.p);
 const total=H.reduce((s,a)=>s+a.v,0);H.forEach(a=>a.w=a.v/total*100);
 
