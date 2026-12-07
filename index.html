@@ -462,13 +462,6 @@ h1,h2{letter-spacing:-.02em}
 .anim .route.rv .dot,.anim .route.rv.in .st .dot{transform:none}
 .tst::before{content:none}
 .tst .av{color:var(--ink);font-weight:600;font-size:14px}
-.sc.feat{background:var(--panel)}
-.pop{position:static;transform:none;background:none;color:var(--sky);padding:0;border-radius:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
-.sc.feat .sc-top{margin-top:0}
-.lvl{margin-right:0}
-.sig{height:56px;border-radius:6px}
-.mix{display:block}
-.thin{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;margin-bottom:14px}
 .cust{display:grid;align-content:center}
 .cn{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:var(--panel);display:grid;gap:4px}
 .cn.main{border-color:var(--edge);background:color-mix(in srgb,var(--sky) 6%,var(--panel))}
@@ -480,6 +473,9 @@ h1,h2{letter-spacing:-.02em}
 @media(prefers-reduced-motion:no-preference){.anim .rv{transform:translateY(12px)}.anim .rv.in{transform:none}}
 @media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(2){border-right:0;margin-right:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px}.route::before{width:1px;height:auto;left:20px}.st{grid-template-columns:40px minmax(0,1fr)}}
 @media(max-width:760px){.facts{margin-top:36px;padding-bottom:44px}.facts>div{padding-top:16px}.facts dd{font-size:15px}}
+.sc .tag{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--sky);font-size:13px;letter-spacing:0;text-transform:none}
+.card.sc{border-radius:14px}
+.anim .rv.in.card.sc:hover,.card.sc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -1038,11 +1034,11 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const sp of strata.quer
 function wave(a,f){let d='';for(let x=0;x<=400;x+=4){const y=38-a*(Math.sin(x*Math.PI*2/200*f)*.6+Math.sin(x*Math.PI*2/100*f+1.3)*.3+Math.sin(x*Math.PI*2/50+.7)*.1*f);d+=(x?'L':'M')+x+' '+y.toFixed(1)}return d}
 const vol=[{a:4,f:1,lv:1},{a:11,f:1,lv:2},{a:20,f:2,lv:3}];
 document.getElementById('cards').innerHTML=strategies.map((s,i)=>{const v=vol[i],line=wave(v.a,v.f),on=assets.filter(a=>s.w[a.k]);
-return '<article class="card sc'+(i==1?' feat':'')+'" style="--d:'+(i*.12)+'s">'
-+'<div class="sc-top"><span class="tag">'+s.risk+'</span>'+(i==1?'<span class="pop">Most chosen</span>':'')+'<span class="lvl" aria-hidden="true">'+[1,2,3].map(n=>'<i'+(n<=v.lv?' class="on"':'')+'></i>').join('')+'</span></div>'
+return '<article class="card sc'+(i==1?' feat':'')+'" style="--d:'+(i*.12)+'s">'+(i==1?'<span class="pop">Most chosen</span>':'')+'<span class="num" aria-hidden="true">0'+(i+1)+'</span>'
++'<div class="sc-top"><span class="tag">'+s.risk+'</span><span class="lvl" aria-hidden="true">'+[1,2,3].map(n=>'<i'+(n<=v.lv?' class="on"':'')+'></i>').join('')+'</span></div>'
 +'<h3>'+s.n+'</h3>'
-+'<div class="sig" aria-hidden="true"><svg viewBox="0 0 200 72" preserveAspectRatio="none"><g class="wv"><path d="'+line+'L400 72L0 72Z" class="wf"/><path d="'+line+'" class="ws"/></g></svg></div>'
-+'<div class="mix"><div class="thin" aria-hidden="true">'+on.map(a=>'<span style="flex:'+s.w[a.k]+' 1 0;background:'+a.c+'"></span>').join('')+'</div>'
++'<div class="sig" aria-hidden="true"><svg viewBox="0 0 200 72" preserveAspectRatio="none"><g class="wv"><path d="'+line+'L400 72L0 72Z" class="wf"/><path d="'+line+'" class="ws"/></g></svg><span>Volatility signature</span></div>'
++'<div class="mix"><div class="jar" aria-hidden="true"><div class="fill">'+on.map(a=>'<span style="flex:'+s.w[a.k]+' 1 0;background:'+a.c+'"></span>').join('')+'</div></div>'
 +'<ul class="alw">'+on.map(a=>'<li><i style="background:'+a.c+'"></i><span>'+a.n+'</span><b>'+s.w[a.k]+'%</b></li>').join('')+'</ul></div>'
 +'<ul class="pts">'+s.pts.filter(p=>p!="Our most chosen strategy").map(p=>'<li>'+p+'</li>').join('')+'</ul>'
 +'<div class="meta"><div><span class="mute">Minimum</span><b>'+s.min+'</b></div><div><span class="mute">Rebalancing</span><b>'+s.reb+'</b></div></div></article>'}).join('');
