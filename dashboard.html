@@ -417,7 +417,7 @@ td,th{padding-left:8px;padding-right:8px}
             </div>
             <div class="d-crypto frm" style="gap:16px" hidden>
               <fieldset class="opts"><legend>Coin</legend><div class="coins" id="dcoins"></div></fieldset>
-              <label class="d-net" hidden>Network<select id="dnet"><option value="ERC20">Ethereum (ERC-20)</option><option value="TRC20">Tron (TRC-20)</option><option value="SPL">Solana</option></select></label>
+              <label class="d-net" hidden>Network<select id="dnet"><option value="ERC20">Ethereum (ERC-20)</option><option value="TRC20">Tron (TRC-20)</option></select></label>
               <div class="dep-addr">
                 <div class="qr" id="dqr" aria-hidden="true"></div>
                 <div class="dep-info">
@@ -459,7 +459,7 @@ td,th{padding-left:8px;padding-right:8px}
               <legend>Coin</legend>
               <div class="coins" id="wcoins"></div>
             </fieldset>
-            <label class="w-crypto w-net" hidden>Network<select id="wnet"><option value="ERC20">Ethereum (ERC-20)</option><option value="TRC20">Tron (TRC-20)</option><option value="SPL">Solana</option></select></label>
+            <label class="w-crypto w-net" hidden>Network<select id="wnet"><option value="ERC20">Ethereum (ERC-20)</option><option value="TRC20">Tron (TRC-20)</option></select></label>
             <p class="netfix w-crypto" id="wnetfix" hidden></p>
             <label class="w-crypto" hidden>Your wallet address<span class="addr"><input name="waddr" id="waddr" autocomplete="off" spellcheck="false" placeholder="bc1q…"><button type="button" id="wpaste">Paste</button></span></label>
             <label>Amount (USD)<input name="wamt" id="wamt" inputmode="decimal" placeholder="Minimum $100"></label>
@@ -867,7 +867,7 @@ const WC={BTC:{n:'Bitcoin',net:'Bitcoin network',p:()=>H[0].p,fee:4.5,dp:6,ph:'b
  ETH:{n:'Ether',net:'Ethereum (ERC-20)',p:()=>H[1].p,fee:2.8,dp:5,ph:'0x…',re:/^0x[a-fA-F0-9]{40}$/},
  SOL:{n:'Solana',net:'Solana',p:()=>142.6,fee:.01,dp:4,ph:'Solana address',re:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/},
  USDT:{n:'Tether',p:()=>1,dp:2}};
-const UNET={ERC20:{net:'Ethereum (ERC-20)',fee:3.2,ph:'0x…',re:/^0x[a-fA-F0-9]{40}$/},TRC20:{net:'Tron (TRC-20)',fee:1,ph:'T…',re:/^T[1-9A-HJ-NP-Za-km-z]{33}$/},SPL:{net:'Solana',fee:.01,ph:'Solana address',re:/^[1-9A-HJ-NP-Za-km-z]{32,44}$/}};
+const UNET={ERC20:{net:'Ethereum (ERC-20)',fee:3.2,ph:'0x…',re:/^0x[a-fA-F0-9]{40}$/},TRC20:{net:'Tron (TRC-20)',fee:1,ph:'T…',re:/^T[1-9A-HJ-NP-Za-km-z]{33}$/}};
 $('wcoins').innerHTML=Object.keys(WC).map((k,i)=>'<label><input type="radio" name="wc" value="'+k+'"'+(i?'':' checked')+'><span>'+LOGO[k]+k+'</span></label>').join('');
 const wf=$('wform'),wv=n=>wf.querySelector('[name='+n+']:checked').value;
 function wInfo(){const m=wv('wm'),amt=parseFloat(($('wamt').value||'').replace(/[$,\s]/g,''))||0;
@@ -922,14 +922,13 @@ const DEPOSIT_ADDRESSES={
   SOL:'9nnnLu4AiLctu5tzRN7mEaJkpQBYjERdk49vMu18CXoP',
   USDT:{
     ERC20:'0xc9376c2E238b91D72760f726370BC17FC570E096',
-    TRC20:'TKad2h4V848HWCuCuSeH2YhhHH7HVPehuW',
-    SPL:''   /* USDT on Solana: not set yet */
+    TRC20:'TKad2h4V848HWCuCuSeH2YhhHH7HVPehuW'
   }
 };
 const depositAddress=(coin,net)=>{const a=DEPOSIT_ADDRESSES[coin];return typeof a==='object'?a[net]||'':a||''};
 /* ======================================================================= */
 /* deposit: bank or crypto (BTC, ETH, SOL, USDT). Addresses are samples and not real. */
-const DCONF={BTC:'2 network confirmations',ETH:'12 network confirmations',SOL:'1 finalised confirmation'},UCONF={ERC20:'12 network confirmations',TRC20:'20 network confirmations',SPL:'1 finalised confirmation'};
+const DCONF={BTC:'2 network confirmations',ETH:'12 network confirmations',SOL:'1 finalised confirmation'},UCONF={ERC20:'12 network confirmations',TRC20:'20 network confirmations'};
 $('dcoins').innerHTML=Object.keys(WC).map((k,i)=>'<label><input type="radio" name="dc" value="'+k+'"'+(i?'':' checked')+'><span>'+LOGO[k]+k+'</span></label>').join('');
 const df=$('dform'),dv=n=>df.querySelector('[name='+n+']:checked').value;
 function realQR(text){if(!text)return '';const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let c='';
