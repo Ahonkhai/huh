@@ -513,6 +513,12 @@ table.stack code{word-break:break-all}
 @media(max-width:900px){.ptg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pt{padding:18px 16px;gap:14px}.pt b{font-size:16px}.pt svg{width:36px;height:36px;padding:8px}}
 @media(max-width:420px){.ptg{grid-template-columns:minmax(0,1fr)}}
+.fund{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fund li{margin:0;display:flex;flex-direction:column;gap:18px;padding:28px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.fund svg{width:48px;height:48px;padding:11px;border-radius:50%;background:color-mix(in srgb,var(--sky) 14%,transparent);stroke:var(--sky);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fund b{font-size:22px;font-weight:600}
+#funding .lede a{color:var(--sky)}
+@media(max-width:760px){.fund{grid-template-columns:minmax(0,1fr);gap:12px}.fund li{flex-direction:row;align-items:center;padding:18px 20px}.fund b{font-size:18px}.fund svg{width:42px;height:42px;padding:10px}}
 </style>
 </head>
 <body>
@@ -596,6 +602,17 @@ table.stack code{word-break:break-all}
       </div>
     </div>
     <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="funding" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your money, your way</h2>
+      <p class="lede">For more information on deposits, withdrawals and how to fund your trading account, <a href="#support">visit our support page</a>.</p>
+    </div>
+    <ul class="fund"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><b>Instant deposit</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5"/><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/></svg><b>Fast withdrawal</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg><b>0% commission</b></li></ul>
+    <p class="act" style="margin-top:28px"><a class="btn sec" href="#support">Deposits and withdrawals help</a></p>
   </div>
 </section>
 
@@ -872,6 +889,37 @@ table.stack code{word-break:break-all}
 </article>
 </main>
 
+<main class="view" id="v-support" hidden>
+<article class="band">
+  <div class="wrap doc">
+    <h1>Deposits and withdrawals</h1>
+    <p class="lede" style="margin-top:20px">How to fund your trading account, take money out, and what to expect at each step.</p>
+    <div class="toc">
+      <a href="#sp-fund">Funding your account</a><a href="#sp-dep">Deposits</a><a href="#sp-wd">Withdrawals</a><a href="#sp-fees">Fees</a><a href="#sp-help">Get help</a>
+    </div>
+
+    <h2 id="sp-fund">Funding your account</h2>
+    <p>Your account must be open and verified before you can deposit. Verification includes identity and source-of-funds checks, which the law requires before we can accept your money.</p>
+    <p>Payments must come from an account in your own name. We do not accept payments from third parties.</p>
+
+    <h2 id="sp-dep">Deposits</h2>
+    <p>Accepted payment methods: <span class="blank">To add</span></p>
+    <p>Minimum deposit: <span class="blank">To add</span></p>
+    <p>Time to credit your account: <span class="blank">To add for each method</span></p>
+
+    <h2 id="sp-wd">Withdrawals</h2>
+    <p>Withdrawals are paid only to bank accounts or wallets in your name that you have verified in advance. For your security, adding a new destination may require extra checks.</p>
+    <p>Processing time: <span class="blank">To add for each method</span></p>
+
+    <h2 id="sp-fees">Fees</h2>
+    <p>We charge no commission on deposits or withdrawals. Your bank, card provider or the blockchain network may charge their own fees. See <a href="#fees">our fees</a> for account charges.</p>
+
+    <h2 id="sp-help">Get help</h2>
+    <p>If a payment has not arrived or you have a question, <a href="#contact">contact us</a>. We will never ask for your passwords, seed phrase or private keys.</p>
+  </div>
+</article>
+</main>
+
 <main class="view" id="v-blog" hidden>
 <header class="band" style="padding-bottom:0">
   <div class="wrap head" style="margin-bottom:0">
@@ -1007,7 +1055,7 @@ table.stack code{word-break:break-all}
     <div class="fgrid">
       <div><a class="logo" href="#top" style="padding:0">Hailden Digital Assets</a><p class="small" style="margin-top:10px;max-width:36ch">Managed crypto portfolios with segregated cold storage and monthly reporting.</p></div>
       <div><b>Company</b><a href="#about">About</a><a href="#team">Team</a><a href="#blog">Blog</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#fees">Fees</a></div>
-      <div><b>Clients</b><a href="#strategies">Strategies</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div><b>Clients</b><a href="#strategies">Strategies</a><a href="#support">Deposits and withdrawals</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
       <div><b>Legal</b><a href="#riskh">Risk warning</a><a href="#cookie-policy">Cookie policy</a><a href="#privacy-policy">Privacy policy</a><a href="#terms">Terms of use</a><button class="lnk" type="button" id="ck-open">Cookie settings</button></div>
     </div>
     <div class="legal">
@@ -1203,7 +1251,7 @@ const renderPost=p=>{
 };
 
 document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=h[i]||''))});
-const views={about:'v-about',team:'v-team',blog:'v-blog','cookie-policy':'v-cookies','privacy-policy':'v-privacy',terms:'v-terms'};
+const views={about:'v-about',team:'v-team',blog:'v-blog','cookie-policy':'v-cookies','privacy-policy':'v-privacy',terms:'v-terms',support:'v-support'};
 const route=()=>{
   const h=location.hash.slice(1),post=posts.find(p=>'blog-'+p.id===h),el=h&&!views[h]&&!post?document.getElementById(h):null,inView=el&&el.closest('.view');
   let v=views[h]||(inView?inView.id:'v-home');
