@@ -441,13 +441,13 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
 .hbg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;display:block;opacity:0;transform:scale(1.08);transition:opacity 2.6s ease .2s,transform 7s cubic-bezier(.2,.6,.2,1) .2s}
 .hbg.ok img{opacity:.5;transform:none}
 :root[data-skin=onyx] .hbg.ok img{opacity:.58}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent) 15%,color-mix(in srgb,var(--bg) 45%,transparent) 42%,transparent 62%),linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 60%,transparent) 35%,transparent 70%);z-index:0}
-@media(max-width:760px){.hbg img{object-position:62% 30%}.hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 35%,transparent),color-mix(in srgb,var(--bg) 75%,transparent))}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 48% 42% at 76% 30%,color-mix(in srgb,var(--bg) 72%,transparent),transparent 100%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent) 15%,color-mix(in srgb,var(--bg) 45%,transparent) 42%,transparent 62%),linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 60%,transparent) 35%,transparent 70%);z-index:0}
+@media(max-width:760px){.hbg img{object-position:62% 30%}.hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 45%,transparent) 0,color-mix(in srgb,var(--bg) 72%,transparent) 30%,color-mix(in srgb,var(--bg) 72%,transparent) 55%,color-mix(in srgb,var(--bg) 40%,transparent) 80%)}}
 @media(prefers-reduced-motion:reduce){.hbg img{transition:none;transform:none}}
+.hero .lede{color:color-mix(in srgb,var(--ink) 90%,var(--mute));text-shadow:0 1px 2px var(--bg),0 0 18px var(--bg)}
 </style>
 </head>
 <body>
-<div class="sample"><span class="lg">Draft website: the company name, figures, fees and contact details are sample content to replace before launch.</span><span class="sm">Draft site: sample details to replace before launch.</span></div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
