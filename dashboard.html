@@ -706,16 +706,18 @@ $('bal').textContent=usd(total);
 const dep=40000;$('gain').textContent='+'+usd(total-dep);$('gainp').textContent='+'+((total/dep-1)*100).toFixed(1)+'% on money deposited';
 $('avail').textContent=usd(total);
 
-let liveTotal=total,range='1Y',animNext=true,lastW=0,adj=0;
 const MULT={'1D':1,'1M':2,'3M':1.5,'1Y':1.2,'ALL':1},BOOST=1.15;
+let liveTotal=total,range='1Y',animNext=true,lastW=0;
+const adj=(total-hist[0])*(BOOST-1);
+
 function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent='+'+((v/dep-1)*100).toFixed(1)+'% on money deposited'}
 function draw(){
-  const day=range==='1D',n=day?D1.length:R[range],raw0=day?D1:hist.slice(-n),m=MULT[range]*BOOST,pts=raw0.map(v=>raw0[0]+(v-raw0[0])*m),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
+  const day=range==='1D',n=day?D1.length:R[range],raw0=day?D1:hist.slice(-n),m=MULT[range]*BOOST,pts=raw0.map(v=>raw0[n-1]+adj+(v-raw0[n-1])*m),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
   const an=animNext&&!RM;animNext=false;
   const lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
   const PW=W-62,X=i=>i/(n-1)*PW,Y=v=>Ht-(v-y0)/(y1-y0)*Ht;
   const first=pts[0],last=pts[n-1],d=last-first,pc=d/first*100,neg=d<0;
-  adj=last-raw0[n-1];showBal(liveTotal);
+  showBal(liveTotal);
   $('chg').classList.toggle('neg',neg);$('chg').classList.toggle('up',!neg);$('chg').classList.toggle('dn',neg);
   $('chgp').textContent=(neg?'':'+')+pc.toFixed(2)+'%';$('chga').textContent=(neg?'−':'+')+usd(Math.abs(d));
   $('chgl').textContent={'1D':'past 24 hours','1M':'past month','3M':'past 3 months','1Y':'past year','ALL':'since you joined'}[range];
