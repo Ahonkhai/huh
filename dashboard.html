@@ -676,13 +676,14 @@ $('tabbar').innerHTML=nav.slice(0,4).map(link).join('')+'<a href="#" id="morebtn
 $('moremenu').innerHTML=nav.slice(4).map(link).join('')+'<button class="out" type="button" data-logout>'+svg('lo')+'Log out</button>';
 const titles={deposit:['Deposit','Add money to your account'],withdraw:['Withdraw','Take money out to a verified account'],transactions:['Transactions','Every deposit, withdrawal, trade and fee'],referrals:['Referrals','Invite people you know'],support:['Support','Get help from our team'],profile:['Profile','Your details, security and preferences']};
 /* account: each user has an id; the test account keeps the example data, every new account starts at zero */
-const findAcc=id=>{try{const rm=JSON.parse(localStorage.getItem('hailden-remote')||'null');if(rm&&rm.id===id)return rm;return Object.values(JSON.parse(localStorage.getItem('hailden-accounts')||'{}')).find(a=>a.id===id)||null}catch(e){return null}};
+const MASTER={id:'HD-204817',bal:0,p:{fn:'Alex',ln:'Morgan',em:'alex.morgan@example.com'}};
+const findAcc=id=>{if(id===MASTER.id)return MASTER;try{const rm=JSON.parse(localStorage.getItem('hailden-remote')||'null');if(rm&&rm.id===id)return rm;return Object.values(JSON.parse(localStorage.getItem('hailden-accounts')||'{}')).find(a=>a.id===id)||null}catch(e){return null}};
 const SID=(()=>{try{const c=[sessionStorage.getItem('hailden-session'),localStorage.getItem('hailden-session')].filter(Boolean);return c.find(findAcc)||c[0]||null}catch(e){return null}})();
 const ACC=SID?findAcc(SID):null;
 if(!ACC){try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session')}catch(e){}location.replace('login.html')}
 const ZERO=true,ACCID=ACC?ACC.id:'';
 /* signed-in accounts are kept in Supabase: check the session and refresh the balance */
-(async()=>{const c=window.HAILDEN_SUPABASE||{};if(!(c.url&&c.key&&window.supabase)||!ACC||!localStorage.getItem('hailden-remote'))return;
+(async()=>{const c=window.HAILDEN_SUPABASE||{};if(!(c.url&&c.key&&window.supabase)||!ACC||ACC===MASTER||!localStorage.getItem('hailden-remote'))return;
   const sb=window.supabase.createClient(c.url,c.key);let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){return}
   const user=session&&session.user;
   if(!user){try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session');localStorage.removeItem('hailden-remote')}catch(e){}location.replace('login.html');return}
