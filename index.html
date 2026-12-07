@@ -476,6 +476,32 @@ h1,h2{letter-spacing:-.02em}
 .sc .tag{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--sky);font-size:13px;letter-spacing:0;text-transform:none}
 .card.sc{border-radius:14px}
 .anim .rv.in.card.sc:hover,.card.sc:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+
+/* inner pages on phones */
+.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-cov{margin-bottom:28px}
+@media(max-width:760px){
+.act .btn{flex:1 1 100%}
+.horizon{max-height:220px}
+.pic{aspect-ratio:auto}
+#team-grid .card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 16px;align-items:center}
+#team-grid .pic{grid-row:1/3;width:64px;height:64px;border-radius:50%}
+#team-grid .card>h3{font-size:18px;align-self:end}
+#team-grid .card>.blank{align-self:start;justify-self:start}
+#team-grid .card>p{grid-column:1/-1;margin-top:10px}
+.posts .cov,.post.lead .cov{aspect-ratio:400/130;min-height:0;position:relative;overflow:hidden}
+.hero-cov{aspect-ratio:400/160;margin-bottom:22px;position:relative;overflow:hidden}
+.posts .cov svg,.hero-cov svg{position:absolute;left:0;top:50%;width:100%;height:auto;transform:translateY(-42%)}
+.post:hover .cov svg{transform:translateY(-42%)}
+}
+@media(max-width:600px){
+table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+table.stack tr{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px;background:var(--panel)}
+table.stack td{border:0;padding:5px 0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}
+table.stack td::before{content:attr(data-l);font-size:13px;font-weight:600;color:var(--mute)}
+table.stack code{word-break:break-all}
+}
 </style>
 </head>
 <body>
@@ -1154,6 +1180,7 @@ const renderPost=p=>{
   document.getElementById('post-body').innerHTML='<a class="back" href="#blog">← All articles</a><h1 style="margin-top:18px">'+p.t+'</h1><p class="lede" style="margin-top:18px">'+p.x+'</p><p style="margin-top:14px">'+meta(p)+'<span class="small"> · By the Hailden research team</span></p><div class="cov hero-cov">'+cover(p,i)+'</div>'+body+'<p class="small" style="margin-top:30px;border-top:1px solid var(--line);padding-top:16px">General information only, not personal financial, tax or legal advice. Crypto assets are high-risk and you could lose all the money you invest.</p><a class="post nextp" href="#blog-'+next.id+'"><div class="pb"><span class="small">Next article</span><h3>'+next.t+'</h3></div></a>';
 };
 
+document.querySelectorAll('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=h[i]||''))});
 const views={about:'v-about',team:'v-team',blog:'v-blog','cookie-policy':'v-cookies','privacy-policy':'v-privacy',terms:'v-terms'};
 const route=()=>{
   const h=location.hash.slice(1),post=posts.find(p=>'blog-'+p.id===h),el=h&&!views[h]&&!post?document.getElementById(h):null,inView=el&&el.closest('.view');
