@@ -137,6 +137,26 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding
 /* modal */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:18px;z-index:50}
 .ov[hidden]{display:none}
+/* motion */
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drw 1.4s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+.fadein{opacity:0;animation:fin .8s .7s ease forwards}
+@keyframes fin{to{opacity:1}}
+.dm{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dh .lbl{margin:0}
+.dbig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dbig b{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.dbig b.up{color:var(--up)}.dbig b.dn{color:var(--dn)}
+.dbig span{color:var(--mute);font-size:15px}
+#dsp{width:100%;height:64px;display:block;overflow:visible}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;opacity:0;animation:fin .4s ease forwards}
+.dl li .coin{width:26px;height:26px}
+.dl li b{margin-left:auto;font-weight:600}
+.dl li b.up{color:var(--up)}.dl li b.dn{color:var(--dn)}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}.fadein,.dl li{animation:none;opacity:1}.dm{animation:none}}
 .modal{width:min(440px,100%);background:var(--bg);border:1px solid var(--edge);border-radius:14px;padding:24px;display:grid;gap:16px}
 .modal h2{font-size:22px}
 .modal label{display:grid;gap:6px;font-size:14px;font-weight:600}
@@ -495,7 +515,18 @@ td,th{padding-left:8px;padding-right:8px}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lot">
     <h2 id="lot">Log out of Hailden?</h2>
     <p class="msg">You will need to sign in again to see your account.</p>
-    <div class="row"><button class="btn sec" type="button" id="lox">Cancel</button><a class="btn pri" href="login.html" onclick="try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session')}catch(e){}">Log out</a></div>
+    <div class="row"><button class="btn sec" type="button" id="lox">Cancel</button><a class="btn pri" href="login.html" onclick="try{sessionStorage.removeItem('hailden-session');localStorage.removeItem('hailden-session');localStorage.removeItem('hailden-daily')}catch(e){}">Log out</a></div>
+  </div>
+</div>
+<div class="ov" id="daily" hidden>
+  <div class="modal dm" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <div class="dh"><span class="lbl" id="dd"></span><button class="ib" type="button" id="dx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 id="dt">Your day in the markets</h2>
+    <div class="dbig"><b class="num" id="dp">0.00%</b><span class="num" id="da"></span></div>
+    <svg id="dsp" aria-hidden="true"></svg>
+    <ul class="dl" id="dlist"></ul>
+    <p class="msg small">Sample data. Markets move both ways, and one day's change says little about future returns.</p>
+    <div class="row"><a class="btn sec" href="#transactions" id="dv">See activity</a><button class="btn pri" type="button" id="dok">Got it</button></div>
   </div>
 </div>
 <div class="ov sheet" id="more" hidden>
@@ -535,7 +566,7 @@ function go(){let p=location.hash.slice(1);if(!$('p-'+p))p='dashboard';
  $('hello').textContent=p==='dashboard'?hello():titles[p][0];
  $('sub').innerHTML=p==='dashboard'?'Balance strategy · Account HD-<span class="num">204817</span>':titles[p][1];
  $('more').hidden=true;document.title=(p==='dashboard'?'Dashboard':titles[p][0])+' · Hailden';
- if(p==='dashboard')requestAnimationFrame(draw);scrollTo(0,0)}
+ if(p==='dashboard'){requestAnimationFrame(draw);intro()}scrollTo(0,0)}
 addEventListener('hashchange',go);
 
 
@@ -560,9 +591,10 @@ $('bal').textContent=usd(total);
 const dep=40000;$('gain').textContent='+'+usd(total-dep);$('gainp').textContent='+'+((total/dep-1)*100).toFixed(1)+'% on money deposited';
 $('avail').textContent=usd(total);
 
-let range='1Y';
+let range='1Y',animNext=true,lastW=0;
 function draw(){
-  const n=R[range],pts=hist.slice(-n),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;
+  const n=R[range],pts=hist.slice(-n),box=$('cb').getBoundingClientRect(),W=box.width,Ht=box.height;lastW=W;
+  const an=animNext&&!RM;animNext=false;
   const lo=Math.min(...pts),hi=Math.max(...pts),pad=(hi-lo)*.12||1,y0=lo-pad,y1=hi+pad;
   const PW=W-62,X=i=>i/(n-1)*PW,Y=v=>Ht-(v-y0)/(y1-y0)*Ht;
   const first=pts[0],last=pts[n-1],d=last-first,pc=d/first*100,neg=d<0;
@@ -575,7 +607,7 @@ function draw(){
   const col=neg?'var(--dn)':'var(--sky)';
   let grid='';for(let k=0;k<4;k++){const yy=(k+.5)*Ht/4;const val=y1-(yy/Ht)*(y1-y0);grid+='<line x1="0" x2="'+PW+'" y1="'+yy+'" y2="'+yy+'" style="stroke:var(--line)" stroke-dasharray="3 5"/><text x="'+W+'" y="'+(yy+4)+'" text-anchor="end" style="fill:var(--mute);font-size:11px">'+usd(val,0)+'</text>'}
   $('ch').innerHTML='<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:'+col+';stop-opacity:.28"/><stop offset="1" style="stop-color:'+col+';stop-opacity:0"/></linearGradient></defs>'+grid
-   +'<path d="'+line+'L'+PW+' '+Ht+'L0 '+Ht+'Z" fill="url(#gf)"/><path d="'+line+'" fill="none" style="stroke:'+col+'" stroke-width="2.2" stroke-linejoin="round"/>'
+   +'<path d="'+line+'L'+PW+' '+Ht+'L0 '+Ht+'Z" fill="url(#gf)"'+(an?' class="fadein"':'')+'/><path d="'+line+'" fill="none" style="stroke:'+col+'" stroke-width="2.2" stroke-linejoin="round"'+(an?' class="draw" pathLength="1"':'')+'/>'
    +'<line id="hx" y1="0" y2="'+Ht+'" style="stroke:var(--edge)" opacity="0"/><circle id="hc" r="5" style="fill:'+col+';stroke:var(--bg)" stroke-width="2" opacity="0"/>';
   const cb=$('cb'),tip=$('tip');
   cb.onpointermove=e=>{const r=cb.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/PW*(n-1)))),x=X(i),yy=Y(pts[i]);
@@ -583,11 +615,11 @@ function draw(){
     tip.innerHTML='<b class="num">'+usd(pts[i])+'</b>'+fmt(dateAt(days-n+i));tip.style.left=Math.max(70,Math.min(PW-40,x))+'px';tip.style.top=yy+'px';tip.style.opacity=1};
   cb.onpointerleave=()=>{tip.style.opacity=0;$('hx').setAttribute('opacity',0);$('hc').setAttribute('opacity',0)};
 }
-$('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;for(const x of $('rng').children)x.setAttribute('aria-pressed',x===b);draw()});
-new ResizeObserver(()=>{if(!$('p-dashboard').hidden)draw()}).observe($('cb'));
+$('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;animNext=true;for(const x of $('rng').children)x.setAttribute('aria-pressed',x===b);draw()});
+new ResizeObserver(()=>{if(!$('p-dashboard').hidden&&Math.abs($('cb').getBoundingClientRect().width-lastW)>1)draw()}).observe($('cb'));
 
 /* donut + legend */
-let off=0;$('dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:var(--deep)" stroke-width="6"/>'+H.map(a=>{const s='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:'+a.c+'" stroke-width="6" stroke-dasharray="'+(a.w-.6).toFixed(2)+' '+(100-a.w+.6).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" pathLength="100"/>';off+=a.w;return s}).join('');
+let off=0;$('dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:var(--deep)" stroke-width="6"/>'+H.map((a,i)=>{const s='<circle class="seg" cx="21" cy="21" r="15.9" fill="none" style="stroke:'+a.c+';stroke-dasharray:0 100;transition:stroke-dasharray .9s cubic-bezier(.3,0,.2,1) '+(.15+i*.15)+'s" data-d="'+(a.w-.6).toFixed(2)+' '+(100-a.w+.6).toFixed(2)+'" stroke-width="6" stroke-dashoffset="'+(-off).toFixed(2)+'" pathLength="100"/>';off+=a.w;return s}).join('');
 $('leg').innerHTML=H.map(a=>'<li><i style="background:'+a.c+'"></i><span>'+a.n+'<small>Target '+a.t+'%</small></span><b class="num">'+a.w.toFixed(1)+'%</b></li>').join('');
 $('dr').textContent=Math.max(...H.map(a=>Math.abs(a.w-a.t))).toFixed(1)+' pts';
 
@@ -655,6 +687,35 @@ $('refl').innerHTML=[['JS','Jordan S.','Account opened','12 Nov 2026'],['PR','Pr
 $('rcopy').onclick=()=>{const i=$('rlink');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){}$('rcopy').textContent='Copied';setTimeout(()=>$('rcopy').textContent='Copy link',1800)};
 /* tickets */
 $('tkl').innerHTML=[['#HD-1042','Statement for October not showing','Answered','28 Nov 2026','ok2'],['#HD-0987','Adding a second bank account','Closed','2 Oct 2026','']].map(t=>'<li><div><b>'+t[1]+'</b><small>'+t[0]+' · '+t[3]+'</small></div><span class="badge '+t[4]+'">'+t[2]+'</span></li>').join('');
+/* intro motion: balance count-up, chart draw-in, donut sweep, daily summary */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let introDone=false;
+function countUp(el,to,ms,fmt){if(RM){el.textContent=fmt(to);return}const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,4);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(f)})(t0)}
+function sweep(){document.querySelectorAll('#dn .seg').forEach(c=>c.style.strokeDasharray=c.dataset.d)}
+const dayKey=()=>new Date().toLocaleDateString('en-CA');
+function intro(){if(introDone)return;introDone=true;
+  countUp($('bal'),total,1400,v=>usd(v));
+  if(RM)document.querySelectorAll('#dn .seg').forEach(c=>c.style.transition='none');
+  requestAnimationFrame(()=>requestAnimationFrame(sweep));
+  let seen=null;try{seen=localStorage.getItem('hailden-daily')}catch(e){}
+  if(seen!==dayKey())setTimeout(daily,RM?300:1700)}
+function daily(){
+  const prev=hist[days-2],d=total-prev,pc=d/prev*100,neg=d<0,sg=v=>(v<0?'−':'+');
+  $('dd').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const dp=$('dp');dp.className='num '+(neg?'dn':'up');
+  $('da').textContent=sg(d)+usd(Math.abs(d))+' today';
+  $('daily').hidden=false;const SW=$('dsp').getBoundingClientRect().width||300;$('dsp').setAttribute('viewBox','0 0 '+SW+' 64');
+  const wk=hist.slice(-8),lo=Math.min(...wk),hi=Math.max(...wk),Y=v=>58-(v-lo)/((hi-lo)||1)*52,col=neg?'var(--dn)':'var(--up)';
+  let p='';wk.forEach((v,i)=>p+=(i?'L':'M')+(i/7*(SW-6)).toFixed(1)+' '+Y(v).toFixed(1));
+  $('dsp').innerHTML='<path d="'+p+'" pathLength="1" class="draw" fill="none" style="stroke:'+col+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle class="fadein" cx="'+(SW-6)+'" cy="'+Y(wk[7]).toFixed(1)+'" r="4" style="fill:'+col+'"/>';
+  $('dlist').innerHTML=H.filter(a=>a.s!=='USD').map((a,i)=>'<li style="animation-delay:'+(.35+i*.12)+'s"><span class="coin logo">'+LOGO[a.s]+'</span>'+a.n+'<b class="num '+(a.ch<0?'dn':'up')+'">'+(a.ch<0?'−':'+')+Math.abs(a.ch).toFixed(2)+'%</b></li>').join('');
+  $('daily').hidden=false;$('dok').focus();
+  countUp(dp,Math.abs(pc),1100,v=>sg(d)+v.toFixed(2)+'%')}
+function closeDaily(){$('daily').hidden=true;try{localStorage.setItem('hailden-daily',dayKey())}catch(e){}}
+$('dok').onclick=closeDaily;$('dx').onclick=closeDaily;$('dv').addEventListener('click',closeDaily);
+$('daily').addEventListener('click',e=>{if(e.target===$('daily'))closeDaily()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('daily').hidden)closeDaily()});
 /* logout + more */
 const lo=$('lo'),more=$('more');
 document.addEventListener('click',e=>{if(e.target.closest('[data-logout]')){more.hidden=true;lo.hidden=false;$('lox').focus()}
