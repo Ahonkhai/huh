@@ -909,6 +909,22 @@ $('wcok').onclick=()=>{const i=wLast,cr=i.m==='crypto',d=new Date().toLocaleDate
   TX.unshift([d,'Withdrawal',(cr?i.c+' to '+dest:'To '+i.to.toLowerCase()),'−'+usd(i.amt),'Processing']);txr();
   wf.reset();wUpdate()};
 wUpdate();
+/* ===== DEPOSIT ADDRESSES: edit these ===================================
+   Replace each value with the real address for that coin or network.
+   Leave a value as '' to show "not configured yet" for that option.
+   In the live app, addresses come per client from your custody provider. */
+const DEPOSIT_ADDRESSES={
+  BTC:'SAMPLE-ONLY-NOT-A-REAL-BTC-ADDRESS',
+  ETH:'SAMPLE-ONLY-NOT-A-REAL-ETH-ADDRESS',
+  SOL:'SAMPLE-ONLY-NOT-A-REAL-SOL-ADDRESS',
+  USDT:{
+    ERC20:'SAMPLE-ONLY-NOT-A-REAL-USDT-ERC20-ADDRESS',
+    TRC20:'SAMPLE-ONLY-NOT-A-REAL-USDT-TRC20-ADDRESS',
+    SPL:'SAMPLE-ONLY-NOT-A-REAL-USDT-SPL-ADDRESS'
+  }
+};
+const depositAddress=(coin,net)=>{const a=DEPOSIT_ADDRESSES[coin];return typeof a==='object'?a[net]||'':a||''};
+/* ======================================================================= */
 /* deposit: bank or crypto (BTC, ETH, SOL, USDT). Addresses are samples and not real. */
 const DCONF={BTC:'2 network confirmations',ETH:'12 network confirmations',SOL:'1 finalised confirmation'},UCONF={ERC20:'12 network confirmations',TRC20:'20 network confirmations',SPL:'1 finalised confirmation'};
 $('dcoins').innerHTML=Object.keys(WC).map((k,i)=>'<label><input type="radio" name="dc" value="'+k+'"'+(i?'':' checked')+'><span>'+LOGO[k]+k+'</span></label>').join('');
@@ -918,17 +934,17 @@ function fakeQR(seed){let s=seed,r=()=>(s=s*16807%2147483647)/2147483647,N=25,c=
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(r()<.48)c+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
   return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" fill="#111">'+c+fin(0,0)+fin(18,0)+fin(0,18)+'</svg><span>SAMPLE</span>'}
 function dUpdate(){const m=dv('dm'),cr=m==='crypto';df.querySelector('.d-bank').hidden=cr;df.querySelector('.d-crypto').hidden=!cr;
-  $('dgo').textContent=cr?"I've sent it":'Continue';$('derr').textContent='';
+  $('dgo').disabled=false;$('dgo').textContent=cr?"I've sent it":'Continue';$('derr').textContent='';
   if(cr){const c=dv('dc'),u=c==='USDT',net=u?UNET[$('dnet').value].net:WC[c].net;df.querySelector('.d-net').hidden=!u;
     $('dlab').textContent='Your '+c+' deposit address · '+net;
-    $('daddr').textContent='SAMPLE-ONLY-NOT-A-REAL-'+c+(u?'-'+$('dnet').value:'')+'-ADDRESS';
+    const ad=depositAddress(c,$('dnet').value);$('daddr').textContent=ad||'Not configured yet';$('dcopy').disabled=!ad;$('dgo').disabled=!ad;
     $('dqr').innerHTML=fakeQR(7+c.length*31+(u?$('dnet').selectedIndex*97:0));
     $('dnote').textContent='Only send '+c+' on '+net+'. Other coins or networks sent here cannot be recovered.';
     $('dcsum').innerHTML='<div><span>Network</span><b>'+net+'</b></div><div><span>Credited after</span><b>'+(u?UCONF[$('dnet').value]:DCONF[c])+'</b></div><div><span>Minimum deposit</span><b>$1,000 worth of '+c+'</b></div><div><span>Hailden fee</span><b>Free</b></div>'}
   else{const a=parseFloat(($('damt').value||'').replace(/[$,\s]/g,''))||0;
     $('dsum').innerHTML='<div><span>Amount</span><b class="num">'+usd(a)+'</b></div><div><span>Fee</span><b>Free</b></div><div><span>Arrives</span><b>Usually 1 business day (to confirm)</b></div><div class="tot"><span>Added to your account</span><b class="num">'+usd(a)+'</b></div>'}}
 df.addEventListener('input',dUpdate);df.addEventListener('change',dUpdate);df.querySelector('.quick').addEventListener('click',()=>setTimeout(dUpdate));
-$('dcopy').onclick=()=>{try{navigator.clipboard.writeText($('daddr').textContent)}catch(e){}$('dcopy').textContent='Copied';setTimeout(()=>$('dcopy').textContent='Copy',1600)};
+$('dcopy').onclick=()=>{if(!depositAddress(dv('dc'),$('dnet').value))return;try{navigator.clipboard.writeText($('daddr').textContent)}catch(e){}$('dcopy').textContent='Copied';setTimeout(()=>$('dcopy').textContent='Copy',1600)};
 const dToday=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function dPending(title,sub,status,txd,amt){const n=$('dnone');if(n)n.remove();
   $('dpend').insertAdjacentHTML('afterbegin','<li><div><b>'+title+'</b><small>'+sub+' · '+dToday()+'</small></div><span class="badge">'+status+'</span></li>');
