@@ -410,8 +410,8 @@ td,th{padding-left:8px;padding-right:8px}
               <label class="opt"><input type="radio" name="dm" value="crypto"><span><svg class="ic oi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7H6a2 2 0 0 1 0-4h12v4M4 5v13a2 2 0 0 0 2 2h14V7"/><circle cx="16" cy="13.5" r="1.4"/></svg><b>Crypto</b><small>BTC, ETH, SOL or USDT</small></span></label>
             </fieldset>
             <div class="d-bank frm" style="gap:16px">
-              <label>Amount (USD)<input name="amt" id="damt" inputmode="decimal" placeholder="1,000.00"></label>
-              <div class="quick" data-for="amt"><button type="button">$500</button><button type="button">$1,000</button><button type="button">$5,000</button><button type="button">$10,000</button></div>
+              <label>Amount (USD)<input name="amt" id="damt" inputmode="decimal" placeholder="Minimum $1,000"></label>
+              <div class="quick" data-for="amt"><button type="button">$1,000</button><button type="button">$5,000</button><button type="button">$10,000</button><button type="button">$20,000</button></div>
               <label>From<select id="dbank"><option>Bank account ending 4417 (verified)</option></select></label>
               <div class="box sum" id="dsum"></div>
             </div>
@@ -428,7 +428,7 @@ td,th{padding-left:8px;padding-right:8px}
               </div>
               <div class="box sum" id="dcsum"></div>
             </div>
-            <p class="small mute">Money must come from an account or wallet in your own name. Minimum deposit: to add.</p>
+            <p class="small mute">Money must come from an account or wallet in your own name. Minimum deposit: $1,000.</p>
             <p class="res" id="derr" aria-live="polite"></p>
             <button class="btn pri wide" type="submit" id="dgo">Continue</button>
           </form>
@@ -923,7 +923,7 @@ function dUpdate(){const m=dv('dm'),cr=m==='crypto';df.querySelector('.d-bank').
     $('daddr').textContent='SAMPLE-ONLY-NOT-A-REAL-'+c+(u?'-'+$('dnet').value:'')+'-ADDRESS';
     $('dqr').innerHTML=fakeQR(7+c.length*31+(u?$('dnet').selectedIndex*97:0));
     $('dnote').textContent='Only send '+c+' on '+net+'. Other coins or networks sent here cannot be recovered.';
-    $('dcsum').innerHTML='<div><span>Network</span><b>'+net+'</b></div><div><span>Credited after</span><b>'+(u?UCONF[$('dnet').value]:DCONF[c])+'</b></div><div><span>Hailden fee</span><b>Free</b></div>'}
+    $('dcsum').innerHTML='<div><span>Network</span><b>'+net+'</b></div><div><span>Credited after</span><b>'+(u?UCONF[$('dnet').value]:DCONF[c])+'</b></div><div><span>Minimum deposit</span><b>$1,000 worth of '+c+'</b></div><div><span>Hailden fee</span><b>Free</b></div>'}
   else{const a=parseFloat(($('damt').value||'').replace(/[$,\s]/g,''))||0;
     $('dsum').innerHTML='<div><span>Amount</span><b class="num">'+usd(a)+'</b></div><div><span>Fee</span><b>Free</b></div><div><span>Arrives</span><b>Usually 1 business day (to confirm)</b></div><div class="tot"><span>Added to your account</span><b class="num">'+usd(a)+'</b></div>'}}
 df.addEventListener('input',dUpdate);df.addEventListener('change',dUpdate);df.querySelector('.quick').addEventListener('click',()=>setTimeout(dUpdate));
@@ -940,6 +940,7 @@ df.addEventListener('submit',e=>{e.preventDefault();const err=$('derr');err.clas
     $('dc1').hidden=true;$('dc2').hidden=false;$('dconf').hidden=false;$('dcclose').focus();return}
   const a=parseFloat(($('damt').value||'').replace(/[$,\s]/g,''))||0;
   if(!(a>0)){err.textContent='Enter how much you want to deposit.';$('damt').focus();return}
+  if(a<1000){err.textContent='The minimum deposit is $1,000.';$('damt').focus();return}
   dLast=a;err.textContent='';
   $('dcd').innerHTML=[['Amount',usd(a)],['Pay to','Hailden Digital Assets (client account)'],['Account number','To add'],['Sort code / IBAN','To add'],['Reference','HD-204817',1]].map(r=>'<div><dt>'+r[0]+'</dt><dd'+(r[2]?' class="mono"':'')+'>'+r[1]+'</dd></div>').join('');
   $('dc1').hidden=false;$('dc2').hidden=true;$('dconf').hidden=false;$('dcok').focus()});
