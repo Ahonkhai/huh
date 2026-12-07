@@ -194,7 +194,14 @@ input[aria-invalid=true]{border-color:var(--dn)}
   </main>
 </div>
 
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SBC=window.HAILDEN_SUPABASE||{},SB=(SBC.url&&SBC.key&&window.supabase)?window.supabase.createClient(SBC.url,SBC.key):null;
+async function loadRemote(){const {data:{user}}=await SB.auth.getUser();if(!user)return null;
+  const {data:pr,error}=await SB.from('profiles').select('*').eq('id',user.id).single();if(error||!pr)return null;
+  const prof={fn:pr.first_name,ln:pr.last_name,em:pr.email};
+  localStorage.setItem('hailden-remote',JSON.stringify({id:pr.account_id,bal:Number(pr.balance),p:prof}));localStorage.setItem('hailden-profile',JSON.stringify(prof));return pr.account_id}
 const $=id=>document.getElementById(id);
 const steps=[...document.querySelectorAll('.step')];
 function show(id){for(const s of steps)s.hidden=s.id!==id;const up=['s-up'].includes(id);
@@ -219,6 +226,12 @@ $('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').text
   if(!okEmail($('in-email').value))return fail($('in-email'),'Enter the email address you signed up with.','in-err');
   if(!$('in-pw').value)return fail($('in-pw'),'Enter your password.','in-err');
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+  if(SB&&!(await(async()=>{try{return await sha($('in-email').value.trim().toLowerCase()+':'+$('in-pw').value)===TEST}catch(x){return false}})())){
+    const {error}=await SB.auth.signInWithPassword({email:$('in-email').value.trim(),password:$('in-pw').value});
+    if(error){btn.disabled=false;$('in-pw').value='';return fail($('in-pw'),'Email or password is incorrect.','in-err')}
+    const id=await loadRemote();btn.disabled=false;$('in-pw').value='';
+    if(!id)return fail($('in-pw'),'We could not load your account. Try again.','in-err');
+    signIn(id);location.href='dashboard.html';return}
   let ok=false,acc=null,who='test';try{const em=$('in-email').value.trim().toLowerCase(),h=await sha(em+':'+$('in-pw').value);
     ok=h===TEST;who='test';acc=getAcc()[em];if(acc&&acc.h===h){ok=true;who=acc.id;try{localStorage.setItem('hailden-profile',JSON.stringify(acc.p))}catch(x){}}else acc=null;
     if(ok&&!acc)try{localStorage.removeItem('hailden-profile')}catch(x){}}catch(x){}
@@ -258,6 +271,13 @@ $('f-up').onsubmit=async e=>{e.preventDefault();clear(e.target);$('up-err').text
   const p=$('up-pw').value;if(p.length<12||!/\d/.test(p)||!/[^a-z0-9]/i.test(p))return fail($('up-pw'),'Use at least 12 characters, including a number and a symbol.','up-err');
   if(!$('up-t').checked)return fail($('up-t'),'Please agree to the terms to continue.','up-err');
   if($('up-cap').value.trim().toUpperCase()!==capText){newCap();return fail($('up-cap'),'The characters did not match. Try the new code.','up-err')}
+  if(SB){const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
+    const {data,error}=await SB.auth.signUp({email:$('up-email').value.trim(),password:p,options:{data:{first_name:$('up-fn').value.trim(),last_name:$('up-ln').value.trim(),country:$('up-c').value}}});
+    if(error){btn.disabled=false;newCap();return fail($('up-email'),/registered|exists/i.test(error.message)?'An account with this email already exists. Sign in instead.':error.message,'up-err')}
+    if(!data.session){btn.disabled=false;return fail($('up-email'),'Account created. In Supabase, turn off "Confirm email" (Authentication, Providers, Email) so new accounts can sign in straight away.','up-err')}
+    const id=await loadRemote();btn.disabled=false;
+    if(!id)return fail($('up-email'),'Account created but we could not load it. Try signing in.','up-err');
+    $('up-pw').value='';signIn(id);location.href='dashboard.html';return}
   const em=$('up-email').value.trim().toLowerCase();let newId=null;
   try{const a=getAcc(),prof={fn:$('up-fn').value.trim(),ln:$('up-ln').value.trim(),em:$('up-email').value.trim()};
     if(a[em]){fail($('up-email'),'An account with this email already exists. Sign in instead.','up-err');return}
