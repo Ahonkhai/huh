@@ -559,17 +559,17 @@ td,th{padding-left:8px;padding-right:8px}
             <div class="ch"><h2>Security</h2></div>
             <ul class="set">
               <li><div><b>Two-factor authentication</b><small>Authenticator app</small></div><span class="badge ok2">On</span></li>
-              <li><div><b>Password</b><small>Last changed 3 months ago</small></div><a class="btn sec sm" href="#">Change</a></li>
-              <li><div><b>Signed-in devices</b><small>2 devices</small></div><a class="btn sec sm" href="#">Review</a></li>
+              <li><div><b>Password</b><small id="pwwhen">Last changed 3 months ago</small></div><button class="btn sec sm" type="button" id="pwbtn">Change</button></li>
+              <li><div><b>Signed-in devices</b><small id="devn">2 devices</small></div><button class="btn sec sm" type="button" id="devbtn">Review</button></li>
             </ul>
           </div>
           <div class="card">
             <div class="ch"><h2>Payment destinations</h2></div>
-            <ul class="set">
+            <ul class="set" id="dests">
               <li><div><b>Bank account ending 4417</b><small>Added 12 March 2024</small></div><span class="badge ok2">Verified</span></li>
               <li><div><b>Bitcoin wallet bc1q…8f3k</b><small>Added 4 June 2025</small></div><span class="badge ok2">Verified</span></li>
             </ul>
-            <a class="btn sec sm" href="#" style="margin-top:14px">Add destination</a>
+            <button class="btn sec sm" type="button" id="addbtn" style="margin-top:14px">Add destination</button>
           </div>
           <div class="card">
             <div class="ch"><h2>Notifications</h2></div>
@@ -588,6 +588,9 @@ td,th{padding-left:8px;padding-right:8px}
 
 <nav class="tabbar" id="tabbar" aria-label="Account navigation"></nav>
 
+<div class="ov" id="sm" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="smt" id="smbox"></div>
+</div>
 <div class="ov" id="lo" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lot">
     <h2 id="lot">Log out of Hailden?</h2>
@@ -1008,6 +1011,28 @@ const lo=$('lo'),more=$('more');
 document.addEventListener('click',e=>{if(e.target.closest('[data-logout]')){more.hidden=true;lo.hidden=false;$('lox').focus()}
  if(e.target.closest('#morebtn')){e.preventDefault();more.hidden=!more.hidden}});
 $('lox').onclick=()=>lo.hidden=true;
+/* security modals */
+const sm=$('sm'),smb=$('smbox'),closeSm=()=>sm.hidden=true;
+function openSm(html){smb.innerHTML=html;sm.hidden=false;const f=smb.querySelector('input,button');if(f)f.focus();smb.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSm)}
+sm.addEventListener('click',e=>{if(e.target===sm)closeSm()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSm()});
+$('pwbtn').onclick=()=>{openSm('<h2 id="smt">Change password</h2><form id="pwf" style="display:grid;gap:16px"><label>Current password<input type="password" id="pw0" autocomplete="current-password" required></label><label>New password<input type="password" id="pw1" autocomplete="new-password" minlength="8" required></label><label>Confirm new password<input type="password" id="pw2" autocomplete="new-password" required></label><p class="msg" id="pwe" style="color:var(--dn)"></p><div class="row"><button class="btn sec" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Update password</button></div></form>');
+  $('pwf').onsubmit=e=>{e.preventDefault();const e1=$('pwe');if($('pw1').value.length<8){e1.textContent='Use at least 8 characters.';return}if($('pw1').value!==$('pw2').value){e1.textContent='The new passwords do not match.';return}
+    $('pwwhen').textContent='Last changed just now';closeSm()}};
+let DEV=[['This device','Windows · Chrome · Active now'],['iPhone 15','iOS · Safari · 2 days ago']];
+function devList(){$('devn').textContent=DEV.length+(DEV.length===1?' device':' devices');
+  openSm('<h2 id="smt">Signed-in devices</h2><ul class="set" style="margin:0">'+DEV.map((d,i)=>'<li><div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+(i?'<button class="btn sec sm" type="button" data-out="'+i+'">Sign out</button>':'<span class="badge ok2">Current</span>')+'</li>').join('')+'</ul><div class="row"><button class="btn pri" type="button" data-close>Done</button></div>');
+  smb.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{DEV.splice(+b.dataset.out,1);devList()})}
+$('devbtn').onclick=devList;
+$('addbtn').onclick=()=>{openSm('<h2 id="smt">Add payment destination</h2><form id="adf" style="display:grid;gap:16px"><label>Type<select id="adt"><option value="bank">Bank account</option><option value="btc">Bitcoin wallet</option><option value="eth">Ethereum wallet</option></select></label><label id="adl">Account number<input id="adv" autocomplete="off" required></label><p class="msg" id="ade" style="color:var(--dn)"></p><div class="row"><button class="btn sec" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Add destination</button></div></form>');
+  const lab={bank:'Account number',btc:'Bitcoin wallet address',eth:'Ethereum wallet address'};
+  $('adt').onchange=()=>{$('adl').firstChild.textContent=lab[$('adt').value]};
+  $('adf').onsubmit=e=>{e.preventDefault();const t=$('adt').value,v=$('adv').value.trim();
+    if(t==='bank'&&!/^\d{6,}$/.test(v.replace(/\s/g,''))){$('ade').textContent='Enter a valid account number (digits only, at least 6).';return}
+    if(t!=='bank'&&v.length<20){$('ade').textContent='Enter a valid wallet address.';return}
+    const nm=t==='bank'?'Bank account ending '+v.replace(/\s/g,'').slice(-4):(t==='btc'?'Bitcoin':'Ethereum')+' wallet '+v.slice(0,4)+'…'+v.slice(-4);
+    const li=document.createElement('li');li.innerHTML='<div><b></b><small></small></div><span class="badge">Pending verification</span>';li.querySelector('b').textContent=nm;li.querySelector('small').textContent='Added '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    $('dests').append(li);closeSm()}};
 for(const o of [lo,more])o.addEventListener('click',e=>{if(e.target===o)o.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){lo.hidden=true;more.hidden=true}});
 go();
