@@ -444,6 +444,42 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
 @media(max-width:760px){.hbg img{object-position:62% 30%}.hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 45%,transparent) 0,color-mix(in srgb,var(--bg) 84%,transparent) 30%,color-mix(in srgb,var(--bg) 84%,transparent) 55%,color-mix(in srgb,var(--bg) 40%,transparent) 80%)}}
 @media(prefers-reduced-motion:reduce){.hbg img{transition:none;transform:none}}
 .hero .lede{color:var(--ink);text-shadow:0 1px 2px var(--bg),0 0 10px var(--bg),0 0 24px var(--bg)}
+/* restrained finish */
+.btn,.chip,.nav .btn{border-radius:6px}
+.btn:hover{transform:none;box-shadow:none}
+.card:hover,.post:hover,.anim .rv.in.card:hover,.anim .rv.in.post:hover{transform:none;box-shadow:none;border-color:var(--edge)}
+.card,.tst,.xp,.mkt,.risk,#f,.post,.ck{border-radius:8px}
+.tag{padding:0;background:none;border-radius:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+h1,h2{letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:56px 0 0;padding:0 0 64px;border-top:1px solid var(--line)}
+.facts>div{padding:22px 24px 0 0;border-right:1px solid var(--line);margin-right:24px}
+.facts>div:last-child{border-right:0;margin-right:0}
+.facts dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.facts dd{margin:0;font-size:17px;color:var(--ink)}
+.route::before{height:1px;top:20px;background:var(--edge);border-radius:0}
+.st .dot{width:40px;height:40px;border:1px solid var(--edge);font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.st:last-child .dot{border-color:var(--edge)}
+.anim .route.rv .dot,.anim .route.rv.in .st .dot{transform:none}
+.tst::before{content:none}
+.tst .av{color:var(--ink);font-weight:600;font-size:14px}
+.sc.feat{background:var(--panel)}
+.pop{position:static;transform:none;background:none;color:var(--sky);padding:0;border-radius:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-left:auto}
+.sc.feat .sc-top{margin-top:0}
+.lvl{margin-right:0}
+.sig{height:56px;border-radius:6px}
+.mix{display:block}
+.thin{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px;margin-bottom:14px}
+.cust{display:grid;align-content:center}
+.cn{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:var(--panel);display:grid;gap:4px}
+.cn.main{border-color:var(--edge);background:color-mix(in srgb,var(--sky) 6%,var(--panel))}
+.cn .cl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.cn b{font-size:18px;font-weight:600}
+.cn span:last-child{color:var(--mute);font-size:15px}
+.cline{position:relative;height:46px;margin-left:32px;border-left:1px dashed var(--edge)}
+.cline span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.anim .rv{transform:translateY(12px)}.anim .rv.in{transform:none}}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts>div:nth-child(2){border-right:0;margin-right:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px}.route::before{width:1px;height:auto;left:20px}.st{grid-template-columns:40px minmax(0,1fr)}}
+@media(max-width:760px){.facts{margin-top:36px;padding-bottom:44px}.facts>div{padding-top:16px}.facts dd{font-size:15px}}
 </style>
 </head>
 <body>
@@ -463,7 +499,6 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
 <main class="view" id="v-home">
 <header class="band hero" id="top">
   <div class="hbg" aria-hidden="true"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" alt="" decoding="async" fetchpriority="high" onload="var e=this.closest('.hbg');requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('ok')})})"></picture></div>
-  <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="top">
       <div>
@@ -475,9 +510,12 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
       </div>
     </div>
 
-    <div class="strata" id="strata" aria-label="Target allocation of the three model strategies"></div>
-    <div class="key" id="key"></div>
-    <p class="small" style="padding:10px 0 28px">Target allocations of our model strategies. These are policy weights, not performance figures.</p>
+    <dl class="facts">
+      <div><dt>Custody</dt><dd>Segregated, in your name</dd></div>
+      <div><dt>Reporting</dt><dd>Monthly statements</dd></div>
+      <div><dt>Fees</dt><dd>One annual fee, no performance fee</dd></div>
+      <div><dt>Minimum</dt><dd>From $1,000</dd></div>
+    </dl>
   </div>
 </header>
 
@@ -551,24 +589,13 @@ table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
 
 <section class="band alt" id="security">
   <div class="wrap secg">
-    <svg class="vault" viewBox="0 0 400 400" role="img" aria-label="Illustration of a cold storage vault">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--v1)"/><stop offset="1" style="stop-color:var(--v2)"/></linearGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient>
-      </defs>
-      <ellipse cx="200" cy="372" rx="160" ry="16" style="fill:var(--deep)"/>
-      <rect x="50" y="40" width="300" height="320" rx="22" fill="url(#g1)"/>
-      <rect x="50" y="40" width="300" height="10" rx="5" style="fill:var(--sky)" opacity=".35"/>
-      <rect x="72" y="62" width="256" height="276" rx="14" fill="none" style="stroke:var(--a4)" stroke-width="3"/>
-      <g id="spokes"></g>
-      <circle cx="200" cy="200" r="92" style="fill:var(--bg)" stroke="url(#g2)" stroke-width="10"/>
-      <circle cx="200" cy="200" r="60" style="fill:var(--v3)"/>
-      <circle cx="200" cy="200" r="22" style="fill:var(--pink)"/>
-      <circle cx="194" cy="194" r="7" style="fill:var(--pinkl)" opacity=".8"/>
-      <rect x="334" y="120" width="22" height="50" rx="6" style="fill:var(--sky)"/>
-      <rect x="334" y="230" width="22" height="50" rx="6" style="fill:var(--sky)"/>
-      <rect x="44" y="182" width="14" height="36" rx="4" style="fill:var(--a3)"/>
-    </svg>
+    <div class="cust" aria-label="How your assets are held">
+      <div class="cn you"><span class="cl">You</span><b>Account owner</b><span>Sole beneficial owner. Withdrawals only to accounts you have verified.</span></div>
+      <div class="cline"><span>Assets held in your name</span></div>
+      <div class="cn main"><span class="cl">Qualified custodian</span><b>Segregated cold storage</b><span>Keys offline and split across several parties. Insured against custody loss.</span></div>
+      <div class="cline"><span>Trading authority only</span></div>
+      <div class="cn"><span class="cl">Hailden</span><b>Portfolio manager</b><span>Places trades and rebalances to policy. Cannot move funds out of your account.</span></div>
+    </div>
     <div>
       <h2>Keys kept offline, split, and insured</h2>
       <div class="list" id="seclist"></div>
@@ -1004,23 +1031,23 @@ const faqs=[
 const ic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
 
 const strata=document.getElementById('strata');
-strata.innerHTML=strategies.map(s=>'<div class="row"><div class="nm"><b>'+s.n+'</b><span class="small">'+s.risk+'</span></div><div class="bar">'+assets.map(a=>s.w[a.k]?'<span data-w="'+s.w[a.k]+'" style="flex:0 1 0;background:'+a.c+'" title="'+a.n+' '+s.w[a.k]+'%">'+s.w[a.k]+'%</span>':'').join('')+'</div></div>').join('');
+if(strata){strata.innerHTML=strategies.map(s=>'<div class="row"><div class="nm"><b>'+s.n+'</b><span class="small">'+s.risk+'</span></div><div class="bar">'+assets.map(a=>s.w[a.k]?'<span data-w="'+s.w[a.k]+'" style="flex:0 1 0;background:'+a.c+'" title="'+a.n+' '+s.w[a.k]+'%">'+s.w[a.k]+'%</span>':'').join('')+'</div></div>').join('');
 document.getElementById('key').innerHTML=assets.map(a=>'<span><i style="background:'+a.c+'"></i>'+a.n+'</span>').join('');
-requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const sp of strata.querySelectorAll('span[data-w]'))sp.style.flex=sp.dataset.w+' 1 0'}));
+requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const sp of strata.querySelectorAll('span[data-w]'))sp.style.flex=sp.dataset.w+' 1 0'}));}
 
 function wave(a,f){let d='';for(let x=0;x<=400;x+=4){const y=38-a*(Math.sin(x*Math.PI*2/200*f)*.6+Math.sin(x*Math.PI*2/100*f+1.3)*.3+Math.sin(x*Math.PI*2/50+.7)*.1*f);d+=(x?'L':'M')+x+' '+y.toFixed(1)}return d}
 const vol=[{a:4,f:1,lv:1},{a:11,f:1,lv:2},{a:20,f:2,lv:3}];
 document.getElementById('cards').innerHTML=strategies.map((s,i)=>{const v=vol[i],line=wave(v.a,v.f),on=assets.filter(a=>s.w[a.k]);
-return '<article class="card sc'+(i==1?' feat':'')+'" style="--d:'+(i*.12)+'s">'+(i==1?'<span class="pop">Most chosen</span>':'')+'<span class="num" aria-hidden="true">0'+(i+1)+'</span>'
-+'<div class="sc-top"><span class="tag">'+s.risk+'</span><span class="lvl" aria-hidden="true">'+[1,2,3].map(n=>'<i'+(n<=v.lv?' class="on"':'')+'></i>').join('')+'</span></div>'
+return '<article class="card sc'+(i==1?' feat':'')+'" style="--d:'+(i*.12)+'s">'
++'<div class="sc-top"><span class="tag">'+s.risk+'</span>'+(i==1?'<span class="pop">Most chosen</span>':'')+'<span class="lvl" aria-hidden="true">'+[1,2,3].map(n=>'<i'+(n<=v.lv?' class="on"':'')+'></i>').join('')+'</span></div>'
 +'<h3>'+s.n+'</h3>'
-+'<div class="sig" aria-hidden="true"><svg viewBox="0 0 200 72" preserveAspectRatio="none"><g class="wv"><path d="'+line+'L400 72L0 72Z" class="wf"/><path d="'+line+'" class="ws"/></g></svg><span>Volatility signature</span></div>'
-+'<div class="mix"><div class="jar" aria-hidden="true"><div class="fill">'+on.map(a=>'<span style="flex:'+s.w[a.k]+' 1 0;background:'+a.c+'"></span>').join('')+'</div></div>'
++'<div class="sig" aria-hidden="true"><svg viewBox="0 0 200 72" preserveAspectRatio="none"><g class="wv"><path d="'+line+'L400 72L0 72Z" class="wf"/><path d="'+line+'" class="ws"/></g></svg></div>'
++'<div class="mix"><div class="thin" aria-hidden="true">'+on.map(a=>'<span style="flex:'+s.w[a.k]+' 1 0;background:'+a.c+'"></span>').join('')+'</div>'
 +'<ul class="alw">'+on.map(a=>'<li><i style="background:'+a.c+'"></i><span>'+a.n+'</span><b>'+s.w[a.k]+'%</b></li>').join('')+'</ul></div>'
 +'<ul class="pts">'+s.pts.filter(p=>p!="Our most chosen strategy").map(p=>'<li>'+p+'</li>').join('')+'</ul>'
 +'<div class="meta"><div><span class="mute">Minimum</span><b>'+s.min+'</b></div><div><span class="mute">Rebalancing</span><b>'+s.reb+'</b></div></div></article>'}).join('');
 
-document.getElementById('route').innerHTML=steps.map(s=>'<div class="st"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">'+s.i+'</svg></div><h3>'+s.t+'</h3><p>'+s.d+'</p></div>').join('');
+document.getElementById('route').innerHTML=steps.map(s=>'<div class="st"><div class="dot" aria-hidden="true">'+String(steps.indexOf(s)+1).padStart(2,'0')+'</div><h3>'+s.t+'</h3><p>'+s.d+'</p></div>').join('');
 document.getElementById('seclist').innerHTML=sec.map(s=>'<div>'+ic+'<div><h3>'+s.t+'</h3><p class="mute" style="margin-top:4px">'+s.d+'</p></div></div>').join('');
 document.getElementById('feerows').innerHTML=fees.map(r=>'<tr><td data-l="Portfolio size">'+r[0]+'</td><td class="n" data-l="Annual fee">'+r[1]+'</td><td class="n" data-l="On $250,000">'+r[2]+'</td><td data-l="Included">'+r[3]+'</td></tr>').join('');
 /* Add real client testimonials here, with the client's written permission:
@@ -1037,12 +1064,12 @@ const testimonials=[
 ];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('tsts').innerHTML=testimonials.length
-  ?testimonials.map((t,i)=>'<figure class="tst"><blockquote>'+esc(t.q)+'</blockquote><figcaption class="who"><span class="av" style="background:'+['var(--sky)','var(--a1)','var(--a3)','var(--pinkm)'][i%4]+'">'+esc(t.n.split(' ').map(w=>w[0]).join(''))+'</span><span style="display:grid"><b>'+esc(t.n)+'</b><span class="small">'+esc(t.r)+(t.since?' · Client since '+esc(t.since):'')+(t.paid?' · Paid testimonial':'')+'</span></span></figcaption></figure>').join('')
+  ?testimonials.map((t,i)=>'<figure class="tst"><blockquote>'+esc(t.q)+'</blockquote><figcaption class="who"><span class="av" style="background:'+'var(--line)'+'">'+esc(t.n.split(' ').map(w=>w[0]).join(''))+'</span><span style="display:grid"><b>'+esc(t.n)+'</b><span class="small">'+esc(t.r)+(t.since?' · Client since '+esc(t.since):'')+(t.paid?' · Paid testimonial':'')+'</span></span></figcaption></figure>').join('')
   :['Individual investor','Family office','Company treasury'].map(r=>'<figure class="tst empty"><blockquote>Client quote to add. Use the client\'s exact words, with their written permission.</blockquote><figcaption><b class="blank">Client name or initials</b><span class="small">'+r+' · Client since <span class="blank">year</span></span></figcaption></figure>').join('');
 document.getElementById('faqs').innerHTML=faqs.map((q,i)=>'<details'+(i===0?' open':'')+'><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join('');
 
 let sp='';for(let i=0;i<8;i++){const a=i*Math.PI/4,x=200+Math.cos(a)*118,y=200+Math.sin(a)*118;sp+='<line x1="200" y1="200" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" style="stroke:var(--a3)" stroke-width="8" stroke-linecap="round"/>'}
-document.getElementById('spokes').innerHTML=sp;
+{const g=document.getElementById('spokes');if(g)g.innerHTML=sp}
 
 const prin=[
   ["Your assets stay yours","Holdings sit with an independent custodian in an account in your name. We can trade them; we cannot take them."],
@@ -1334,7 +1361,7 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /* Hero network background */
-{
+if(document.getElementById('net')){
   const cv=document.getElementById('net'),cx=cv.getContext('2d'),hero=document.getElementById('top');
   let W=0,H=0,nodes=[],run=false,raf=0;
   let c1='143,211,255',c2='255,92,138';
