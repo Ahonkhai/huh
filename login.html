@@ -176,6 +176,13 @@ input[aria-invalid=true]{border-color:var(--dn)}
           <label>Password<div class="pw"><input type="password" id="up-pw" autocomplete="new-password" required><button type="button" data-show="up-pw">Show</button></div>
             <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="mhint" id="mh">At least 12 characters, with a number and a symbol.</span></label>
           <label class="chk"><input type="checkbox" id="up-t" required><span>I agree to the <a href="index.html#terms">terms of use</a> and have read the <a href="index.html#privacy-policy">privacy policy</a>.</span></label>
+          <label>Security check
+            <div style="display:flex;gap:10px;align-items:center">
+              <canvas id="cap" width="170" height="52" role="img" aria-label="Captcha image" style="border-radius:10px;border:1px solid var(--edge);background:var(--bg);flex:none"></canvas>
+              <button type="button" class="linkbtn" id="cap-new" aria-label="Get a new code">New code</button>
+            </div>
+            <input id="up-cap" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="Type the characters above" required>
+          </label>
           <p class="err" id="up-err" aria-live="polite"></p>
           <button class="btn pri" type="submit">Create account</button>
           <p class="note">Already a client? <button class="linkbtn" type="button" data-tab="in">Sign in</button></p>
@@ -238,6 +245,15 @@ $('f-forgot').onsubmit=e=>{e.preventDefault();clear(e.target);$('fg-err').textCo
   if(!okEmail($('fg-email').value))return fail($('fg-email'),'Enter a valid email address.','fg-err');
   $('sent-to').textContent=$('fg-email').value;show('s-sent')};
 
+let capText='';
+function newCap(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';capText='';const rr=n=>Math.floor(Math.random()*n);for(let i=0;i<5;i++)capText+=A[rr(A.length)];
+  const c=$('cap'),x=c.getContext('2d'),ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#fff',sky=getComputedStyle(document.documentElement).getPropertyValue('--sky').trim()||'#8cf';
+  x.clearRect(0,0,c.width,c.height);
+  for(let i=0;i<7;i++){x.strokeStyle=sky;x.globalAlpha=.55;x.lineWidth=1.5;x.beginPath();x.moveTo(rr(170),rr(52));x.bezierCurveTo(rr(170),rr(52),rr(170),rr(52),rr(170),rr(52));x.stroke()}
+  x.globalAlpha=1;x.fillStyle=ink;x.textBaseline='middle';
+  [...capText].forEach((ch,i)=>{x.save();x.font='bold '+(26+rr(8))+'px sans-serif';x.translate(16+i*30,26+rr(10)-5);x.rotate((rr(50)-25)*Math.PI/180);x.fillText(ch,0,0);x.restore()});
+  for(let i=0;i<40;i++){x.fillStyle=sky;x.globalAlpha=.6;x.fillRect(rr(170),rr(52),2,2)}x.globalAlpha=1;$('up-cap').value=''}
+$('cap-new').onclick=newCap;newCap();
 const bars=[...document.querySelectorAll('.meter i')];
 $('up-pw').addEventListener('input',()=>{const v=$('up-pw').value;let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/\d/.test(v)&&/[a-z]/i.test(v))s++;if(/[^a-z0-9]/i.test(v))s++;
   const c=['var(--dn)','var(--dn)','var(--sky)','var(--up)','var(--up)'][s];bars.forEach((b,i)=>b.style.background=i<s?c:'');
@@ -249,6 +265,7 @@ $('f-up').onsubmit=async e=>{e.preventDefault();clear(e.target);$('up-err').text
   if(!$('up-c').value)return fail($('up-c'),'Choose your country of residence.','up-err');
   const p=$('up-pw').value;if(p.length<12||!/\d/.test(p)||!/[^a-z0-9]/i.test(p))return fail($('up-pw'),'Use at least 12 characters, including a number and a symbol.','up-err');
   if(!$('up-t').checked)return fail($('up-t'),'Please agree to the terms to continue.','up-err');
+  if($('up-cap').value.trim().toUpperCase()!==capText){newCap();return fail($('up-cap'),'The characters did not match. Try the new code.','up-err')}
   const em=$('up-email').value.trim().toLowerCase();
   try{const a=getAcc(),prof={fn:$('up-fn').value.trim(),ln:$('up-ln').value.trim(),em:$('up-email').value.trim()};
     a[em]={h:await sha(em+':'+p),p:prof};localStorage.setItem('hailden-accounts',JSON.stringify(a));localStorage.setItem('hailden-profile',JSON.stringify(prof))}catch(x){}
