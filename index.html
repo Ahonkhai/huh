@@ -132,7 +132,6 @@ footer{background:var(--deep);border-top:1px solid var(--line)}
 .fgrid a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}
 .fgrid a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:13px;color:var(--mute);display:grid;gap:10px}
-.sample{font-size:13px;color:var(--mute);text-align:center;padding:8px 16px;background:var(--deep);border-bottom:1px solid var(--line)}
 .view[hidden]{display:none}
 .links a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--pink)}
 .phero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
@@ -342,7 +341,6 @@ details p{animation:vin .35s ease}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:900px){.anim .route.rv::before{transform:scaleY(0);transform-origin:top}.anim .route.rv.in::before{transform:none}}
 
-.sample .sm{display:none}
 .mbtn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
 .mbtn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
 .nav.open .mbtn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -351,8 +349,6 @@ details p{animation:vin .35s ease}
 .mbtn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 @media(max-width:900px){.links{gap:4px 16px}.links a{font-size:14px}}
 @media(max-width:760px){
-.sample{font-size:12px;padding:6px 16px}
-.sample .lg{display:none}.sample .sm{display:inline}
 .nav .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
 .mbtn{display:flex}
 .thm{width:44px;height:44px;margin-left:auto}
@@ -936,7 +932,6 @@ table.stack code{word-break:break-all}
   <div class="wrap">
     <div class="chips" id="blog-f" role="group" aria-label="Filter articles by topic"></div>
     <div class="posts" id="blog-list"></div>
-    <p class="small" style="margin-top:20px">Sample articles for the draft site. Review each one, and add your own, before launch.</p>
   </div>
 </section>
 </main>
