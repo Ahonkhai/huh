@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · Hailden</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20273%20259'%3E%3Crect%20width='273'%20height='259'%20rx='56'%20fill='%23000'/%3E%3Cpath%20d='M76%20150L126%20100L146%20122L205%2063M180%2063H205V88M90%20182L122%20150M132%20184L162%20154'%20fill='none'%20stroke='%23f2f2f2'%20stroke-width='17'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a2540">
+<script>try{if(localStorage.getItem("hailden-theme")==="onyx")document.documentElement.dataset.skin="onyx"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--panel:#0f2f50;--line:#1f4468;--ink:#ffffff;--mute:#b7cce0;--sky:#8fd3ff;--pink:#ff5c8a;--s2:var(--a3);--s3:var(--a4);--s4:var(--a1);--edge:#3a6690;--a1:#c9e9ff;--a2:#8fd3ff;--a3:#4fa7e0;--a4:#2a6ea8;--v1:#1f4f7c;--v2:#0c2a48;--v3:#0f3860;--hz:#1b4a78;--pinkl:#ffd0dd;--pinkm:#ff9ab6;--on:#071a2e;--up:#22c55e;--dn:#ef4444;--btn:#ff5c8a;--btn-ink:#1a0610;--btn-h:#ff7aa0;--alone:#6f8fae;--ct:#9fb8d0;--sk1:#16395c;--sk2:#21507c;--net:143,211,255;--net2:255,92,138;--cl:#8fd3ff;--mk:#ff5c8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-skin=onyx]{--bg:#0f0f10;--deep:#080808;--panel:#18181b;--line:#2c2c31;--mute:#b8b8bf;--edge:#45454d;--sky:#f2b84b;--pink:#2fc4b2;--a1:#c9e9ff;--a2:#8fd3ff;--a3:#4fa7e0;--a4:#2a6ea8;--v1:#2b2b30;--v2:#141416;--v3:#1f1f23;--hz:#1d2a2a;--pinkl:#a8f0e6;--pinkm:#6fdccf;--on:#0f0f10;--up:#22c55e;--dn:#ef4444;--btn:#f2b84b;--btn-ink:#0f0f10;--btn-h:#ffc965;--alone:#8a8a92;--ct:#a9a9b0;--sk1:#1c1c20;--sk2:#2a2a30;--net:242,184,75;--net2:47,196,178;--cl:#8fd3ff;--mk:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--deep);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--sky)}
+h1,h2{margin:0;font-weight:500;letter-spacing:-.015em}
+.demo{background:var(--btn);color:var(--btn-ink);text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
+.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+
+/* brand side */
+.brand{position:relative;overflow:hidden;background:var(--bg);border-right:1px solid var(--line);padding:40px clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;isolation:isolate}
+.brand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;opacity:.42;z-index:-2;mix-blend-mode:screen}
+.brand::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 40%,transparent),color-mix(in srgb,var(--bg) 20%,transparent) 40%,var(--bg) 92%)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand h2{font-size:clamp(32px,3.6vw,48px);line-height:1.08;max-width:14ch}
+.brand ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;max-width:44ch}
+.brand li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;color:var(--mute)}
+.brand li b{color:var(--ink);font-weight:600;display:block}
+.brand li svg{width:22px;height:22px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.brand .fine{font-size:13px;color:var(--mute);max-width:60ch}
+
+/* form side */
+.side{display:flex;flex-direction:column;padding:28px clamp(20px,4vw,56px)}
+.topr{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mlogo{display:none}
+.back{font-size:14px;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.box{width:100%;max-width:420px;margin:auto;padding:36px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:30px}
+.tabs button{border:0;background:none;color:var(--mute);font:inherit;font-weight:600;font-size:15px;padding:10px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 0 var(--edge) inset}
+.step[hidden]{display:none}
+.step h1{font-size:30px}
+.step>p.sub{color:var(--mute);margin:6px 0 24px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input:not([type=checkbox]),select{min-height:48px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-weight:400;width:100%}
+input:focus,select:focus{outline:2px solid var(--sky);outline-offset:1px;border-color:var(--sky)}
+input[aria-invalid=true]{border-color:var(--dn)}
+.pw{position:relative}
+.pw input{padding-right:64px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--sky);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.chk{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;font-weight:400;font-size:14px;color:var(--mute)}
+.chk input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--btn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;border:1px solid transparent;text-decoration:none;width:100%}
+.btn.pri{background:var(--btn);color:var(--btn-ink)}.btn.pri:hover{background:var(--btn-h)}
+.btn.sec{background:transparent;border-color:var(--edge);color:var(--ink)}.btn.sec:hover{border-color:var(--sky)}
+.btn:focus-visible,.tabs button:focus-visible,.ib:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:var(--dn);font-size:14px;margin:0;min-height:1px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+.meter i{height:4px;border-radius:2px;background:var(--line);transition:background .2s}
+.mhint{font-size:12px;color:var(--mute);font-weight:400}
+.code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.code input{text-align:center;font-size:22px;font-weight:600;padding:0;min-height:56px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.secure{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:22px;background:var(--bg)}
+.secure svg{flex:none;width:18px;height:18px;stroke:var(--up);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.done{text-align:center}
+.done .badge{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:color-mix(in srgb,var(--up) 15%,transparent)}
+.done .badge svg{width:30px;height:30px;stroke:var(--up);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.linkbtn{border:0;background:none;color:var(--sky);font:inherit;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+.foot{font-size:12px;color:var(--mute);text-align:center;padding-top:10px}
+
+@media(max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+.brand{display:none}
+.mlogo{display:inline-flex}
+.back{display:none}
+}
+@media(max-width:480px){.side{padding:18px 18px}.box{padding:24px 0}.step h1{font-size:26px}.two{grid-template-columns:1fr}.code{gap:6px}.code input{min-height:50px;font-size:20px}}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Design preview. Sign-in is not connected yet: nothing you type is sent or saved.</div>
+<div class="wrap">
+  <aside class="brand">
+    <img src="img/hero.jpg" alt="">
+    <a class="logo" href="index.html"><svg width="28" height="28" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
+    <div>
+      <h2>Your portfolio, managed with discipline</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Held in your name</b>Assets sit with a qualified custodian, separate from Hailden.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>Monthly reporting</b>Holdings, trades and fees, line by line.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Two-step sign-in</b>Every sign-in is confirmed with a code.</span></li>
+      </ul>
+    </div>
+    <p class="fine">Crypto assets are high-risk. The value of your investment can go down as well as up and you may lose all of the money you invest.</p>
+  </aside>
+
+  <main class="side">
+    <div class="topr">
+      <a class="logo mlogo" href="index.html"><svg width="28" height="28" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
+      <a class="back" href="index.html">← Back to hailden.com</a>
+      <button class="ib" id="thm" type="button" aria-label="Switch theme"><svg class="ic" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+    </div>
+
+    <div class="box">
+      <div class="tabs" role="tablist" aria-label="Account" id="tabs">
+        <button type="button" role="tab" id="t-in" aria-controls="s-in" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="t-up" aria-controls="s-up" aria-selected="false">Create account</button>
+      </div>
+
+      <!-- sign in -->
+      <section class="step" id="s-in" role="tabpanel" aria-labelledby="t-in">
+        <h1>Welcome back</h1>
+        <p class="sub">Sign in to see your portfolio.</p>
+        <form id="f-in" novalidate>
+          <label>Email<input type="email" id="in-email" autocomplete="username" required></label>
+          <label>Password<div class="pw"><input type="password" id="in-pw" autocomplete="current-password" required><button type="button" data-show="in-pw">Show</button></div></label>
+          <div class="row"><label class="chk" style="display:grid"><input type="checkbox"><span>Keep me signed in on this device</span></label><button class="linkbtn" type="button" data-go="s-forgot">Forgot password?</button></div>
+          <p class="err" id="in-err" aria-live="polite"></p>
+          <button class="btn pri" type="submit">Sign in</button>
+        </form>
+        <div class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Hailden will never ask for your password, seed phrase or private keys by email, phone or message. Always check you are on hailden.com before signing in.</span></div>
+      </section>
+
+      <!-- 2fa -->
+      <section class="step" id="s-2fa" hidden>
+        <h1>Enter your code</h1>
+        <p class="sub">Open your authenticator app and enter the 6-digit code for Hailden.</p>
+        <form id="f-2fa" novalidate>
+          <div class="code" id="code"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" autocomplete="off" maxlength="1" aria-label="Digit 6"></div>
+          <p class="err" id="c-err" aria-live="polite"></p>
+          <button class="btn pri" type="submit">Verify and continue</button>
+          <button class="btn sec" type="button" data-go="s-in">Back</button>
+          <p class="note">Lost access to your app? <a href="index.html#contact">Contact support</a> to verify your identity.</p>
+        </form>
+      </section>
+
+      <!-- forgot -->
+      <section class="step" id="s-forgot" hidden>
+        <h1>Reset your password</h1>
+        <p class="sub">Enter your email and we will send you a link to choose a new password.</p>
+        <form id="f-forgot" novalidate>
+          <label>Email<input type="email" id="fg-email" autocomplete="email" required></label>
+          <p class="err" id="fg-err" aria-live="polite"></p>
+          <button class="btn pri" type="submit">Send reset link</button>
+          <button class="btn sec" type="button" data-go="s-in">Back to sign in</button>
+        </form>
+      </section>
+
+      <section class="step done" id="s-sent" hidden>
+        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+        <h1>Check your email</h1>
+        <p class="sub">If an account exists for <b id="sent-to"></b>, a reset link is on its way. It expires in 30 minutes.</p>
+        <button class="btn sec" type="button" data-go="s-in">Back to sign in</button>
+      </section>
+
+      <!-- sign up -->
+      <section class="step" id="s-up" role="tabpanel" aria-labelledby="t-up" hidden>
+        <h1>Open an account</h1>
+        <p class="sub">It takes about five minutes. We will check your identity before you can invest.</p>
+        <form id="f-up" novalidate>
+          <div class="two"><label>First name<input id="up-fn" autocomplete="given-name" required></label><label>Last name<input id="up-ln" autocomplete="family-name" required></label></div>
+          <label>Email<input type="email" id="up-email" autocomplete="email" required></label>
+          <label>Country of residence<select id="up-c" required><option value="">Choose a country</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Ireland</option><option>Germany</option><option>Nigeria</option><option>South Africa</option><option>United Arab Emirates</option><option>Other</option></select></label>
+          <label>Password<div class="pw"><input type="password" id="up-pw" autocomplete="new-password" required><button type="button" data-show="up-pw">Show</button></div>
+            <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="mhint" id="mh">At least 12 characters, with a number and a symbol.</span></label>
+          <label class="chk"><input type="checkbox" id="up-t" required><span>I agree to the <a href="index.html#terms">terms of use</a> and have read the <a href="index.html#privacy-policy">privacy policy</a>.</span></label>
+          <label class="chk"><input type="checkbox" id="up-r" required><span>I understand crypto assets are high-risk and I could lose all the money I invest.</span></label>
+          <p class="err" id="up-err" aria-live="polite"></p>
+          <button class="btn pri" type="submit">Create account</button>
+          <p class="note">Already a client? <button class="linkbtn" type="button" data-tab="in">Sign in</button></p>
+        </form>
+      </section>
+
+      <section class="step done" id="s-verify" hidden>
+        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h1>Confirm your email</h1>
+        <p class="sub">We sent a link to <b id="ver-to"></b>. Open it to confirm your address, then we will guide you through identity checks and choosing a strategy.</p>
+        <button class="btn pri" type="button" onclick="location.href='dashboard.html'">Preview the client area</button>
+        <p class="note" style="margin-top:14px">Did not get it? <button class="linkbtn" type="button" id="resend">Send again</button></p>
+      </section>
+    </div>
+
+    <p class="foot">© 2026 Hailden Digital Assets · <a href="index.html#privacy-policy">Privacy</a> · <a href="index.html#terms">Terms</a> · <a href="index.html#support">Help</a></p>
+  </main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const steps=[...document.querySelectorAll('.step')];
+function show(id){for(const s of steps)s.hidden=s.id!==id;const up=['s-up','s-verify'].includes(id);
+  $('t-in').setAttribute('aria-selected',!up);$('t-up').setAttribute('aria-selected',up);
+  document.title=(up?'Create account':'Sign in')+' · Hailden';
+  history.replaceState(null,'',up?'#signup':'#signin');
+  const f=$(id).querySelector('input');if(f&&document.activeElement!==document.body)f.focus()}
+$('t-in').onclick=()=>show('s-in');$('t-up').onclick=()=>show('s-up');
+$('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const up=$('t-in').getAttribute('aria-selected')==='true';show(up?'s-up':'s-in');$(up?'t-up':'t-in').focus()}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);const t=e.target.closest('[data-tab]');if(t)show(t.dataset.tab==='up'?'s-up':'s-in');
+  const s=e.target.closest('[data-show]');if(s){const i=$(s.dataset.show);const h=i.type==='password';i.type=h?'text':'password';s.textContent=h?'Hide':'Show'}});
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const fail=(el,msg,box)=>{el.setAttribute('aria-invalid','true');$(box).textContent=msg;el.focus();return false};
+const clear=f=>{for(const i of f.querySelectorAll('[aria-invalid]'))i.removeAttribute('aria-invalid')};
+
+$('f-in').onsubmit=e=>{e.preventDefault();clear(e.target);$('in-err').textContent='';
+  if(!okEmail($('in-email').value))return fail($('in-email'),'Enter the email address you signed up with.','in-err');
+  if(!$('in-pw').value)return fail($('in-pw'),'Enter your password.','in-err');
+  $('in-pw').value='';show('s-2fa');$('code').querySelector('input').focus()};
+
+const cells=[...$('code').querySelectorAll('input')];
+cells.forEach((c,i)=>{c.addEventListener('input',()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&cells[i+1])cells[i+1].focus()});
+  c.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!c.value&&cells[i-1])cells[i-1].focus()});
+  c.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();d.split('').forEach((x,k)=>{if(cells[k])cells[k].value=x});(cells[d.length]||cells[5]).focus()})});
+$('f-2fa').onsubmit=e=>{e.preventDefault();const v=cells.map(c=>c.value).join('');if(v.length<6){$('c-err').textContent='Enter all 6 digits.';return}
+  $('c-err').textContent='';location.href='dashboard.html'};
+
+$('f-forgot').onsubmit=e=>{e.preventDefault();clear(e.target);$('fg-err').textContent='';
+  if(!okEmail($('fg-email').value))return fail($('fg-email'),'Enter a valid email address.','fg-err');
+  $('sent-to').textContent=$('fg-email').value;show('s-sent')};
+
+const bars=[...document.querySelectorAll('.meter i')];
+$('up-pw').addEventListener('input',()=>{const v=$('up-pw').value;let s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/\d/.test(v)&&/[a-z]/i.test(v))s++;if(/[^a-z0-9]/i.test(v))s++;
+  const c=['var(--dn)','var(--dn)','var(--sky)','var(--up)','var(--up)'][s];bars.forEach((b,i)=>b.style.background=i<s?c:'');
+  $('mh').textContent=v?['Too short','Weak','Fair: add a number and a symbol','Good','Strong'][s]:'At least 12 characters, with a number and a symbol.'});
+$('f-up').onsubmit=e=>{e.preventDefault();clear(e.target);$('up-err').textContent='';
+  if(!$('up-fn').value.trim())return fail($('up-fn'),'Enter your first name.','up-err');
+  if(!$('up-ln').value.trim())return fail($('up-ln'),'Enter your last name.','up-err');
+  if(!okEmail($('up-email').value))return fail($('up-email'),'Enter a valid email address.','up-err');
+  if(!$('up-c').value)return fail($('up-c'),'Choose your country of residence.','up-err');
+  const p=$('up-pw').value;if(p.length<12||!/\d/.test(p)||!/[^a-z0-9]/i.test(p))return fail($('up-pw'),'Use at least 12 characters, including a number and a symbol.','up-err');
+  if(!$('up-t').checked)return fail($('up-t'),'Please agree to the terms to continue.','up-err');
+  if(!$('up-r').checked)return fail($('up-r'),'Please confirm you understand the risks.','up-err');
+  $('up-pw').value='';$('ver-to').textContent=$('up-email').value;show('s-verify')};
+$('resend').onclick=()=>{$('resend').textContent='Sent';setTimeout(()=>$('resend').textContent='Send again',2500)};
+
+$('thm').onclick=()=>{const r=document.documentElement;if(r.dataset.skin==='onyx')delete r.dataset.skin;else r.dataset.skin='onyx';try{localStorage.setItem('hailden-theme',r.dataset.skin||'navy')}catch(e){}};
+show(location.hash==='#signup'?'s-up':'s-in');
+</script>
+</body>
+</html>
