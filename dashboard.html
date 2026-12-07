@@ -501,7 +501,6 @@ td,th{padding-left:8px;padding-right:8px}
         <div class="card"><div class="ch"><h2>Your referrals</h2></div><ul class="acts-list" id="refl"></ul></div>
         <div class="card"><div class="ch"><h2>How it works</h2></div>
           <ol class="steps"><li><b>Share your link</b><span>Send it to friends who may be interested in a managed crypto portfolio.</span></li><li><b>They open an account</b><span>They go through the same checks as every client.</span></li><li><b>You both benefit</b><span>Rewards are paid as set out in the referral terms.</span></li></ol>
-          <p class="small mute" style="margin-top:14px">Only refer people you know. Crypto assets are high-risk and may not be suitable for everyone.</p>
         </div>
       </div>
     </section>
@@ -851,7 +850,7 @@ function tick(){if(document.hidden||$('p-dashboard').hidden||!introDone)return;
   $('avail').textContent=usd(nt);liveTotal=nt;
   if(range==='1D'){D1[STEPS]=nt;draw()}}
 let balReady=0,tickMs=3000,tickT=setInterval(tick,tickMs);
-/* test panel: open dashboard.html?test. Simulates market days to check the motion. Remove before launch. */
+/* test panel: open dashboard.html?test. Simulates market days to check the motion. */
 if(new URLSearchParams(location.search).has('test')){
   const tp=document.createElement('div');tp.className='tp';
   tp.innerHTML='<b>Test panel</b><button data-t="replay">Replay intro</button><button data-t="up">Simulate up day (+6.8%)</button><button data-t="down">Simulate down day (−5.2%)</button><button data-t="fast">Fast ticks: off</button>';

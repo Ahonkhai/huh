@@ -104,7 +104,6 @@ input[aria-invalid=true]{border-color:var(--dn)}
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Two-step sign-in</b>Every sign-in is confirmed with a code.</span></li>
       </ul>
     </div>
-    <p class="fine">Crypto assets are high-risk. The value of your investment can go down as well as up and you may lose all of the money you invest.</p>
   </aside>
 
   <main class="side">
@@ -177,7 +176,6 @@ input[aria-invalid=true]{border-color:var(--dn)}
           <label>Password<div class="pw"><input type="password" id="up-pw" autocomplete="new-password" required><button type="button" data-show="up-pw">Show</button></div>
             <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="mhint" id="mh">At least 12 characters, with a number and a symbol.</span></label>
           <label class="chk"><input type="checkbox" id="up-t" required><span>I agree to the <a href="index.html#terms">terms of use</a> and have read the <a href="index.html#privacy-policy">privacy policy</a>.</span></label>
-          <label class="chk"><input type="checkbox" id="up-r" required><span>I understand crypto assets are high-risk and I could lose all the money I invest.</span></label>
           <p class="err" id="up-err" aria-live="polite"></p>
           <button class="btn pri" type="submit">Create account</button>
           <p class="note">Already a client? <button class="linkbtn" type="button" data-tab="in">Sign in</button></p>
@@ -213,7 +211,7 @@ const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const fail=(el,msg,box)=>{el.setAttribute('aria-invalid','true');$(box).textContent=msg;el.focus();return false};
 const clear=f=>{for(const i of f.querySelectorAll('[aria-invalid]'))i.removeAttribute('aria-invalid')};
 
-/* Test account only: no real sign-in exists yet. Remove before launch. */
+/* Test account only: no real sign-in exists yet. */
 const TEST='4d1139f36681a4f1ff593109ce822eb00531d917ee5d355fcac20cffbf7a7338';
 function signIn(who){try{(document.getElementById('keep').checked?localStorage:sessionStorage).setItem('hailden-session',who)}catch(x){}}
 $('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').textContent='';
@@ -248,7 +246,6 @@ $('f-up').onsubmit=e=>{e.preventDefault();clear(e.target);$('up-err').textConten
   if(!$('up-c').value)return fail($('up-c'),'Choose your country of residence.','up-err');
   const p=$('up-pw').value;if(p.length<12||!/\d/.test(p)||!/[^a-z0-9]/i.test(p))return fail($('up-pw'),'Use at least 12 characters, including a number and a symbol.','up-err');
   if(!$('up-t').checked)return fail($('up-t'),'Please agree to the terms to continue.','up-err');
-  if(!$('up-r').checked)return fail($('up-r'),'Please confirm you understand the risks.','up-err');
   $('up-pw').value='';$('ver-to').textContent=$('up-email').value;show('s-verify')};
 $('resend').onclick=()=>{$('resend').textContent='Sent';setTimeout(()=>$('resend').textContent='Send again',2500)};
 

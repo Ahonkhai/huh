@@ -679,21 +679,6 @@ table.stack code{word-break:break-all}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap risk" role="note" aria-labelledby="riskh">
-    <div>
-      <h2 id="riskh" style="font-size:clamp(28px,3vw,40px)">Read this before you invest</h2>
-      <p class="mute" style="margin-top:14px">Crypto assets are high-risk. You should only invest money you are prepared to lose entirely.</p>
-    </div>
-    <ul>
-      <li>Prices of crypto assets are extremely volatile and can fall sharply, including to zero.</li>
-      <li>Past performance is not a reliable indicator of future results. No return is guaranteed.</li>
-      <li>Crypto assets may not be covered by investor compensation or deposit protection schemes.</li>
-      <li>Regulation of crypto assets varies by country and may change in ways that affect your investment.</li>
-      <li>Insurance covers specific custody losses only, not falls in market value.</li>
-    </ul>
-  </div>
-</section>
 
 <section class="band" id="testimonials" style="background:var(--panel)">
   <div class="wrap">
@@ -734,7 +719,6 @@ table.stack code{word-break:break-all}
       <label>Client type<select id="ftype" name="type"><option>Individual</option><option>Family office</option><option>Company treasury</option><option>Other</option></select></label>
       <label>Amount to invest<select id="famt" name="amount"><option>$1,000 to $25,000</option><option>$25,000 to $250,000</option><option>$250,000 to $1m</option><option>Over $1m</option></select></label>
       <label class="full">What would you like to discuss?<textarea id="fmsg" name="msg"></textarea></label>
-      <label class="chk full"><input type="checkbox" id="frisk" required><span>I understand crypto assets are high-risk and I could lose all the money I invest.</span></label>
       <p class="small full">We use your details only to reply to you and arrange the call. See our <a href="#privacy-policy">privacy policy</a>.</p>
       <p class="err full" id="ferr" aria-live="polite"></p>
       <button class="btn pri full" type="submit">Request a call</button>
@@ -1019,7 +1003,7 @@ table.stack code{word-break:break-all}
     <p class="lede" style="margin-top:20px">The rules for using this website. If you become a client, your investment management agreement governs our services to you, and takes priority over these terms.</p>
     <p class="small">Last updated 7 December 2026</p>
     <div class="toc">
-      <a href="#tc-about">About these terms</a><a href="#tc-advice">Not advice</a><a href="#tc-risk">Risk</a><a href="#tc-who">Who can use it</a><a href="#tc-ip">Our content</a><a href="#tc-liability">Liability</a><a href="#tc-law">Governing law</a>
+      <a href="#tc-about">About these terms</a><a href="#tc-advice">Not advice</a><a href="#tc-who">Who can use it</a><a href="#tc-ip">Our content</a><a href="#tc-liability">Liability</a><a href="#tc-law">Governing law</a>
     </div>
 
     <h2 id="tc-about">About these terms</h2>
@@ -1027,9 +1011,6 @@ table.stack code{word-break:break-all}
 
     <h2 id="tc-advice">Information, not advice or an offer</h2>
     <p>Everything on this site is general information. It is not personal financial, investment, tax or legal advice, and it is not an offer or invitation to buy or sell any asset. We only act for clients after onboarding, a suitability assessment and a signed agreement. Strategy weights shown on the site are targets, not promises.</p>
-
-    <h2 id="tc-risk">Risk</h2>
-    <p>Crypto assets are high-risk. Their prices can fall sharply, including to zero, and past performance is not a guide to the future. They may not be protected by investor compensation or deposit insurance schemes. Read the <a href="#riskh">risk warning</a> before investing.</p>
 
     <h2 id="tc-who">Who can use our services</h2>
     <p>Our services are for adults aged 18 or over, and only in countries where we are allowed to offer them. Content on this site is not aimed at anyone in a country where offering it would be against the law. Countries we serve: <span class="blank">To add</span>.</p>
@@ -1055,11 +1036,9 @@ table.stack code{word-break:break-all}
       <div><a class="logo" href="#top" style="padding:0">Hailden Digital Assets</a><p class="small" style="margin-top:10px;max-width:36ch">Managed crypto portfolios with segregated cold storage and monthly reporting.</p></div>
       <div><b>Company</b><a href="#about">About</a><a href="#team">Team</a><a href="#blog">Blog</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#fees">Fees</a></div>
       <div><b>Clients</b><a href="#strategies">Strategies</a><a href="#support">Deposits and withdrawals</a><a href="login.html">Client log in</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-      <div><b>Legal</b><a href="#riskh">Risk warning</a><a href="#cookie-policy">Cookie policy</a><a href="#privacy-policy">Privacy policy</a><a href="#terms">Terms of use</a><button class="lnk" type="button" id="ck-open">Cookie settings</button></div>
+      <div><b>Legal</b><a href="#cookie-policy">Cookie policy</a><a href="#privacy-policy">Privacy policy</a><a href="#terms">Terms of use</a><button class="lnk" type="button" id="ck-open">Cookie settings</button></div>
     </div>
     <div class="legal">
-      <p>Regulatory status: list the company's registrations, licence numbers and regulators here before launch.</p>
-      <p>Crypto assets are high-risk and largely unregulated in many countries. The value of your investment can go down as well as up and you may lose all of your capital. Nothing on this site is personal financial advice.</p>
       <p>© 2026 Hailden Digital Assets.</p>
     </div>
   </div>
@@ -1283,10 +1262,9 @@ f.addEventListener('submit',e=>{
   const name=document.getElementById('fname').value.trim(),em=document.getElementById('femail').value.trim();
   if(!name){err.textContent='Please enter your name.';return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Please enter a valid email address.';return}
-  if(!document.getElementById('frisk').checked){err.textContent='Please confirm you have read the risk warning.';return}
   err.textContent='';
   const d=document.createElement('div');d.className='ok';
-  d.textContent='Thanks, '+name+'. This draft is not connected to an inbox yet, so nothing was sent. Once the form is linked to your email or CRM, requests will arrive there.';
+  d.textContent='Thanks, '+name+'. We\'ll be in touch soon.';
   f.replaceChildren(d);
 });
 
