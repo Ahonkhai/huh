@@ -188,14 +188,6 @@ input[aria-invalid=true]{border-color:var(--dn)}
           <p class="note">Already a client? <button class="linkbtn" type="button" data-tab="in">Sign in</button></p>
         </form>
       </section>
-
-      <section class="step done" id="s-verify" hidden>
-        <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
-        <h1>Confirm your email</h1>
-        <p class="sub">We sent a link to <b id="ver-to"></b>. Open it to confirm your address, then we will guide you through identity checks and choosing a strategy.</p>
-        <button class="btn pri" type="button" onclick="signIn('preview');location.href='dashboard.html'">Preview the client area</button>
-        <p class="note" style="margin-top:14px">Did not get it? <button class="linkbtn" type="button" id="resend">Send again</button></p>
-      </section>
     </div>
 
     <p class="foot">© 2026 Hailden Digital Assets · <a href="index.html#privacy-policy">Privacy</a> · <a href="index.html#terms">Terms</a> · <a href="index.html#support">Help</a></p>
@@ -205,7 +197,7 @@ input[aria-invalid=true]{border-color:var(--dn)}
 <script>
 const $=id=>document.getElementById(id);
 const steps=[...document.querySelectorAll('.step')];
-function show(id){for(const s of steps)s.hidden=s.id!==id;const up=['s-up','s-verify'].includes(id);
+function show(id){for(const s of steps)s.hidden=s.id!==id;const up=['s-up'].includes(id);
   $('t-in').setAttribute('aria-selected',!up);$('t-up').setAttribute('aria-selected',up);
   document.title=(up?'Create account':'Sign in')+' · Hailden';
   history.replaceState(null,'',up?'#signup':'#signin');
@@ -269,8 +261,7 @@ $('f-up').onsubmit=async e=>{e.preventDefault();clear(e.target);$('up-err').text
   const em=$('up-email').value.trim().toLowerCase();
   try{const a=getAcc(),prof={fn:$('up-fn').value.trim(),ln:$('up-ln').value.trim(),em:$('up-email').value.trim()};
     a[em]={h:await sha(em+':'+p),p:prof};localStorage.setItem('hailden-accounts',JSON.stringify(a));localStorage.setItem('hailden-profile',JSON.stringify(prof))}catch(x){}
-  $('up-pw').value='';$('ver-to').textContent=$('up-email').value;show('s-verify')};
-$('resend').onclick=()=>{$('resend').textContent='Sent';setTimeout(()=>$('resend').textContent='Send again',2500)};
+  $('up-pw').value='';signIn('test');location.href='dashboard.html'};
 
 $('thm').onclick=()=>{const r=document.documentElement;if(r.dataset.skin==='onyx')delete r.dataset.skin;else r.dataset.skin='onyx';try{localStorage.setItem('hailden-theme',r.dataset.skin||'navy')}catch(e){}};
 show(location.hash==='#signup'?'s-up':'s-in');
