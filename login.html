@@ -219,12 +219,12 @@ $('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').text
   if(!okEmail($('in-email').value))return fail($('in-email'),'Enter the email address you signed up with.','in-err');
   if(!$('in-pw').value)return fail($('in-pw'),'Enter your password.','in-err');
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
-  let ok=false,acc=null;try{const em=$('in-email').value.trim().toLowerCase(),h=await sha(em+':'+$('in-pw').value);
-    ok=h===TEST;acc=getAcc()[em];if(acc&&acc.h===h){ok=true;try{localStorage.setItem('hailden-profile',JSON.stringify(acc.p))}catch(x){}}else acc=null;
+  let ok=false,acc=null,who='test';try{const em=$('in-email').value.trim().toLowerCase(),h=await sha(em+':'+$('in-pw').value);
+    ok=h===TEST;who='test';acc=getAcc()[em];if(acc&&acc.h===h){ok=true;who=acc.id;try{localStorage.setItem('hailden-profile',JSON.stringify(acc.p))}catch(x){}}else acc=null;
     if(ok&&!acc)try{localStorage.removeItem('hailden-profile')}catch(x){}}catch(x){}
   btn.disabled=false;$('in-pw').value='';
   if(!ok)return fail($('in-pw'),'Email or password is incorrect.','in-err');
-  signIn('test');location.href='dashboard.html'};
+  signIn(who);location.href='dashboard.html'};
 
 const cells=[...$('code').querySelectorAll('input')];
 cells.forEach((c,i)=>{c.addEventListener('input',()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&cells[i+1])cells[i+1].focus()});
@@ -258,10 +258,13 @@ $('f-up').onsubmit=async e=>{e.preventDefault();clear(e.target);$('up-err').text
   const p=$('up-pw').value;if(p.length<12||!/\d/.test(p)||!/[^a-z0-9]/i.test(p))return fail($('up-pw'),'Use at least 12 characters, including a number and a symbol.','up-err');
   if(!$('up-t').checked)return fail($('up-t'),'Please agree to the terms to continue.','up-err');
   if($('up-cap').value.trim().toUpperCase()!==capText){newCap();return fail($('up-cap'),'The characters did not match. Try the new code.','up-err')}
-  const em=$('up-email').value.trim().toLowerCase();
+  const em=$('up-email').value.trim().toLowerCase();let newId=null;
   try{const a=getAcc(),prof={fn:$('up-fn').value.trim(),ln:$('up-ln').value.trim(),em:$('up-email').value.trim()};
-    a[em]={h:await sha(em+':'+p),p:prof};localStorage.setItem('hailden-accounts',JSON.stringify(a));localStorage.setItem('hailden-profile',JSON.stringify(prof))}catch(x){}
-  $('up-pw').value='';signIn('test');location.href='dashboard.html'};
+    if(a[em]){fail($('up-email'),'An account with this email already exists. Sign in instead.','up-err');return}
+    let id;do{id='HD-'+(100000+Math.floor(Math.random()*900000))}while(Object.values(a).some(x=>x.id===id));
+    a[em]={id:id,h:await sha(em+':'+p),p:prof,bal:0};newId=id;localStorage.setItem('hailden-accounts',JSON.stringify(a));localStorage.setItem('hailden-profile',JSON.stringify(prof))}catch(x){}
+  if(!newId)return;
+  $('up-pw').value='';signIn(newId);location.href='dashboard.html'};
 
 $('thm').onclick=()=>{const r=document.documentElement;if(r.dataset.skin==='onyx')delete r.dataset.skin;else r.dataset.skin='onyx';try{localStorage.setItem('hailden-theme',r.dataset.skin||'navy')}catch(e){}};
 show(location.hash==='#signup'?'s-up':'s-in');
