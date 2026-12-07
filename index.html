@@ -187,7 +187,9 @@ footer{background:var(--deep);border-top:1px solid var(--line)}
 .tsts{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 .tsts>.tst{scroll-snap-align:start}
 .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
-.tnav{display:flex;gap:10px}
+.tnav{display:flex;gap:10px;flex:none}
+.tnav button{flex:none}
+.tick .it{flex:none}
 .tnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--sky);background:transparent;color:var(--sky);font-size:20px;cursor:pointer;display:grid;place-items:center}
 .tnav button:hover{background:color-mix(in srgb,var(--sky) 14%,transparent)}
 .tnav button:disabled{opacity:.35;cursor:default}
@@ -265,7 +267,7 @@ img.ic{object-fit:contain;background:transparent}
 @media(max-width:760px){.xp{grid-template-columns:minmax(0,1fr)}.donut{max-width:260px}}
 @media(max-width:600px){.tsts{grid-auto-columns:88%}.xr{grid-template-columns:14px minmax(0,1fr) 3em}.xr .tr{display:none}.xmeta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#rbfig{min-height:300px}.rbside{grid-template-columns:minmax(0,1fr)}.stat b{font-size:34px}}
 .tst{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:18px;margin:0}
-.tst::before{content:"\201C";font-size:72px;font-weight:300;line-height:.6;color:var(--pink);height:30px}
+.tst::before{content:"\201C";font-family:Georgia,"Times New Roman",serif;font-size:72px;font-weight:400;line-height:.6;color:var(--pink);height:30px}
 .tst blockquote{margin:0;font-size:19px;line-height:1.5}
 .tst figcaption{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:2px}
 .tst figcaption b{font-size:16px}
@@ -300,7 +302,7 @@ img.ic{object-fit:contain;background:transparent}
 @media(max-width:600px){.team,.gov{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:26px}.route::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}.st{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 18px;padding:0}.st .dot{margin:0;grid-row:span 2}.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:760px){.hero .top,.head,.secg,.risk,.faq,.contact{grid-template-columns:minmax(0,1fr)}.vault{max-height:300px}}
-@media(max-width:600px){.thm{margin-left:auto}.nav .wrap{gap:12px}.links{order:3;width:100%;margin:0 0 4px;flex-wrap:nowrap;overflow-x:auto;gap:20px}.links a{flex:none}.nav .btn{margin-left:auto;min-height:42px;padding:0 16px}.row{grid-template-columns:minmax(0,1fr);gap:10px}.bar span{font-size:13px;padding:6px}.bar span em{display:none}form{grid-template-columns:minmax(0,1fr);padding:20px}.facts{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:10px}.bar span{font-size:13px;padding:6px}.bar span em{display:none}form{grid-template-columns:minmax(0,1fr);padding:20px}.facts{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:14px}th,td{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar span{transition:none}}
 @media(prefers-reduced-motion:no-preference){
 .anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
@@ -339,19 +341,82 @@ details p{animation:vin .35s ease}
 .anim .rv.done{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:900px){.anim .route.rv::before{transform:scaleY(0);transform-origin:top}.anim .route.rv.in::before{transform:none}}
+
+.sample .sm{display:none}
+.mbtn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.mbtn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
+.nav.open .mbtn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav.open .mbtn span:nth-child(2){opacity:0}
+.nav.open .mbtn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mbtn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media(max-width:900px){.links{gap:4px 16px}.links a{font-size:14px}}
+@media(max-width:760px){
+.sample{font-size:12px;padding:6px 16px}
+.sample .lg{display:none}.sample .sm{display:inline}
+.nav .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
+.mbtn{display:flex}
+.thm{width:44px;height:44px;margin-left:auto}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.links{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;flex-wrap:nowrap;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(5vw,16px) 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);max-height:calc(100svh - 60px);overflow-y:auto}
+.nav.open .links{display:flex}
+.links a{font-size:18px;font-weight:500;color:var(--ink);padding:15px 2px;border-bottom:1px solid var(--line)}
+.links a:last-child{border-bottom:0}
+body.menu-open{overflow:hidden}
+.band{padding-block:44px}
+.head{margin-bottom:26px;gap:14px}
+.lede{font-size:17px}
+.hero .top{gap:18px}
+.hero .act{margin-top:22px}
+.hero .act .btn{flex:1 1 100%}
+.strata{margin-top:28px}
+.row{padding:14px 0}
+.row .nm{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.row .nm b{font-size:19px}
+.bar{height:46px}
+.vault{max-height:210px;margin:0 auto}
+.secg{gap:28px}
+.risk{padding:22px 20px}
+.card{padding:22px}
+.xp{padding:20px}
+.tst{padding:22px}
+.tst blockquote{font-size:17px}
+.thead{flex-wrap:nowrap;align-items:flex-end;margin-bottom:22px}
+.tnav button{width:44px;height:44px}
+.contact,.faq{gap:28px}
+}
+@media(max-width:600px){
+.hero .lede{font-size:16px}
+.rbside{gap:0}
+.rbside .stat{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.rbside .stat .small{max-width:22ch}
+.rbside .stat b{font-size:30px;margin:0;flex:none}
+.rbside>.btn{margin-top:14px}
+.rbside>p{margin-top:12px}
+#rbfig{min-height:280px}
+table.fees thead{display:none}
+table.fees,table.fees tbody{display:block}
+table.fees tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;padding:18px;margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+table.fees td{display:grid;gap:2px;padding:0;border:0;text-align:left;font-size:16px;white-space:normal}
+table.fees td::before{content:attr(data-l);font-size:13px;color:var(--mute)}
+table.fees td:first-child{grid-column:1/-1;font-size:19px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}
+table.fees td:first-child::before{content:none}
+table.fees td:last-child{grid-column:1/-1;color:var(--mute)}
+.fgrid{gap:24px}
+}
 </style>
 </head>
 <body>
-<div class="sample">Draft website: the company name, figures, fees and contact details are sample content to replace before launch.</div>
+<div class="sample"><span class="lg">Draft website: the company name, figures, fees and contact details are sample content to replace before launch.</span><span class="sm">Draft site: sample details to replace before launch.</span></div>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="17" width="26" height="9" rx="2" style="fill:var(--a4)"/><rect x="2" y="10" width="26" height="6" rx="2" style="fill:var(--a3)"/><rect x="2" y="4" width="26" height="5" rx="2" style="fill:var(--sky)"/><circle cx="23" cy="6.5" r="3.2" style="fill:var(--pink)"/></svg>Hailden</a>
-    <div class="links">
+    <div class="links" id="links">
       <a href="#markets">Markets</a><a href="#strategies">Strategies</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#fees">Fees</a><a href="#about">About</a><a href="#team">Team</a><a href="#blog">Blog</a>
     </div>
     <button class="thm" type="button" id="thm" aria-pressed="false" aria-label="Onyx black theme" title="Switch to onyx black theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
     <a class="btn pri" href="#contact">Book a call</a>
+    <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
@@ -478,7 +543,7 @@ details p{animation:vin .35s ease}
       <p class="lede">The management fee is charged monthly from your portfolio. There are no performance fees, no lock-ups and no exit charges.</p>
     </div>
     <div class="scroll fees-t">
-      <table>
+      <table class="fees">
         <thead><tr><th>Portfolio size</th><th class="n">Annual fee</th><th class="n">On $250,000</th><th>Included</th></tr></thead>
         <tbody id="feerows"></tbody>
       </table>
@@ -907,7 +972,7 @@ document.getElementById('cards').innerHTML=strategies.map(s=>'<article class="ca
 
 document.getElementById('route').innerHTML=steps.map(s=>'<div class="st"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">'+s.i+'</svg></div><h3>'+s.t+'</h3><p>'+s.d+'</p></div>').join('');
 document.getElementById('seclist').innerHTML=sec.map(s=>'<div>'+ic+'<div><h3>'+s.t+'</h3><p class="mute" style="margin-top:4px">'+s.d+'</p></div></div>').join('');
-document.getElementById('feerows').innerHTML=fees.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('');
+document.getElementById('feerows').innerHTML=fees.map(r=>'<tr><td data-l="Portfolio size">'+r[0]+'</td><td class="n" data-l="Annual fee">'+r[1]+'</td><td class="n" data-l="On $250,000">'+r[2]+'</td><td data-l="Included">'+r[3]+'</td></tr>').join('');
 /* Add real client testimonials here, with the client's written permission:
    {q:"Quote in the client's words",n:"Name or initials",r:"Client type, e.g. Family office",since:"2025",paid:false} */
 const testimonials=[
@@ -1105,6 +1170,17 @@ f.addEventListener('submit',e=>{
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
   load();
+}
+
+/* Mobile menu */
+{
+  const nav=document.querySelector('.nav'),mb=document.getElementById('mbtn'),lk=document.getElementById('links');
+  const setOpen=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('menu-open',o)};
+  mb.addEventListener('click',()=>setOpen(!nav.classList.contains('open')));
+  lk.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+  addEventListener('hashchange',()=>setOpen(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);mb.focus()}});
+  const mq=matchMedia('(min-width:761px)');mq.addEventListener('change',()=>{if(mq.matches)setOpen(false)});
 }
 
 /* Theme toggle: navy (default) or onyx black */
