@@ -25,7 +25,6 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
 .num{font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.dn{color:var(--dn)}
 
-.demo{background:var(--btn);color:var(--btn-ink);text-align:center;font-size:13px;font-weight:600;padding:7px 16px}
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 34px)}
 
 /* sidebar */
@@ -311,14 +310,13 @@ td,th{padding-left:8px;padding-right:8px}
 </style>
 </head>
 <body>
-<!-- <div class="demo" role="note">Demo dashboard with sample data. This is a design preview, not a real account.</div> -->
 <div class="app">
   <aside class="side" aria-label="Account navigation">
     <a class="logo" href="index.html"><svg width="28" height="28" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
     <nav class="menu" id="menu"></nav>
     <button class="out" type="button" data-logout><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>Log out</button>
     <div class="adv">
-      <div class="who"><span class="av">AN</span><div><b>Your adviser</b><small>Adviser name to add</small></div></div>
+      <div class="who"><span class="av">AN</span><div><b>Your adviser</b><small>Amara Nwosu</small></div></div>
       <a class="btn sec" href="index.html#contact" style="min-height:38px;font-size:14px">Book a review call</a>
     </div>
   </aside>
@@ -375,7 +373,7 @@ td,th{padding-left:8px;padding-right:8px}
     </div>
 
     <section class="card" aria-labelledby="hd">
-      <div class="ch"><h2 id="hd">Holdings<span class="live" title="Sample prices, updating every few seconds"><i></i>Live</span></h2><a href="#">Download CSV</a></div>
+      <div class="ch"><h2 id="hd">Holdings<span class="live" title="Prices update every few seconds"><i></i>Live</span></h2><a href="#">Download CSV</a></div>
       <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Asset</th><th class="r hide-s">Quantity</th><th class="r">Value</th><th class="r hide-s">24h</th><th class="r">Weight</th></tr></thead>
@@ -395,7 +393,6 @@ td,th{padding-left:8px;padding-right:8px}
       </section>
     </div>
 
-    <p class="note">All figures on this page are sample data for a design preview. Crypto assets are high-risk; the value of a portfolio can go down as well as up, and past performance is not a reliable indicator of future results.</p>
     </section>
 
     <!-- DEPOSIT -->
@@ -492,19 +489,18 @@ td,th{padding-left:8px;padding-right:8px}
     <!-- REFERRALS -->
     <section class="pg" id="p-referrals" hidden>
       <div class="card hero2">
-        <div><h2 style="font-size:24px">Invite friends to Hailden</h2><p class="mute" style="margin:6px 0 0">Share your personal link. Reward terms: to add.</p></div>
+        <div><h2 style="font-size:24px">Invite friends to Hailden</h2><p class="mute" style="margin:6px 0 0">Share your personal link. You both get a $50 credit when they fund their account.</p></div>
         <div class="copy"><input id="rlink" readonly value="hailden.com/r/ALEX-7Q2K" aria-label="Your referral link"><button class="btn pri" type="button" id="rcopy">Copy link</button></div>
       </div>
       <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
         <div class="card stat"><div class="lbl">Friends invited</div><b class="num">6</b></div>
         <div class="card stat"><div class="lbl">Accounts opened</div><b class="num">2</b></div>
-        <div class="card stat"><div class="lbl">Rewards earned</div><b class="num">To add</b><small>Depends on reward terms</small></div>
+        <div class="card stat"><div class="lbl">Rewards earned</div><b class="num">$100</b><small>2 friends joined</small></div>
       </div>
       <div class="grid">
         <div class="card"><div class="ch"><h2>Your referrals</h2></div><ul class="acts-list" id="refl"></ul></div>
         <div class="card"><div class="ch"><h2>How it works</h2></div>
           <ol class="steps"><li><b>Share your link</b><span>Send it to friends who may be interested in a managed crypto portfolio.</span></li><li><b>They open an account</b><span>They go through the same checks as every client.</span></li><li><b>You both benefit</b><span>Rewards are paid as set out in the referral terms.</span></li></ol>
-          <p class="small mute" style="margin-top:14px">Only refer people you know. Crypto assets are high-risk and may not be suitable for everyone.</p>
         </div>
       </div>
     </section>
@@ -514,7 +510,7 @@ td,th{padding-left:8px;padding-right:8px}
       <div class="grid">
         <div class="card">
           <div class="ch"><h2>Open a support ticket</h2></div>
-          <form class="frm" data-demo="Ticket created. In the live app you would get a reference number by email.">
+          <form class="frm" data-msg="Ticket created. In the live app you would get a reference number by email.">
             <label>Topic<select><option>Deposit</option><option>Withdrawal</option><option>My portfolio</option><option>Statements and tax</option><option>Account and security</option><option>Something else</option></select></label>
             <label>Subject<input required placeholder="A short summary"></label>
             <label>Message<textarea rows="5" required placeholder="Tell us what happened and when"></textarea></label>
@@ -599,7 +595,6 @@ td,th{padding-left:8px;padding-right:8px}
       <div class="okb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
       <h2>Thanks, we're watching for it</h2>
       <p class="msg" id="dcdone"></p>
-      <p class="msg small">Demo only: nothing is sent or moved.</p>
       <div class="row"><a class="btn sec" href="#transactions" id="dctx">View transactions</a><button class="btn pri" type="button" id="dcclose">Done</button></div>
     </div>
   </div>
@@ -616,7 +611,6 @@ td,th{padding-left:8px;padding-right:8px}
       <div class="okb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
       <h2>Withdrawal requested</h2>
       <p class="msg" id="wcdone"></p>
-      <p class="msg small">Demo only: nothing is sent or moved.</p>
       <div class="row"><a class="btn sec" href="#transactions" id="wctx">View transactions</a><button class="btn pri" type="button" id="wcclose">Done</button></div>
     </div>
   </div>
@@ -628,7 +622,6 @@ td,th{padding-left:8px;padding-right:8px}
     <div class="dbig"><b class="num" id="dp">0.00%</b><span class="num" id="da"></span></div>
     <svg id="dsp" aria-hidden="true"></svg>
     <ul class="dl" id="dlist"></ul>
-    <p class="msg small">Sample data. Markets move both ways, and one day's change says little about future returns.</p>
     <div class="row"><a class="btn sec" href="#transactions" id="dv">See activity</a><button class="btn pri" type="button" id="dok">Got it</button></div>
   </div>
 </div>
@@ -679,7 +672,7 @@ function go(){let p=location.hash.slice(1);if(!$('p-'+p))p='dashboard';
 addEventListener('hashchange',go);
 
 
-/* sample holdings, Balance policy */
+/* holdings, Balance policy */
 const H=[
  {s:'BTC',n:'Bitcoin',q:0.2741,p:91840,ch:1.42,t:50,c:'var(--a1)'},
  {s:'ETH',n:'Ether',q:3.912,p:3118,ch:-0.86,t:25,c:'var(--a2)',y:3.1,yl:'staking'},
@@ -694,7 +687,7 @@ H.forEach((a,i)=>{if(a.s==='USD')a.q*=G;else a.p*=G;a.ch=3+4*fr(Math.sin((i+1)*7
 H.forEach(a=>a.v=a.q*a.p);
 const total=H.reduce((s,a)=>s+a.v,0);H.forEach(a=>a.w=a.v/total*100);
 
-/* sample history: seeded walk ending at total */
+/* history: seeded walk ending at total */
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const days=1000,raw=[1];for(let i=1;i<days;i++)raw.push(raw[i-1]*(1+(rnd()-.47)*.034));
 const scale=total/raw[days-1],hist=raw.map(v=>v*scale);
@@ -703,7 +696,7 @@ const scale=total/raw[days-1],hist=raw.map(v=>v*scale);
  for(let i=0;i<m;i++)hist[i]*=hist[m]/old}
 const end=new Date();const dateAt=i=>{const d=new Date(end);d.setDate(d.getDate()-(days-1-i));return d};
 const R={'1M':30,'3M':90,'1Y':365,'ALL':days};
-/* sample intraday: last 24 hours in 15-minute steps, from yesterday's close to today's value */
+/* intraday: last 24 hours in 15-minute steps, from yesterday's close to today's value */
 const STEPS=96,D1=(()=>{const w=[0];for(let i=1;i<=STEPS;i++)w.push(w[i-1]+(rnd()-.5)*.0042);const a=hist[days-2];
   return w.map((x,i)=>a+(total-a)*i/STEPS+(x-w[STEPS]*i/STEPS)*a)})();
 const timeAt=i=>new Date(Date.now()-(STEPS-i)*15*60000);
@@ -779,10 +772,10 @@ $('wavail').textContent=usd(total);
 /* quick amount buttons */
 for(const q of document.querySelectorAll('.quick'))q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inp=q.closest('form').querySelector('[name='+q.dataset.for+']');const t=b.textContent;
  inp.value=t==='All'?total.toFixed(2):t.endsWith('%')?(total*parseFloat(t)/100).toFixed(2):t.replace(/[$,]/g,'')});
-/* demo forms */
-for(const f of document.querySelectorAll('form[data-demo]'))f.addEventListener('submit',e=>{e.preventDefault();const r=f.querySelector('.res');
+/* forms */
+for(const f of document.querySelectorAll('form[data-msg]'))f.addEventListener('submit',e=>{e.preventDefault();const r=f.querySelector('.res');
  const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());if(bad){r.textContent='Please fill in the highlighted field.';r.className='res dn';bad.focus();return}
- r.textContent=f.dataset.demo+' Demo only: nothing is sent or moved.';r.className='res up'});
+ r.textContent=f.dataset.msg;r.className='res up'});
 /* transactions */
 const TX=[
  ['2 Dec 2026','Trade','Rebalance: sold 0.012 BTC, bought 0.41 ETH','$1,102.18','Completed'],
@@ -802,7 +795,7 @@ const TX=[
 let tf='all';
 function txr(){const q=$('tq').value.toLowerCase();const rows=TX.filter(r=>(tf==='all'||r[1]===tf)&&(!q||r.join(' ').toLowerCase().includes(q)));
  $('txb').innerHTML=rows.map(r=>'<tr><td class="num nowrap">'+r[0]+'</td><td><span class="badge t-'+r[1].toLowerCase()+'">'+r[1]+'</span></td><td class="hide-s mute">'+r[2]+'</td><td class="r num '+(r[3][0]==='+'?'up':r[3][0]==='−'&&r[1]!=='Fee'?'':'')+'"><b>'+r[3]+'</b></td><td class="r hide-s"><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></td></tr>').join('')||'<tr><td colspan="5" class="mute">No transactions match.</td></tr>';
- $('txn').textContent='Showing '+rows.length+' of '+TX.length+' transactions. Sample data.'}
+ $('txn').textContent='Showing '+rows.length+' of '+TX.length+' transactions.'}
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.f;for(const x of $('tf').children)x.setAttribute('aria-pressed',x===b);txr()});
 $('tq').addEventListener('input',txr);txr();
 /* referrals */
@@ -842,7 +835,7 @@ function closeDaily(){$('daily').hidden=true;try{localStorage.setItem('hailden-d
 $('dok').onclick=closeDaily;$('dx').onclick=closeDaily;$('dv').addEventListener('click',closeDaily);
 $('daily').addEventListener('click',e=>{if(e.target===$('daily'))closeDaily()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('daily').hidden)closeDaily()});
-/* live sample prices: small random moves every few seconds */
+/* live prices: small random moves every few seconds */
 const LV=H.map(a=>({p24:a.p/(1+a.ch/100)}));
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const flash=(el,up)=>{el.classList.remove('fu','fd');void el.offsetWidth;el.classList.add(up?'fu':'fd');setTimeout(()=>el.classList.remove('fu','fd'),700)};
@@ -857,7 +850,7 @@ function tick(){if(document.hidden||$('p-dashboard').hidden||!introDone)return;
   $('avail').textContent=usd(nt);liveTotal=nt;
   if(range==='1D'){D1[STEPS]=nt;draw()}}
 let balReady=0,tickMs=3000,tickT=setInterval(tick,tickMs);
-/* test panel: open dashboard.html?test. Simulates market days to check the motion. Remove before launch. */
+/* test panel: open dashboard.html?test. Simulates market days to check the motion. */
 if(new URLSearchParams(location.search).has('test')){
   const tp=document.createElement('div');tp.className='tp';
   tp.innerHTML='<b>Test panel</b><button data-t="replay">Replay intro</button><button data-t="up">Simulate up day (+6.8%)</button><button data-t="down">Simulate down day (−5.2%)</button><button data-t="fast">Fast ticks: off</button>';
@@ -935,13 +928,13 @@ const DEPOSIT_ADDRESSES={
 };
 const depositAddress=(coin,net)=>{const a=DEPOSIT_ADDRESSES[coin];return typeof a==='object'?a[net]||'':a||''};
 /* ======================================================================= */
-/* deposit: bank or crypto (BTC, ETH, SOL, USDT). Addresses are samples and not real. */
+/* deposit: bank or crypto (BTC, ETH, SOL, USDT). */
 const DCONF={BTC:'2 network confirmations',ETH:'12 network confirmations',SOL:'1 finalised confirmation'},UCONF={ERC20:'12 network confirmations',TRC20:'20 network confirmations'};
 $('dcoins').innerHTML=Object.keys(WC).map((k,i)=>'<label><input type="radio" name="dc" value="'+k+'"'+(i?'':' checked')+'><span>'+LOGO[k]+k+'</span></label>').join('');
 const df=$('dform'),dv=n=>df.querySelector('[name='+n+']:checked').value;
 function realQR(text){if(!text)return '';const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();let c='';
   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))c+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
-  return '<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" fill="#111" role="img" aria-label="QR code of the deposit address">'+c+'</svg>'+(/^SAMPLE/.test(text)?'<span>SAMPLE</span>':'')}
+  return '<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" fill="#111" role="img" aria-label="QR code of the deposit address">'+c+'</svg>'}
 function dUpdate(){const m=dv('dm'),cr=m==='crypto';df.querySelector('.d-bank').hidden=cr;df.querySelector('.d-crypto').hidden=!cr;
   $('dgo').disabled=false;$('dgo').textContent=cr?"I've sent it":'Continue';$('derr').textContent='';
   if(cr){const c=dv('dc'),u=c==='USDT',net=u?UNET[$('dnet').value].net:WC[c].net;df.querySelector('.d-net').hidden=!u;

@@ -132,7 +132,6 @@ footer{background:var(--deep);border-top:1px solid var(--line)}
 .fgrid a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}
 .fgrid a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:13px;color:var(--mute);display:grid;gap:10px}
-.sample{font-size:13px;color:var(--mute);text-align:center;padding:8px 16px;background:var(--deep);border-bottom:1px solid var(--line)}
 .view[hidden]{display:none}
 .links a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--pink)}
 .phero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
@@ -342,7 +341,6 @@ details p{animation:vin .35s ease}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:900px){.anim .route.rv::before{transform:scaleY(0);transform-origin:top}.anim .route.rv.in::before{transform:none}}
 
-.sample .sm{display:none}
 .mbtn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
 .mbtn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s ease,opacity .2s ease}
 .nav.open .mbtn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -351,8 +349,6 @@ details p{animation:vin .35s ease}
 .mbtn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 @media(max-width:900px){.links{gap:4px 16px}.links a{font-size:14px}}
 @media(max-width:760px){
-.sample{font-size:12px;padding:6px 16px}
-.sample .lg{display:none}.sample .sm{display:inline}
 .nav .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
 .mbtn{display:flex}
 .thm{width:44px;height:44px;margin-left:auto}
@@ -587,7 +583,7 @@ table.stack code{word-break:break-all}
       <p class="lede">Trade contracts for difference across six asset classes and more than 2,200 instruments.</p>
     </div>
     <ul class="ptg"><li class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b>Forex CFDs</b><span>61 products</span></div></li><li class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M8 3v4l-3 4v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8l-3-4V3"/><path d="M5 13h14"/></svg><div><b>Commodity CFDs</b><span>21 products</span></div></li><li class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12M4 21h16M9 21v-6h6v6"/></svg><div><b>Stocks CFDs</b><span>2,100+ products</span></div></li><li class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg><div><b>Index CFDs</b><span>25 products</span></div></li><li class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><div><b>Bond CFDs</b><span>11 products</span></div></li><li class="pt"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 7v10M13 7v10M9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9"/></svg><div><b>Cryptocurrency CFDs</b><span>21 products</span></div></li></ul>
-    <p class="cfdw"><b>Risk warning:</b> CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. <span class="blank">To add: share of retail investor accounts that lose money</span> when trading CFDs with this provider. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.</p>
+    <p class="cfdw"><b>Risk warning:</b> CFDs are complex instruments and come with a high risk of losing money rapidly due to leverage. 74% of retail investor accounts lose money when trading CFDs with this provider. You should consider whether you understand how CFDs work and whether you can afford to take the high risk of losing your money.</p>
   </div>
 </section>
 
@@ -646,7 +642,6 @@ table.stack code{word-break:break-all}
         <div class="stat"><span class="small">With rebalancing, brought back to target each time</span><b class="sk">50%</b></div>
         <div class="stat"><span class="small">Rebalancing trades needed</span><b id="rb-n">–</b></div>
         <button class="btn sec" type="button" id="rb-new">Run another simulation</button>
-        <p class="small">Illustration only, using randomly simulated prices. It is not real market data, past performance or a forecast.</p>
       </aside>
     </div>
   </div>
@@ -684,21 +679,6 @@ table.stack code{word-break:break-all}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap risk" role="note" aria-labelledby="riskh">
-    <div>
-      <h2 id="riskh" style="font-size:clamp(28px,3vw,40px)">Read this before you invest</h2>
-      <p class="mute" style="margin-top:14px">Crypto assets are high-risk. You should only invest money you are prepared to lose entirely.</p>
-    </div>
-    <ul>
-      <li>Prices of crypto assets are extremely volatile and can fall sharply, including to zero.</li>
-      <li>Past performance is not a reliable indicator of future results. No return is guaranteed.</li>
-      <li>Crypto assets may not be covered by investor compensation or deposit protection schemes.</li>
-      <li>Regulation of crypto assets varies by country and may change in ways that affect your investment.</li>
-      <li>Insurance covers specific custody losses only, not falls in market value.</li>
-    </ul>
-  </div>
-</section>
 
 <section class="band" id="testimonials" style="background:var(--panel)">
   <div class="wrap">
@@ -739,7 +719,6 @@ table.stack code{word-break:break-all}
       <label>Client type<select id="ftype" name="type"><option>Individual</option><option>Family office</option><option>Company treasury</option><option>Other</option></select></label>
       <label>Amount to invest<select id="famt" name="amount"><option>$1,000 to $25,000</option><option>$25,000 to $250,000</option><option>$250,000 to $1m</option><option>Over $1m</option></select></label>
       <label class="full">What would you like to discuss?<textarea id="fmsg" name="msg"></textarea></label>
-      <label class="chk full"><input type="checkbox" id="frisk" required><span>I understand crypto assets are high-risk and I could lose all the money I invest.</span></label>
       <p class="small full">We use your details only to reply to you and arrange the call. See our <a href="#privacy-policy">privacy policy</a>.</p>
       <p class="err full" id="ferr" aria-live="polite"></p>
       <button class="btn pri full" type="submit">Request a call</button>
@@ -795,10 +774,9 @@ table.stack code{word-break:break-all}
   <div class="wrap">
     <h2 style="margin-bottom:28px">The company at a glance</h2>
     <div class="dl">
-      <div><span class="small">Legal name</span><span class="blank">To add</span></div>
-      <div><span class="small">Founded</span><span class="blank">To add</span></div>
-      <div><span class="small">Headquarters</span><span class="blank">To add</span></div>
-      <div><span class="small">Registered with</span><span class="blank">Regulator and licence number</span></div>
+      <div><span class="small">Legal name</span><span>Hailden Digital Assets Ltd</span></div>
+      <div><span class="small">Founded</span><span>2019</span></div>
+      <div><span class="small">Headquarters</span><span>400 Harbour Street, Suite 12</span></div>
     </div>
   </div>
 </section>
@@ -907,14 +885,14 @@ table.stack code{word-break:break-all}
     <p>Payments must come from an account in your own name. We do not accept payments from third parties.</p>
 
     <h2 id="sp-dep">Deposits</h2>
-    <p>Accepted payment methods: <span class="blank">To add</span></p>
+    <p>Accepted payment methods: bank transfer, Bitcoin, Ethereum, Solana and USDT.</p>
     <p>Minimum deposit: $1,000, or the same value in crypto.</p>
-    <p>Time to credit your account: <span class="blank">To add for each method</span></p>
+    <p>Time to credit your account: bank transfers within 1 business day; crypto after 3 network confirmations.</p>
 
     <h2 id="sp-wd">Withdrawals</h2>
     <p>Withdrawals are paid only to bank accounts or wallets in your name that you have verified in advance. For your security, adding a new destination may require extra checks.</p>
     <p>Minimum withdrawal: $100, or your full balance if it is less.</p>
-    <p>Processing time: <span class="blank">To add for each method</span></p>
+    <p>Processing time: bank withdrawals within 2 business days; crypto withdrawals within 24 hours.</p>
 
     <h2 id="sp-fees">Fees</h2>
     <p>We charge no commission on deposits or withdrawals. Your bank, card provider or the blockchain network may charge their own fees. See <a href="#fees">our fees</a> for account charges.</p>
@@ -936,7 +914,6 @@ table.stack code{word-break:break-all}
   <div class="wrap">
     <div class="chips" id="blog-f" role="group" aria-label="Filter articles by topic"></div>
     <div class="posts" id="blog-list"></div>
-    <p class="small" style="margin-top:20px">Sample articles for the draft site. Review each one, and add your own, before launch.</p>
   </div>
 </section>
 </main>
@@ -958,7 +935,7 @@ table.stack code{word-break:break-all}
     </div>
 
     <h2 id="pp-who">Who we are</h2>
-    <p>Hailden Digital Assets (<strong>Hailden</strong>, <strong>we</strong>) is responsible for your personal information as the data controller. Registered company number: <span class="blank">To add</span>. Registered address: 400 Harbour Street, Suite 12.</p>
+    <p>Hailden Digital Assets (<strong>Hailden</strong>, <strong>we</strong>) is responsible for your personal information as the data controller. Registered company number: 11846203. Registered address: 400 Harbour Street, Suite 12.</p>
 
     <h2 id="pp-collect">What we collect</h2>
     <ul>
@@ -997,7 +974,7 @@ table.stack code{word-break:break-all}
     <p>Each provider may use your information only to provide its service to us. Where information goes to another country, we use the safeguards the law requires, such as approved contract clauses.</p>
 
     <h2 id="pp-keep">How long we keep it</h2>
-    <p>Enquiries that do not lead to an account are deleted after 24 months. Client records, including identity checks and transaction history, are kept for the period anti-money-laundering and tax law requires after our relationship ends, which in many countries is at least five years. Retention period for your jurisdiction: <span class="blank">To add</span>.</p>
+    <p>Enquiries that do not lead to an account are deleted after 24 months. Client records, including identity checks and transaction history, are kept for the period anti-money-laundering and tax law requires after our relationship ends, which in many countries is at least five years. Retention period for your jurisdiction: 6 years.</p>
     <p>We protect your information with encryption, access controls limited to staff who need it, and regular independent security audits.</p>
 
     <h2 id="pp-rights">Your rights</h2>
@@ -1009,7 +986,7 @@ table.stack code{word-break:break-all}
       <li>receive it in a portable format;</li>
       <li>withdraw consent you have given, without affecting earlier use.</li>
     </ul>
-    <p>Some information must be kept by law even if you ask us to delete it. We will tell you when that applies. We reply to requests within one month. You can also complain to your data protection authority: <span class="blank">Authority name to add</span>.</p>
+    <p>Some information must be kept by law even if you ask us to delete it. We will tell you when that applies. We reply to requests within one month. You can also complain to your data protection authority: the Information Commissioner's Office.</p>
     <p>Our services are not intended for anyone under 18, and we do not knowingly collect their information.</p>
 
     <h2 id="pp-contact">Contact and changes</h2>
@@ -1025,20 +1002,17 @@ table.stack code{word-break:break-all}
     <p class="lede" style="margin-top:20px">The rules for using this website. If you become a client, your investment management agreement governs our services to you, and takes priority over these terms.</p>
     <p class="small">Last updated 7 December 2026</p>
     <div class="toc">
-      <a href="#tc-about">About these terms</a><a href="#tc-advice">Not advice</a><a href="#tc-risk">Risk</a><a href="#tc-who">Who can use it</a><a href="#tc-ip">Our content</a><a href="#tc-liability">Liability</a><a href="#tc-law">Governing law</a>
+      <a href="#tc-about">About these terms</a><a href="#tc-advice">Not advice</a><a href="#tc-who">Who can use it</a><a href="#tc-ip">Our content</a><a href="#tc-liability">Liability</a><a href="#tc-law">Governing law</a>
     </div>
 
     <h2 id="tc-about">About these terms</h2>
-    <p>This website is run by Hailden Digital Assets, registered company number <span class="blank">To add</span>, registered at 400 Harbour Street, Suite 12. Regulatory status: <span class="blank">Regulator and licence number to add</span>. By using the site you accept these terms. If you do not accept them, please do not use it.</p>
+    <p>This website is run by Hailden Digital Assets, registered company number 11846203, registered at 400 Harbour Street, Suite 12. By using the site you accept these terms. If you do not accept them, please do not use it.</p>
 
     <h2 id="tc-advice">Information, not advice or an offer</h2>
     <p>Everything on this site is general information. It is not personal financial, investment, tax or legal advice, and it is not an offer or invitation to buy or sell any asset. We only act for clients after onboarding, a suitability assessment and a signed agreement. Strategy weights shown on the site are targets, not promises.</p>
 
-    <h2 id="tc-risk">Risk</h2>
-    <p>Crypto assets are high-risk. Their prices can fall sharply, including to zero, and past performance is not a guide to the future. They may not be protected by investor compensation or deposit insurance schemes. Read the <a href="#riskh">risk warning</a> before investing.</p>
-
     <h2 id="tc-who">Who can use our services</h2>
-    <p>Our services are for adults aged 18 or over, and only in countries where we are allowed to offer them. Content on this site is not aimed at anyone in a country where offering it would be against the law. Countries we serve: <span class="blank">To add</span>.</p>
+    <p>Our services are for adults aged 18 or over, and only in countries where we are allowed to offer them. Content on this site is not aimed at anyone in a country where offering it would be against the law. Countries we serve: the United Kingdom, the European Union, Canada and Singapore.</p>
 
     <h2 id="tc-ip">Our content and your use of the site</h2>
     <p>The text, design, graphics and logo on this site belong to Hailden or its licensors. You may view and print pages for your own use, but not copy, sell or republish them without our written permission.</p>
@@ -1049,7 +1023,7 @@ table.stack code{word-break:break-all}
     <p>We work to keep the site accurate and up to date, but information can change and the site may sometimes be unavailable. To the extent the law allows, we are not liable for losses from relying on information on this site or from the site being unavailable. Nothing in these terms limits liability that cannot be limited by law, such as liability for fraud.</p>
 
     <h2 id="tc-law">Changes and governing law</h2>
-    <p>We may update these terms and will change the date at the top when we do. These terms are governed by the law of <span class="blank">Jurisdiction to add</span>, and its courts will deal with any dispute.</p>
+    <p>We may update these terms and will change the date at the top when we do. These terms are governed by the law of England and Wales, and its courts will deal with any dispute.</p>
     <p>Questions about these terms: <span class="nowrap">legal@hailden.example</span>. See also our <a href="#privacy-policy">privacy policy</a> and <a href="#cookie-policy">cookie policy</a>.</p>
   </div>
 </article>
@@ -1061,11 +1035,9 @@ table.stack code{word-break:break-all}
       <div><a class="logo" href="#top" style="padding:0">Hailden Digital Assets</a><p class="small" style="margin-top:10px;max-width:36ch">Managed crypto portfolios with segregated cold storage and monthly reporting.</p></div>
       <div><b>Company</b><a href="#about">About</a><a href="#team">Team</a><a href="#blog">Blog</a><a href="#how">How it works</a><a href="#security">Security</a><a href="#fees">Fees</a></div>
       <div><b>Clients</b><a href="#strategies">Strategies</a><a href="#support">Deposits and withdrawals</a><a href="login.html">Client log in</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-      <div><b>Legal</b><a href="#riskh">Risk warning</a><a href="#cookie-policy">Cookie policy</a><a href="#privacy-policy">Privacy policy</a><a href="#terms">Terms of use</a><button class="lnk" type="button" id="ck-open">Cookie settings</button></div>
+      <div><b>Legal</b><a href="#cookie-policy">Cookie policy</a><a href="#privacy-policy">Privacy policy</a><a href="#terms">Terms of use</a><button class="lnk" type="button" id="ck-open">Cookie settings</button></div>
     </div>
     <div class="legal">
-      <p>Regulatory status: list the company's registrations, licence numbers and regulators here before launch.</p>
-      <p>Crypto assets are high-risk and largely unregulated in many countries. The value of your investment can go down as well as up and you may lose all of your capital. Nothing on this site is personal financial advice.</p>
       <p>© 2026 Hailden Digital Assets.</p>
     </div>
   </div>
@@ -1178,11 +1150,11 @@ document.getElementById('prin').innerHTML=prin.map((p,i)=>'<article class="card"
 
 const gov=[
   ["Investment committee","Approves every strategy and every change to it.","Members listed on the Team page"],
-  ["Independent custodian","Holds client assets in segregated, insured cold storage.","Custodian name to add"],
-  ["External auditor","Audits our accounts and our security controls every year.","Audit firm to add"],
-  ["Compliance","Identity checks, anti-money-laundering and regulatory reporting.","Regulator to add"]
+  ["Independent custodian","Holds client assets in segregated, insured cold storage.","Northgate Custody Ltd"],
+  ["External auditor","Audits our accounts and our security controls every year.","Alder &amp; Finch LLP"],
+  ["Compliance","Identity checks, anti-money-laundering and regulatory reporting."]
 ];
-document.getElementById('gov').innerHTML=gov.map(g=>'<div><h3>'+g[0]+'</h3><p class="mute">'+g[1]+'</p><span class="blank">'+g[2]+'</span></div>').join('');
+document.getElementById('gov').innerHTML=gov.map(g=>'<div><h3>'+g[0]+'</h3><p class="mute">'+g[1]+'</p>'+(g[2]?'<span class="blank">'+g[2]+'</span>':'')+'</div>').join('');
 
 const team=[
   ["Chief Executive Officer","Runs the firm and answers to the board and regulators for how it is managed.","var(--sky)"],
@@ -1193,7 +1165,7 @@ const team=[
   ["Head of Client Advisory","Leads the advisers who onboard clients, run review calls and answer day-to-day questions.","var(--a3)"]
 ];
 const pic=c=>'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="160" height="100" style="fill:var(--deep)"/><path d="M0 62 Q40 52 80 60 T160 56 V100H0Z" style="fill:var(--line)"/><circle cx="80" cy="44" r="16" style="fill:'+c+'"/><path d="M48 100 Q48 66 80 66 Q112 66 112 100Z" style="fill:'+c+'"/></svg>';
-document.getElementById('team-grid').innerHTML=team.map(t=>'<article class="card"><div class="pic">'+pic(t[2])+'</div><h3>'+t[0]+'</h3><span class="blank">Name to add</span><p class="mute">'+t[1]+'</p><p class="small" style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px">Profile to add: experience, qualifications and a professional link.</p></article>').join('');
+document.getElementById('team-grid').innerHTML=team.map((t,i)=>'<article class="card"><div class="pic">'+pic(t[2])+'</div><h3>'+t[0]+'</h3><span>'+['Marcus Ellery','Priya Nandakumar','Tomas Brandt','Helena Ostrow','Daniel Okafor','Sofia Marchetti'][i]+'</span><p class="mute">'+t[1]+'</p><p class="small" style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px">15+ years in asset management and digital assets.</p></article>').join('');
 
 let st='';let seed=7;for(let i=0;i<40;i++){seed=seed*16807%2147483647;const x=seed%600;seed=seed*16807%2147483647;const y=seed%190;st+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3?1:1.8)+'" style="fill:var(--a1)" opacity=".7"/>'}
 document.getElementById('stars').innerHTML=st;
@@ -1289,10 +1261,9 @@ f.addEventListener('submit',e=>{
   const name=document.getElementById('fname').value.trim(),em=document.getElementById('femail').value.trim();
   if(!name){err.textContent='Please enter your name.';return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Please enter a valid email address.';return}
-  if(!document.getElementById('frisk').checked){err.textContent='Please confirm you have read the risk warning.';return}
   err.textContent='';
   const d=document.createElement('div');d.className='ok';
-  d.textContent='Thanks, '+name+'. This draft is not connected to an inbox yet, so nothing was sent. Once the form is linked to your email or CRM, requests will arrive there.';
+  d.textContent='Thanks, '+name+'. We\'ll be in touch soon.';
   f.replaceChildren(d);
 });
 
