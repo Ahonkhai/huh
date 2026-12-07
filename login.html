@@ -228,9 +228,9 @@ $('f-in').onsubmit=async e=>{e.preventDefault();clear(e.target);$('in-err').text
   const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
   if(SB){
     const {error}=await SB.auth.signInWithPassword({email:$('in-email').value.trim(),password:$('in-pw').value});
-    if(error){btn.disabled=false;$('in-pw').value='';return fail($('in-pw'),'Email or password is incorrect.','in-err')}
+    if(error){btn.disabled=false;$('in-pw').value='';return fail($('in-pw'),/invalid login|credentials/i.test(error.message)?'Email or password is incorrect.':'Could not sign in: '+error.message,'in-err')}
     const id=await loadRemote();btn.disabled=false;$('in-pw').value='';
-    if(!id)return fail($('in-pw'),'We could not load your account. Try again.','in-err');
+    if(!id)return fail($('in-pw'),'Signed in, but your account record was not found. Create the account again with a new email.','in-err');
     signIn(id);location.href='dashboard.html';return}
   let ok=false,acc=null,who='test';try{const em=$('in-email').value.trim().toLowerCase(),h=await sha(em+':'+$('in-pw').value);
     ok=false;acc=getAcc()[em];if(acc&&acc.h===h){ok=true;who=acc.id;try{localStorage.setItem('hailden-profile',JSON.stringify(acc.p))}catch(x){}}else acc=null;
