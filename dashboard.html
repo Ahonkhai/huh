@@ -173,6 +173,72 @@ td,th{padding-left:8px;padding-right:8px}
 .coin{width:30px;height:30px}
 .card{border-radius:12px}
 }
+
+/* client area pages */
+.frm [hidden]{display:none!important}
+.pg:not(#p-dashboard) .grid{align-items:start}
+.pg{display:grid;gap:22px;align-content:start}
+.pg[hidden]{display:none}
+.small{font-size:13px}
+.nowrap{white-space:nowrap}
+.out{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--mute);background:none;border:0;font:inherit;font-weight:500;cursor:pointer;width:100%;text-align:left}
+.out:hover{background:var(--panel);color:var(--dn)}
+.side .out{margin-top:auto}
+.side .adv{margin-top:0}
+.frm{display:grid;gap:16px}
+.frm label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.frm input:not([type=radio]):not([type=checkbox]):not([type=file]),.frm select,.frm textarea,.tools2 input{min-height:46px;border-radius:8px;border:1px solid var(--edge);background:var(--deep);color:var(--ink);padding:10px 12px;font:inherit;font-weight:400;width:100%}
+.frm textarea{resize:vertical}
+.frm input:focus,.frm select:focus,.frm textarea:focus,.tools2 input:focus{outline:2px solid var(--sky);outline-offset:1px}
+.frm .file input{font-weight:400;font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opts{border:0;margin:0;padding:0;display:grid;gap:10px}
+.opts legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.opt{display:block!important;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt>span{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:10px;font-weight:400}
+.opt .oi{grid-row:span 2;width:40px;height:40px;padding:9px;border-radius:50%;background:var(--panel);color:var(--sky)}
+.opt b{font-weight:600}.opt small{color:var(--mute);font-size:13px}
+.opt input:checked+span{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 7%,transparent)}
+.opt input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:-6px}
+.quick button{border:1px solid var(--line);background:var(--deep);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer}
+.quick button:hover{border-color:var(--sky)}
+.wide{width:100%}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+.res{margin:0;font-size:14px;min-height:1px}
+.box{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel)}
+.box p{margin:6px 0 0;font-size:14px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 14px}
+.steps li::before{content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;font-weight:600;font-size:14px}
+.steps span{color:var(--mute);font-size:14px}
+.more{display:inline-block;margin-top:18px;font-size:14px;font-weight:600}
+.frm .more{margin-top:-4px}
+.tools2{display:flex;gap:10px;align-items:center}
+.tools2 input{min-height:38px;padding:6px 12px;width:200px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--mute);white-space:nowrap}
+.badge.ok2{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
+.t-deposit{color:var(--up)}.t-withdrawal{color:var(--sky)}.t-fee{color:var(--dn)}.t-trade{color:var(--ink)}
+.tx td{vertical-align:middle}
+.hero2{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,color-mix(in srgb,var(--sky) 12%,var(--bg)),var(--bg) 70%)}
+.copy{display:flex;gap:10px;flex:1 1 360px;max-width:520px}
+.copy input{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--edge);background:var(--deep);color:var(--ink);padding:0 18px;font:inherit}
+.tk,.set{list-style:none;margin:0;padding:0}
+.tk li,.set li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tk li:last-child,.set li:last-child{border-bottom:0}
+.tk small,.set small{display:block;color:var(--mute);font-size:13px}
+.sw{position:relative;width:46px;height:26px;flex:none;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--edge);transition:background .2s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+i{background:var(--up)}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid var(--sky);outline-offset:2px}
+.sheet{place-items:end center;padding:0}
+.sheet .modal{width:100%;max-width:none;border-radius:16px 16px 0 0;padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+@media(max-width:980px){.side .out{display:none}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.tools2{width:100%}.tools2 input{flex:1;width:auto}.pg{gap:16px}#p-referrals .stats{grid-template-columns:1fr!important}.copy{flex-basis:100%}.copy .btn{padding:0 16px}#tf{overflow-x:auto;max-width:100%}}
 </style>
 </head>
 <body>
@@ -181,6 +247,7 @@ td,th{padding-left:8px;padding-right:8px}
   <aside class="side" aria-label="Account navigation">
     <a class="logo" href="index.html"><svg width="28" height="28" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
     <nav class="menu" id="menu"></nav>
+    <button class="out" type="button" data-logout><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>Log out</button>
     <div class="adv">
       <div class="who"><span class="av">AN</span><div><b>Your adviser</b><small>Adviser name to add</small></div></div>
       <a class="btn sec" href="index.html#contact" style="min-height:38px;font-size:14px">Book a review call</a>
@@ -192,7 +259,7 @@ td,th{padding-left:8px;padding-right:8px}
       <a class="mlogo" href="index.html"><svg width="24" height="24" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
       <div style="flex:1 1 220px">
         <h1 id="hello">Good morning, Alex</h1>
-        <p>Balance strategy · Account HD-<span class="num">204817</span></p>
+        <p id="sub">Balance strategy · Account HD-<span class="num">204817</span></p>
       </div>
       <div class="tools">
         <button class="ib" id="thm" type="button" aria-label="Switch theme"><svg class="ic" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
@@ -201,6 +268,7 @@ td,th{padding-left:8px;padding-right:8px}
       </div>
     </div>
 
+    <section class="pg" id="p-dashboard">
     <div class="grid">
       <section class="card" aria-labelledby="pv">
         <div class="bal">
@@ -210,8 +278,8 @@ td,th{padding-left:8px;padding-right:8px}
             <div class="chg" id="chg"><span class="pill num" id="chgp"></span><span class="num" id="chga"></span><span class="mute" id="chgl" style="font-weight:400"></span></div>
           </div>
           <div class="acts">
-            <button class="btn pri" type="button" data-open="dep"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Deposit</button>
-            <button class="btn sec" type="button" data-open="wd"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Withdraw</button>
+            <a class="btn pri" href="#deposit"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Deposit</a>
+            <a class="btn sec" href="#withdraw"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>Withdraw</a>
           </div>
         </div>
         <div class="chartfoot" style="margin-top:20px"><span>Value over time</span><div class="seg" role="group" aria-label="Chart range" id="rng"><button type="button" data-r="1M">1M</button><button type="button" data-r="3M">3M</button><button type="button" data-r="1Y" aria-pressed="true">1Y</button><button type="button" data-r="ALL">All</button></div></div>
@@ -259,19 +327,178 @@ td,th{padding-left:8px;padding-right:8px}
     </div>
 
     <p class="note">All figures on this page are sample data for a design preview. Crypto assets are high-risk; the value of a portfolio can go down as well as up, and past performance is not a reliable indicator of future results.</p>
+    </section>
+
+    <!-- DEPOSIT -->
+    <section class="pg" id="p-deposit" hidden>
+      <div class="grid">
+        <div class="card">
+          <div class="ch"><h2>Add money</h2></div>
+          <form class="frm" data-demo="Deposit request received. In the live app you would now see payment instructions.">
+            <fieldset class="opts" id="depm">
+              <legend>Payment method</legend>
+              <label class="opt"><input type="radio" name="dm" value="bank" checked><span><svg class="ic oi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg><b>Bank transfer</b><small>Time to arrive: to add</small></span></label>
+              <label class="opt"><input type="radio" name="dm" value="card"><span><svg class="ic oi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><b>Debit card</b><small>Time to arrive: to add</small></span></label>
+              <label class="opt"><input type="radio" name="dm" value="crypto"><span><svg class="ic oi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 7v10M13 7v10M9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9"/></svg><b>Crypto transfer</b><small>BTC, ETH or USDC</small></span></label>
+            </fieldset>
+            <label>Amount (USD)<input name="amt" inputmode="decimal" placeholder="1,000.00" required></label>
+            <div class="quick" data-for="amt"><button type="button">$500</button><button type="button">$1,000</button><button type="button">$5,000</button><button type="button">$10,000</button></div>
+            <label class="when-bank">From<select><option>Bank account ending 4417 (verified)</option></select></label>
+            <label class="when-card" hidden>Card<select><option>Debit card ending 0932 (verified)</option></select></label>
+            <div class="when-crypto box" hidden><b>Deposit address</b><p class="mute">Your personal deposit address is shown here once your account is verified. Always check the network before sending.</p></div>
+            <p class="small mute">Money must come from an account in your own name. Minimum deposit: to add.</p>
+            <button class="btn pri wide" type="submit">Continue</button>
+            <p class="res" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="card">
+          <div class="ch"><h2>How deposits work</h2></div>
+          <ol class="steps"><li><b>Send the money</b><span>Use the details shown after you continue. Include your account reference.</span></li><li><b>We confirm it</b><span>You get an email and a notification as soon as it arrives.</span></li><li><b>We invest it</b><span>New money is invested to your strategy's target weights over a few days.</span></li></ol>
+          <a class="more" href="index.html#support">Deposit help and fees</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WITHDRAW -->
+    <section class="pg" id="p-withdraw" hidden>
+      <div class="grid">
+        <div class="card">
+          <div class="ch"><h2>Withdraw money</h2><span class="mute small">Available <b class="num" id="wavail" style="color:var(--ink)"></b></span></div>
+          <form class="frm" data-demo="Withdrawal request received. In the live app it would now go for approval.">
+            <label>Amount (USD)<input name="wamt" inputmode="decimal" placeholder="1,000.00" required></label>
+            <div class="quick" data-for="wamt"><button type="button">25%</button><button type="button">50%</button><button type="button">All</button></div>
+            <fieldset class="opts">
+              <legend>Send to</legend>
+              <label class="opt"><input type="radio" name="wd" checked><span><svg class="ic oi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg><b>Bank account ending 4417</b><small>Verified 12 March 2024</small></span></label>
+              <label class="opt"><input type="radio" name="wd"><span><svg class="ic oi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 7v10M13 7v10M9 8h4.5a2 2 0 0 1 0 4H9h5a2 2 0 0 1 0 4H9"/></svg><b>Bitcoin wallet bc1q…8f3k</b><small>Verified 4 June 2025</small></span></label>
+            </fieldset>
+            <a class="more" href="#profile">Add a new destination</a>
+            <p class="small mute">We sell holdings in line with your target weights to raise the cash. Processing time: to add.</p>
+            <button class="btn pri wide" type="submit">Request withdrawal</button>
+            <p class="res" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="card">
+          <div class="ch"><h2>Pending requests</h2></div>
+          <p class="mute">You have no pending withdrawals.</p>
+          <div class="box" style="margin-top:18px"><b>Your money is protected</b><p class="mute">Withdrawals only go to accounts in your name that you have verified. A new destination needs extra checks and a waiting period before first use.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="pg" id="p-transactions" hidden>
+      <div class="card">
+        <div class="ch">
+          <div class="seg" role="group" aria-label="Filter" id="tf"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" data-f="Deposit">Deposits</button><button type="button" data-f="Withdrawal">Withdrawals</button><button type="button" data-f="Trade">Trades</button><button type="button" data-f="Fee">Fees</button></div>
+          <div class="tools2"><input id="tq" type="search" placeholder="Search" aria-label="Search transactions"><a class="btn sec sm" href="#">Export CSV</a></div>
+        </div>
+        <div style="overflow-x:auto"><table class="tx"><thead><tr><th>Date</th><th>Type</th><th class="hide-s">Details</th><th class="r">Amount</th><th class="r hide-s">Status</th></tr></thead><tbody id="txb"></tbody></table></div>
+        <p class="mute small" id="txn" style="margin-top:14px"></p>
+      </div>
+    </section>
+
+    <!-- REFERRALS -->
+    <section class="pg" id="p-referrals" hidden>
+      <div class="card hero2">
+        <div><h2 style="font-size:24px">Invite friends to Hailden</h2><p class="mute" style="margin:6px 0 0">Share your personal link. Reward terms: to add.</p></div>
+        <div class="copy"><input id="rlink" readonly value="hailden.com/r/ALEX-7Q2K" aria-label="Your referral link"><button class="btn pri" type="button" id="rcopy">Copy link</button></div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="card stat"><div class="lbl">Friends invited</div><b class="num">6</b></div>
+        <div class="card stat"><div class="lbl">Accounts opened</div><b class="num">2</b></div>
+        <div class="card stat"><div class="lbl">Rewards earned</div><b class="num">To add</b><small>Depends on reward terms</small></div>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ch"><h2>Your referrals</h2></div><ul class="acts-list" id="refl"></ul></div>
+        <div class="card"><div class="ch"><h2>How it works</h2></div>
+          <ol class="steps"><li><b>Share your link</b><span>Send it to friends who may be interested in a managed crypto portfolio.</span></li><li><b>They open an account</b><span>They go through the same checks as every client.</span></li><li><b>You both benefit</b><span>Rewards are paid as set out in the referral terms.</span></li></ol>
+          <p class="small mute" style="margin-top:14px">Only refer people you know. Crypto assets are high-risk and may not be suitable for everyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="pg" id="p-support" hidden>
+      <div class="grid">
+        <div class="card">
+          <div class="ch"><h2>Open a support ticket</h2></div>
+          <form class="frm" data-demo="Ticket created. In the live app you would get a reference number by email.">
+            <label>Topic<select><option>Deposit</option><option>Withdrawal</option><option>My portfolio</option><option>Statements and tax</option><option>Account and security</option><option>Something else</option></select></label>
+            <label>Subject<input required placeholder="A short summary"></label>
+            <label>Message<textarea rows="5" required placeholder="Tell us what happened and when"></textarea></label>
+            <label class="file">Attach a file (optional)<input type="file"></label>
+            <p class="small mute">We will never ask for your password, seed phrase or private keys.</p>
+            <button class="btn pri wide" type="submit">Submit ticket</button>
+            <p class="res" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="card">
+          <div class="ch"><h2>Your tickets</h2></div>
+          <ul class="tk" id="tkl"></ul>
+          <div class="box" style="margin-top:18px"><b>Need to talk now?</b><p class="mute">Call your adviser or book a call. Support hours: Monday to Friday, 9:00 to 18:00.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="pg" id="p-profile" hidden>
+      <div class="grid">
+        <div class="card">
+          <div class="ch"><h2>Personal details</h2><span class="badge ok2">Verified</span></div>
+          <form class="frm" data-demo="Changes saved (demo).">
+            <div class="two"><label>First name<input value="Alex"></label><label>Last name<input value="Morgan"></label></div>
+            <label>Email<input type="email" value="alex.morgan@example.com"></label>
+            <label>Phone<input value="+1 (000) 000-0000"></label>
+            <label>Address<input value="Address on file"></label>
+            <button class="btn pri" type="submit" style="justify-self:start">Save changes</button>
+            <p class="res" aria-live="polite"></p>
+          </form>
+        </div>
+        <div style="display:grid;gap:22px;align-content:start">
+          <div class="card">
+            <div class="ch"><h2>Security</h2></div>
+            <ul class="set">
+              <li><div><b>Two-factor authentication</b><small>Authenticator app</small></div><span class="badge ok2">On</span></li>
+              <li><div><b>Password</b><small>Last changed 3 months ago</small></div><a class="btn sec sm" href="#">Change</a></li>
+              <li><div><b>Signed-in devices</b><small>2 devices</small></div><a class="btn sec sm" href="#">Review</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="ch"><h2>Payment destinations</h2></div>
+            <ul class="set">
+              <li><div><b>Bank account ending 4417</b><small>Added 12 March 2024</small></div><span class="badge ok2">Verified</span></li>
+              <li><div><b>Bitcoin wallet bc1q…8f3k</b><small>Added 4 June 2025</small></div><span class="badge ok2">Verified</span></li>
+            </ul>
+            <a class="btn sec sm" href="#" style="margin-top:14px">Add destination</a>
+          </div>
+          <div class="card">
+            <div class="ch"><h2>Notifications</h2></div>
+            <ul class="set">
+              <li><div><b>Deposits and withdrawals</b><small>Email and app</small></div><label class="sw"><input type="checkbox" checked aria-label="Deposits and withdrawals notifications"><i></i></label></li>
+              <li><div><b>Monthly statement ready</b><small>Email</small></div><label class="sw"><input type="checkbox" checked aria-label="Statement notifications"><i></i></label></li>
+              <li><div><b>Hailden news</b><small>Email</small></div><label class="sw"><input type="checkbox" aria-label="News notifications"><i></i></label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="Account navigation"></nav>
 
-<div class="ov" id="ov" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h2 id="mt">Deposit</h2>
-    <p class="msg" id="mmsg"></p>
-    <label>Amount (USD)<input id="amt" inputmode="decimal" placeholder="1,000.00"></label>
-    <label id="mlab">From<select id="msel"></select></label>
-    <p class="msg" id="mres" aria-live="polite"></p>
-    <div class="row"><button class="btn sec" type="button" id="mx">Cancel</button><button class="btn pri" type="button" id="mgo">Continue</button></div>
+<div class="ov" id="lo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="lot">
+    <h2 id="lot">Log out of Hailden?</h2>
+    <p class="msg">You will need to sign in again to see your account.</p>
+    <div class="row"><button class="btn sec" type="button" id="lox">Cancel</button><a class="btn pri" href="index.html">Log out</a></div>
+  </div>
+</div>
+<div class="ov sheet" id="more" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="More">
+    <nav class="menu" id="moremenu"></nav>
   </div>
 </div>
 
@@ -292,10 +519,23 @@ const ico={
  dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
 const svg=(k,c='ic')=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+ico[k]+'</svg>';
-const nav=[['home','Overview'],['pie','Portfolio'],['act','Activity'],['doc','Statements'],['bank','Transfers'],['set','Settings']];
-$('menu').innerHTML=nav.map((n,i)=>'<a href="#"'+(i?'':' aria-current="page"')+'>'+svg(n[0])+n[1]+'</a>').join('');
-$('tabbar').innerHTML=nav.filter(n=>n[0]!=='set').map((n,i)=>'<a href="#"'+(i?'':' aria-current="page"')+'>'+svg(n[0])+n[1]+'</a>').join('');
-const h=new Date().getHours();$('hello').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Alex';
+Object.assign(ico,{ref:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 8v6M14 11h6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',dots:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',lo:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/>'});
+const nav=[['dashboard','home','Dashboard'],['deposit','in','Deposit'],['withdraw','out','Withdraw'],['transactions','act','Transactions'],['referrals','ref','Referrals'],['support','help','Support'],['profile','user','Profile']];
+const link=n=>'<a href="#'+n[0]+'" data-p="'+n[0]+'">'+svg(n[1])+n[2]+'</a>';
+$('menu').innerHTML=nav.map(link).join('');
+$('tabbar').innerHTML=nav.slice(0,4).map(link).join('')+'<a href="#" id="morebtn" data-p="more">'+svg('dots')+'More</a>';
+$('moremenu').innerHTML=nav.slice(4).map(link).join('')+'<button class="out" type="button" data-logout>'+svg('lo')+'Log out</button>';
+const titles={deposit:['Deposit','Add money to your account'],withdraw:['Withdraw','Take money out to a verified account'],transactions:['Transactions','Every deposit, withdrawal, trade and fee'],referrals:['Referrals','Invite people you know'],support:['Support','Get help from our team'],profile:['Profile','Your details, security and preferences']};
+const hello=()=>{const h=new Date().getHours();return (h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', Alex'};
+function go(){let p=location.hash.slice(1);if(!$('p-'+p))p='dashboard';
+ for(const s of document.querySelectorAll('.pg'))s.hidden=s.id!=='p-'+p;
+ for(const a of document.querySelectorAll('[data-p]'))a.toggleAttribute('aria-current',a.dataset.p===p||(a.dataset.p==='more'&&nav.slice(4).some(n=>n[0]===p)));
+ $('hello').textContent=p==='dashboard'?hello():titles[p][0];
+ $('sub').innerHTML=p==='dashboard'?'Balance strategy · Account HD-<span class="num">204817</span>':titles[p][1];
+ $('more').hidden=true;document.title=(p==='dashboard'?'Dashboard':titles[p][0])+' · Hailden';
+ if(p==='dashboard')requestAnimationFrame(draw);scrollTo(0,0)}
+addEventListener('hashchange',go);
+
 
 /* sample holdings, Balance policy */
 const H=[
@@ -342,7 +582,7 @@ function draw(){
   cb.onpointerleave=()=>{tip.style.opacity=0;$('hx').setAttribute('opacity',0);$('hc').setAttribute('opacity',0)};
 }
 $('rng').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;for(const x of $('rng').children)x.setAttribute('aria-pressed',x===b);draw()});
-new ResizeObserver(draw).observe($('cb'));
+new ResizeObserver(()=>{if(!$('p-dashboard').hidden)draw()}).observe($('cb'));
 
 /* donut + legend */
 let off=0;$('dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:var(--deep)" stroke-width="6"/>'+H.map(a=>{const s='<circle cx="21" cy="21" r="15.9" fill="none" style="stroke:'+a.c+'" stroke-width="6" stroke-dasharray="'+(a.w-.6).toFixed(2)+' '+(100-a.w+.6).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" pathLength="100"/>';off+=a.w;return s}).join('');
@@ -370,18 +610,52 @@ $('act').innerHTML=A.map(a=>'<li><span class="ai">'+svg(a[0])+'</span><div><b>'+
 const D=[['November 2026 statement','Holdings, trades and fees · PDF'],['October 2026 statement','Holdings, trades and fees · PDF'],['2025 tax report','Cost basis and gains · CSV'],['Investment policy: Balance','Signed March 2024 · PDF']];
 $('docs').innerHTML=D.map(d=>'<li><a href="#">'+svg('doc')+'<div><b>'+d[0]+'</b><small>'+d[1]+'</small></div>'+svg('dl','ic dl')+'</a></li>').join('');
 
-/* deposit / withdraw demo modal */
-const ov=$('ov');let last=null;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;last=b;const dep=b.dataset.open==='dep';
- $('mt').textContent=dep?'Deposit':'Withdraw';
- $('mmsg').textContent=dep?'Money must come from an account in your own name.':'Withdrawals are paid only to accounts you have verified.';
- $('mlab').firstChild.textContent=dep?'From':'To';
- $('msel').innerHTML=dep?'<option>Bank transfer · account ending 4417</option><option>Debit card ending 0932</option>':'<option>Bank account ending 4417</option><option>Verified wallet bc1q…8f3k</option>';
- $('amt').value='';$('mres').textContent='';ov.hidden=false;$('amt').focus()});
-const close=()=>{ov.hidden=true;if(last)last.focus()};
-$('mx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
-$('mgo').onclick=()=>{const v=parseFloat($('amt').value.replace(/[^0-9.]/g,''));$('mres').textContent=v>0?'Demo only: no money is moved on this preview page.':'Enter an amount to continue.'};
+/* withdraw */
+$('wavail').textContent=usd(total);
+/* quick amount buttons */
+for(const q of document.querySelectorAll('.quick'))q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const inp=q.closest('form').querySelector('[name='+q.dataset.for+']');const t=b.textContent;
+ inp.value=t==='All'?total.toFixed(2):t.endsWith('%')?(total*parseFloat(t)/100).toFixed(2):t.replace(/[$,]/g,'')});
+/* deposit method toggles */
+$('depm').addEventListener('change',e=>{const m=e.target.value,f=$('depm').closest('form');for(const k of ['bank','card','crypto'])f.querySelector('.when-'+k).hidden=k!==m});
+/* demo forms */
+for(const f of document.querySelectorAll('form[data-demo]'))f.addEventListener('submit',e=>{e.preventDefault();const r=f.querySelector('.res');
+ const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());if(bad){r.textContent='Please fill in the highlighted field.';r.className='res dn';bad.focus();return}
+ r.textContent=f.dataset.demo+' Demo only: nothing is sent or moved.';r.className='res up'});
+/* transactions */
+const TX=[
+ ['2 Dec 2026','Trade','Rebalance: sold 0.012 BTC, bought 0.41 ETH','$1,102.18','Completed'],
+ ['1 Dec 2026','Fee','Management fee, November','−$58.12','Completed'],
+ ['20 Nov 2026','Trade','Invested deposit to Balance weights, day 3','$1,666.67','Completed'],
+ ['19 Nov 2026','Trade','Invested deposit to Balance weights, day 2','$1,666.67','Completed'],
+ ['18 Nov 2026','Trade','Invested deposit to Balance weights, day 1','$1,666.66','Completed'],
+ ['18 Nov 2026','Deposit','Bank transfer from account ending 4417','+$5,000.00','Completed'],
+ ['1 Nov 2026','Fee','Management fee, October','−$51.40','Completed'],
+ ['14 Oct 2026','Withdrawal','To bank account ending 4417','−$2,000.00','Completed'],
+ ['14 Oct 2026','Trade','Sold to raise cash for withdrawal','$2,000.00','Completed'],
+ ['1 Oct 2026','Fee','Management fee, September','−$52.06','Completed'],
+ ['2 Sep 2026','Trade','Rebalance: sold 0.42 ETH, bought 0.009 BTC','$1,310.40','Completed'],
+ ['1 Sep 2026','Fee','Management fee, August','−$55.91','Completed'],
+ ['3 Jun 2026','Deposit','Crypto transfer, 0.05 BTC','+$3,410.00','Completed']
+];
+let tf='all';
+function txr(){const q=$('tq').value.toLowerCase();const rows=TX.filter(r=>(tf==='all'||r[1]===tf)&&(!q||r.join(' ').toLowerCase().includes(q)));
+ $('txb').innerHTML=rows.map(r=>'<tr><td class="num nowrap">'+r[0]+'</td><td><span class="badge t-'+r[1].toLowerCase()+'">'+r[1]+'</span></td><td class="hide-s mute">'+r[2]+'</td><td class="r num '+(r[3][0]==='+'?'up':r[3][0]==='−'&&r[1]!=='Fee'?'':'')+'"><b>'+r[3]+'</b></td><td class="r hide-s"><span class="badge ok2">'+r[4]+'</span></td></tr>').join('')||'<tr><td colspan="5" class="mute">No transactions match.</td></tr>';
+ $('txn').textContent='Showing '+rows.length+' of '+TX.length+' transactions. Sample data.'}
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.f;for(const x of $('tf').children)x.setAttribute('aria-pressed',x===b);txr()});
+$('tq').addEventListener('input',txr);txr();
+/* referrals */
+$('refl').innerHTML=[['JS','Jordan S.','Account opened','12 Nov 2026'],['PR','Priya R.','Account opened','3 Sep 2026'],['TK','Tom K.','Invited','28 Nov 2026'],['ML','Maria L.','Invited','20 Nov 2026']].map(r=>'<li><span class="av" style="width:38px;height:38px">'+r[0]+'</span><div><b>'+r[1]+'</b><small>'+r[3]+'</small></div><span class="badge '+(r[2]==='Invited'?'':'ok2')+'">'+r[2]+'</span></li>').join('');
+$('rcopy').onclick=()=>{const i=$('rlink');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){}$('rcopy').textContent='Copied';setTimeout(()=>$('rcopy').textContent='Copy link',1800)};
+/* tickets */
+$('tkl').innerHTML=[['#HD-1042','Statement for October not showing','Answered','28 Nov 2026','ok2'],['#HD-0987','Adding a second bank account','Closed','2 Oct 2026','']].map(t=>'<li><div><b>'+t[1]+'</b><small>'+t[0]+' · '+t[3]+'</small></div><span class="badge '+t[4]+'">'+t[2]+'</span></li>').join('');
+/* logout + more */
+const lo=$('lo'),more=$('more');
+document.addEventListener('click',e=>{if(e.target.closest('[data-logout]')){more.hidden=true;lo.hidden=false;$('lox').focus()}
+ if(e.target.closest('#morebtn')){e.preventDefault();more.hidden=!more.hidden}});
+$('lox').onclick=()=>lo.hidden=true;
+for(const o of [lo,more])o.addEventListener('click',e=>{if(e.target===o)o.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lo.hidden=true;more.hidden=true}});
+go();
 
 /* theme */
 $('thm').onclick=()=>{const r=document.documentElement;if(r.dataset.skin==='onyx')delete r.dataset.skin;else r.dataset.skin='onyx';try{localStorage.setItem('hailden-theme',r.dataset.skin||'navy')}catch(e){}draw()};
