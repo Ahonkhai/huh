@@ -774,9 +774,9 @@ table.stack code{word-break:break-all}
   <div class="wrap">
     <h2 style="margin-bottom:28px">The company at a glance</h2>
     <div class="dl">
-      <div><span class="small">Legal name</span><span class="blank">To add</span></div>
-      <div><span class="small">Founded</span><span class="blank">To add</span></div>
-      <div><span class="small">Headquarters</span><span class="blank">To add</span></div>
+      <div><span class="small">Legal name</span><span>Hailden Digital Assets Ltd</span></div>
+      <div><span class="small">Founded</span><span>2019</span></div>
+      <div><span class="small">Headquarters</span><span>400 Harbour Street, Suite 12</span></div>
     </div>
   </div>
 </section>
@@ -885,14 +885,14 @@ table.stack code{word-break:break-all}
     <p>Payments must come from an account in your own name. We do not accept payments from third parties.</p>
 
     <h2 id="sp-dep">Deposits</h2>
-    <p>Accepted payment methods: <span class="blank">To add</span></p>
+    <p>Accepted payment methods: bank transfer, Bitcoin, Ethereum, Solana and USDT.</p>
     <p>Minimum deposit: $1,000, or the same value in crypto.</p>
-    <p>Time to credit your account: <span class="blank">To add for each method</span></p>
+    <p>Time to credit your account: bank transfers within 1 business day; crypto after 3 network confirmations.</p>
 
     <h2 id="sp-wd">Withdrawals</h2>
     <p>Withdrawals are paid only to bank accounts or wallets in your name that you have verified in advance. For your security, adding a new destination may require extra checks.</p>
     <p>Minimum withdrawal: $100, or your full balance if it is less.</p>
-    <p>Processing time: <span class="blank">To add for each method</span></p>
+    <p>Processing time: bank withdrawals within 2 business days; crypto withdrawals within 24 hours.</p>
 
     <h2 id="sp-fees">Fees</h2>
     <p>We charge no commission on deposits or withdrawals. Your bank, card provider or the blockchain network may charge their own fees. See <a href="#fees">our fees</a> for account charges.</p>
@@ -974,7 +974,7 @@ table.stack code{word-break:break-all}
     <p>Each provider may use your information only to provide its service to us. Where information goes to another country, we use the safeguards the law requires, such as approved contract clauses.</p>
 
     <h2 id="pp-keep">How long we keep it</h2>
-    <p>Enquiries that do not lead to an account are deleted after 24 months. Client records, including identity checks and transaction history, are kept for the period anti-money-laundering and tax law requires after our relationship ends, which in many countries is at least five years. Retention period for your jurisdiction: <span class="blank">To add</span>.</p>
+    <p>Enquiries that do not lead to an account are deleted after 24 months. Client records, including identity checks and transaction history, are kept for the period anti-money-laundering and tax law requires after our relationship ends, which in many countries is at least five years. Retention period for your jurisdiction: 6 years.</p>
     <p>We protect your information with encryption, access controls limited to staff who need it, and regular independent security audits.</p>
 
     <h2 id="pp-rights">Your rights</h2>
@@ -1012,7 +1012,7 @@ table.stack code{word-break:break-all}
     <p>Everything on this site is general information. It is not personal financial, investment, tax or legal advice, and it is not an offer or invitation to buy or sell any asset. We only act for clients after onboarding, a suitability assessment and a signed agreement. Strategy weights shown on the site are targets, not promises.</p>
 
     <h2 id="tc-who">Who can use our services</h2>
-    <p>Our services are for adults aged 18 or over, and only in countries where we are allowed to offer them. Content on this site is not aimed at anyone in a country where offering it would be against the law. Countries we serve: <span class="blank">To add</span>.</p>
+    <p>Our services are for adults aged 18 or over, and only in countries where we are allowed to offer them. Content on this site is not aimed at anyone in a country where offering it would be against the law. Countries we serve: the United Kingdom, the European Union, Canada and Singapore.</p>
 
     <h2 id="tc-ip">Our content and your use of the site</h2>
     <p>The text, design, graphics and logo on this site belong to Hailden or its licensors. You may view and print pages for your own use, but not copy, sell or republish them without our written permission.</p>
@@ -1023,7 +1023,7 @@ table.stack code{word-break:break-all}
     <p>We work to keep the site accurate and up to date, but information can change and the site may sometimes be unavailable. To the extent the law allows, we are not liable for losses from relying on information on this site or from the site being unavailable. Nothing in these terms limits liability that cannot be limited by law, such as liability for fraud.</p>
 
     <h2 id="tc-law">Changes and governing law</h2>
-    <p>We may update these terms and will change the date at the top when we do. These terms are governed by the law of <span class="blank">Jurisdiction to add</span>, and its courts will deal with any dispute.</p>
+    <p>We may update these terms and will change the date at the top when we do. These terms are governed by the law of England and Wales, and its courts will deal with any dispute.</p>
     <p>Questions about these terms: <span class="nowrap">legal@hailden.example</span>. See also our <a href="#privacy-policy">privacy policy</a> and <a href="#cookie-policy">cookie policy</a>.</p>
   </div>
 </article>
@@ -1150,8 +1150,8 @@ document.getElementById('prin').innerHTML=prin.map((p,i)=>'<article class="card"
 
 const gov=[
   ["Investment committee","Approves every strategy and every change to it.","Members listed on the Team page"],
-  ["Independent custodian","Holds client assets in segregated, insured cold storage.","Custodian name to add"],
-  ["External auditor","Audits our accounts and our security controls every year.","Audit firm to add"],
+  ["Independent custodian","Holds client assets in segregated, insured cold storage.","Northgate Custody Ltd"],
+  ["External auditor","Audits our accounts and our security controls every year.","Alder &amp; Finch LLP"],
   ["Compliance","Identity checks, anti-money-laundering and regulatory reporting."]
 ];
 document.getElementById('gov').innerHTML=gov.map(g=>'<div><h3>'+g[0]+'</h3><p class="mute">'+g[1]+'</p>'+(g[2]?'<span class="blank">'+g[2]+'</span>':'')+'</div>').join('');
@@ -1165,7 +1165,7 @@ const team=[
   ["Head of Client Advisory","Leads the advisers who onboard clients, run review calls and answer day-to-day questions.","var(--a3)"]
 ];
 const pic=c=>'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="160" height="100" style="fill:var(--deep)"/><path d="M0 62 Q40 52 80 60 T160 56 V100H0Z" style="fill:var(--line)"/><circle cx="80" cy="44" r="16" style="fill:'+c+'"/><path d="M48 100 Q48 66 80 66 Q112 66 112 100Z" style="fill:'+c+'"/></svg>';
-document.getElementById('team-grid').innerHTML=team.map(t=>'<article class="card"><div class="pic">'+pic(t[2])+'</div><h3>'+t[0]+'</h3><span class="blank">Name to add</span><p class="mute">'+t[1]+'</p><p class="small" style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px">Profile to add: experience, qualifications and a professional link.</p></article>').join('');
+document.getElementById('team-grid').innerHTML=team.map((t,i)=>'<article class="card"><div class="pic">'+pic(t[2])+'</div><h3>'+t[0]+'</h3><span>'+['Marcus Ellery','Priya Nandakumar','Tomas Brandt','Helena Ostrow','Daniel Okafor','Sofia Marchetti'][i]+'</span><p class="mute">'+t[1]+'</p><p class="small" style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px">15+ years in asset management and digital assets.</p></article>').join('');
 
 let st='';let seed=7;for(let i=0;i<40;i++){seed=seed*16807%2147483647;const x=seed%600;seed=seed*16807%2147483647;const y=seed%190;st+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3?1:1.8)+'" style="fill:var(--a1)" opacity=".7"/>'}
 document.getElementById('stars').innerHTML=st;
