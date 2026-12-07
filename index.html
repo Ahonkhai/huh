@@ -219,6 +219,8 @@ footer{background:var(--deep);border-top:1px solid var(--line)}
 .mkt tbody tr:hover{background:color-mix(in srgb,var(--sky) 6%,transparent)}
 .coin{display:flex;align-items:center;gap:12px}
 .coin .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#071a2e;flex:none}
+img.ic{object-fit:contain;background:transparent}
+.tick .it img{width:18px;height:18px;border-radius:50%}
 .coin small{display:block;color:var(--mute);font-size:13px}
 .spark{width:120px;height:36px;display:block;margin-left:auto}
 .mfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:14px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -1056,12 +1058,18 @@ f.addEventListener('submit',e=>{
     return '<svg class="spark" viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+d+'" fill="none" stroke="'+(a[a.length-1]>=a[0]?'#7ee0b0':'#ff5c8a')+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'};
   rows.innerHTML=IDS.map(()=>'<tr><td><span class="skel" style="width:140px"></span></td><td class="n"><span class="skel"></span></td><td class="n"><span class="skel" style="width:60px"></span></td><td class="n hide-m"><span class="skel" style="width:110px"></span></td><td class="n hide-s"><span class="skel"></span></td></tr>').join('');
   let last={},timer=0,fails=0;
+  const okImg=u=>typeof u==='string'&&/^https:\/\/([a-z0-9-]+\.)*coingecko\.com\/[^"'<>\s]+$/i.test(u);
+  const sym=c=>String(c.symbol||'').toUpperCase();
+  const badge=c=>'<span class="ic" style="background:'+(tint[c.id]||'#8fd3ff')+'">'+esc(sym(c).slice(0,3))+'</span>';
+  const logo=(c,sz)=>okImg(c.image)?'<img class="ic" src="'+esc(c.image)+'" alt="" width="'+sz+'" height="'+sz+'" referrerpolicy="no-referrer" data-id="'+esc(c.id)+'">':(sz>20?badge(c):'');
+  const fallback=(root,data)=>{for(const im of root.querySelectorAll('img[data-id]'))im.addEventListener('error',()=>{const c=data.find(x=>x.id===im.dataset.id);if(!c)return;if(im.closest('.tick'))im.remove();else im.outerHTML=badge(c)},{once:true})};
   const render=data=>{
     rows.innerHTML=data.map(c=>{const prev=last[c.id],fl=prev==null||prev===c.current_price?'':c.current_price>prev?' fl-up':' fl-dn';
-      return '<tr class="'+fl+'"><td><span class="coin"><span class="ic" style="background:'+(tint[c.id]||'#8fd3ff')+'">'+esc(String(c.symbol||'').toUpperCase().slice(0,3))+'</span><span>'+esc(c.name)+'<small>'+esc(String(c.symbol||'').toUpperCase())+'</small></span></span></td><td class="n">'+usd(c.current_price)+'</td><td class="n">'+pct(c.price_change_percentage_24h)+'</td><td class="n hide-m">'+spark(c.sparkline_in_7d&&c.sparkline_in_7d.price)+'</td><td class="n hide-s">'+cap(c.market_cap)+'</td></tr>'}).join('');
+      return '<tr class="'+fl+'"><td><span class="coin">'+logo(c,34)+'<span>'+esc(c.name)+'<small>'+esc(String(c.symbol||'').toUpperCase())+'</small></span></span></td><td class="n">'+usd(c.current_price)+'</td><td class="n">'+pct(c.price_change_percentage_24h)+'</td><td class="n hide-m">'+spark(c.sparkline_in_7d&&c.sparkline_in_7d.price)+'</td><td class="n hide-s">'+cap(c.market_cap)+'</td></tr>'}).join('');
     for(const c of data)last[c.id]=c.current_price;
-    const items=data.map(c=>'<span class="it"><b>'+esc(String(c.symbol||'').toUpperCase())+'</b>'+usd(c.current_price)+' '+pct(c.price_change_percentage_24h)+'</span>').join('');
+    const items=data.map(c=>'<span class="it">'+logo(c,18)+'<b>'+esc(String(c.symbol||'').toUpperCase())+'</b>'+usd(c.current_price)+' '+pct(c.price_change_percentage_24h)+'</span>').join('');
     tick.innerHTML='<div class="rail">'+items+items+'</div>';
+    fallback(rows,data);fallback(tick,data);
     live.classList.remove('off');
     stat.textContent='Live · updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   };
