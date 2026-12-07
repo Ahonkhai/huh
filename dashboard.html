@@ -917,13 +917,13 @@ wUpdate();
    Leave a value as '' to show "not configured yet" for that option.
    In the live app, addresses come per client from your custody provider. */
 const DEPOSIT_ADDRESSES={
-  BTC:'SAMPLE-ONLY-NOT-A-REAL-BTC-ADDRESS',
-  ETH:'SAMPLE-ONLY-NOT-A-REAL-ETH-ADDRESS',
-  SOL:'SAMPLE-ONLY-NOT-A-REAL-SOL-ADDRESS',
+  BTC:'bc1qu7ffey507z55m4q3hzwda5vjcnk5vqnlkz4uru',
+  ETH:'0xc9376c2E238b91D72760f726370BC17FC570E096',
+  SOL:'9nnnLu4AiLctu5tzRN7mEaJkpQBYjERdk49vMu18CXoP',
   USDT:{
-    ERC20:'SAMPLE-ONLY-NOT-A-REAL-USDT-ERC20-ADDRESS',
-    TRC20:'SAMPLE-ONLY-NOT-A-REAL-USDT-TRC20-ADDRESS',
-    SPL:'SAMPLE-ONLY-NOT-A-REAL-USDT-SPL-ADDRESS'
+    ERC20:'0xc9376c2E238b91D72760f726370BC17FC570E096',
+    TRC20:'TKad2h4V848HWCuCuSeH2YhhHH7HVPehuW',
+    SPL:''   /* USDT on Solana: not set yet */
   }
 };
 const depositAddress=(coin,net)=>{const a=DEPOSIT_ADDRESSES[coin];return typeof a==='object'?a[net]||'':a||''};
