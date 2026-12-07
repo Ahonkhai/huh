@@ -1199,7 +1199,7 @@ const team=[
   ["Head of Client Advisory","Leads the advisers who onboard clients, run review calls and answer day-to-day questions.","var(--a3)"]
 ];
 const pic=c=>'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="160" height="100" style="fill:var(--deep)"/><path d="M0 62 Q40 52 80 60 T160 56 V100H0Z" style="fill:var(--line)"/><circle cx="80" cy="44" r="16" style="fill:'+c+'"/><path d="M48 100 Q48 66 80 66 Q112 66 112 100Z" style="fill:'+c+'"/></svg>';
-document.getElementById('team-grid').innerHTML=team.map((t,i)=>'<article class="card"><div class="pic">'+pic(t[2])+'</div><h3>'+t[0]+'</h3><span>'+['Marcus Ellery','Priya Nandakumar','Tomas Brandt','Helena Ostrow','Daniel Okafor','Sofia Marchetti'][i]+'</span><p class="mute">'+t[1]+'</p><p class="small" style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px">15+ years in asset management and digital assets.</p></article>').join('');
+document.getElementById('team-grid').innerHTML=team.map((t,i)=>'<article class="card"><div class="pic">'+pic(t[2])+'</div><h3>'+t[0]+'</h3><span>'+['Marcus Ellery','Lena Fischer','Tomas Brandt','Helena Ostrow','Daniel Lindqvist','Sofia Marchetti'][i]+'</span><p class="mute">'+t[1]+'</p><p class="small" style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px">15+ years in asset management and digital assets.</p></article>').join('');
 
 let st='';let seed=7;for(let i=0;i<40;i++){seed=seed*16807%2147483647;const x=seed%600;seed=seed*16807%2147483647;const y=seed%190;st+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3?1:1.8)+'" style="fill:var(--a1)" opacity=".7"/>'}
 document.getElementById('stars').innerHTML=st;
