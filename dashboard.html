@@ -120,6 +120,12 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding
 .wbar span{width:70px;height:6px;border-radius:3px;background:var(--deep);position:relative;overflow:hidden}
 .wbar span i{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
 
+.promo{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--sky);border-radius:14px;background:var(--panel);color:var(--ink)}
+.promo b{color:var(--sky);font-size:20px;white-space:nowrap}
+.promo span{flex:1;min-width:0;font-size:14px;line-height:1.35}
+.promo small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.promo .btn{flex:none;text-decoration:none}
+@media(max-width:600px){.promo{flex-wrap:wrap}.promo .btn{width:100%;text-align:center}}
 /* activity */
 .acts-list{list-style:none;margin:0;padding:0}
 .acts-list li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -327,6 +333,7 @@ td,th{padding-left:8px;padding-right:8px}
   </aside>
 
   <main class="main">
+    <div class="promo"><b>100% bonus</b><span>Get a 100% bonus on your first deposit.<small>First deposit only. Terms apply.</small></span><a class="btn" href="#deposit">Deposit now</a></div>
     <div class="top">
       <a class="mlogo" href="index.html"><svg width="24" height="24" viewBox="62 48 156 150" aria-hidden="true" style="stroke:var(--ink)"><path d="M76 150L126 100L146 122L205 63M180 63H205V88M90 182L122 150M132 184L162 154" fill="none" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>Hailden</a>
       <div style="flex:1 1 220px">
