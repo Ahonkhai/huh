@@ -306,6 +306,7 @@ td,th{padding-left:8px;padding-right:8px}
 .tk,.set{list-style:none;margin:0;padding:0}
 .tk li,.set li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tk li:last-child,.set li:last-child{border-bottom:0}
+.wrow:hover{background:var(--line)}
 .tk small,.set small{display:block;color:var(--mute);font-size:13px}
 .sw{position:relative;width:46px;height:26px;flex:none;cursor:pointer}
 .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -487,8 +488,8 @@ td,th{padding-left:8px;padding-right:8px}
           </form>
         </div>
         <div class="card">
-          <div class="ch"><h2>Pending requests</h2></div>
-          <ul class="tk" id="wpend"><li class="mute" id="wnone">You have no pending withdrawals.</li></ul>
+          <div class="ch"><h2>Your withdrawals</h2></div>
+          <ul class="tk" id="wpend"><li class="mute" id="wnone">You have no withdrawals yet.</li></ul>
           <div class="box" style="margin-top:18px"><b>Your money is protected</b><p class="mute">Withdrawals only go to accounts and wallets in your name. The first withdrawal to a new wallet address is confirmed by email before it is sent.</p></div>
         </div>
       </div>
@@ -963,10 +964,15 @@ $('wcok').onclick=()=>{const i=wLast,cr=i.m==='crypto',d=new Date().toLocaleDate
   const dest=cr?i.addr.slice(0,6)+'…'+i.addr.slice(-4):i.to;
   $('wcdone').textContent='We are processing your withdrawal of '+usd(i.amt)+'. You will receive '+i.rec+(cr?' at '+dest+' on '+i.net:' in your '+i.to.toLowerCase())+'. We will email you when it is sent.';
   $('wc1').hidden=true;$('wc2').hidden=false;$('wcclose').focus();
-  const n=$('wnone');if(n)n.remove();
-  $('wpend').insertAdjacentHTML('afterbegin','<li><div><b>'+usd(i.amt)+(cr?' · '+i.rec:'')+'</b><small>'+(cr?i.net+' to '+dest:i.to)+' · '+d+'</small></div><span class="badge">Processing</span></li>');
-  TX.unshift([d,'Withdrawal',(cr?i.c+' to '+dest:'To '+i.to.toLowerCase()),'−'+usd(i.amt),'Processing']);txr();
+  TX.unshift([d,'Withdrawal',(cr?i.c+' to '+dest:'To '+i.to.toLowerCase()),'−'+usd(i.amt),'Processing']);txr();renderW();
   wf.reset();wUpdate()};
+function renderW(){const ws=TX.filter(r=>r[1]==='Withdrawal');
+  $('wpend').innerHTML=ws.length?ws.map((r,k)=>'<li class="wrow" tabindex="0" role="link" data-k="'+k+'" style="cursor:pointer"><div><b>'+r[3].replace('−','')+'</b><small>'+r[2]+' · '+r[0]+'</small></div><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></li>').join(''):'<li class="mute" id="wnone">You have no withdrawals yet.</li>';
+  window._ws=ws}
+function openW(li){const r=window._ws[li.dataset.k];if(!r)return;tf='Withdrawal';for(const x of $('tf').children)x.setAttribute('aria-pressed',x.dataset.f===tf);$('tq').value=r[0];txr();location.hash='transactions'}
+$('wpend').addEventListener('click',e=>{const li=e.target.closest('.wrow');if(li)openW(li)});
+$('wpend').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('.wrow');if(li){e.preventDefault();openW(li)}}});
+renderW();
 wUpdate();
 /* ===== DEPOSIT ADDRESSES: edit these ===================================
    Replace each value with the real address for that coin or network.
