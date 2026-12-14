@@ -759,7 +759,7 @@ $('avail').textContent=usd(total);
 
 const MULT={'1D':1,'1M':2,'3M':1.5,'1Y':1.2,'ALL':1},BOOST=1.15;
 let liveTotal=total,range='1Y',animNext=true,lastW=0;
-const WITHDRAWN=5695.79+1350; /* master account withdrawals listed in transactions */
+const WITHDRAWN=5696.53+1349.17; /* master account withdrawals listed in transactions */
 const adj=ZERO?0:(total-hist[0])*(BOOST-1)-WITHDRAWN;
 
 function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent=dep?'+'+((v/dep-1)*100).toFixed(1)+'% on money deposited':'No deposits yet'}
@@ -812,10 +812,10 @@ $('hold').innerHTML=H.map((a,i)=>'<tr data-i="'+i+'"><td><div class="asset"><spa
 
 /* activity */
 const A=[
- ['out','Withdrawal','To wallet TT7GP7…hk2z','3 Dec 2026','−$1,350.00','dn'],
+ ['out','Withdrawal','To wallet TT7GP7…hk2z','3 Dec 2026','−$1,349.17','dn'],
  ['swap','Rebalanced to policy','Sold 0.012 BTC, bought 0.41 ETH','2 Dec 2026','$1,102.18',''],
  ['fee','Management fee','November 2026','1 Dec 2026','−$58.12','dn'],
- ['out','Withdrawal','USDT to TT7GP7…hk2z','29 Nov 2026','−$5,695.79','dn'],
+ ['out','Withdrawal','USDT to TT7GP7…hk2z','29 Nov 2026','−$5,696.53','dn'],
  ['in','Deposit','Bank transfer ending 4417','18 Nov 2026','+$5,000.00','up'],
  ['swap','Invested deposit','Bought to Balance weights over 3 days','18–20 Nov 2026','$5,000.00',''],
  ['fee','Management fee','October 2026','1 Nov 2026','−$51.40','dn']
@@ -839,10 +839,10 @@ for(const f of document.querySelectorAll('form[data-msg]'))f.addEventListener('s
  r.textContent=f.dataset.msg;r.className='res up'});
 /* transactions */
 const TX=[
- ['3 Dec 2026','Withdrawal','To wallet TT7GP7…hk2z','−$1,350.00','Completed',{when:'3 Dec 2026, 16:35:27 UTC',coin:'$1,349.17 sent',to:'TT7GP7zUqdxJWmdzCxGwkbTimytsWwhk2z',mono:1,net:'TRON (TRC20)',fee:'0.3721 TRX',hash:'0969402678da689c797242bf4ba3599671d7fc3dbfe31d1b54385966e7305933',url:'https://tronscan.org/#/transaction/0969402678da689c797242bf4ba3599671d7fc3dbfe31d1b54385966e7305933'}],
+ ['3 Dec 2026','Withdrawal','To wallet TT7GP7…hk2z','−$1,349.17','Completed',{when:'3 Dec 2026, 16:35:27 UTC',to:'TT7GP7zUqdxJWmdzCxGwkbTimytsWwhk2z',mono:1,net:'TRON (TRC20)',fee:'0.3721 TRX',hash:'0969402678da689c797242bf4ba3599671d7fc3dbfe31d1b54385966e7305933',url:'https://tronscan.org/#/transaction/0969402678da689c797242bf4ba3599671d7fc3dbfe31d1b54385966e7305933'}],
  ['2 Dec 2026','Trade','Rebalance: sold 0.012 BTC, bought 0.41 ETH','$1,102.18','Completed'],
  ['1 Dec 2026','Fee','Management fee, November','−$58.12','Completed'],
- ['29 Nov 2026','Withdrawal','USDT to TT7GP7…hk2z','−$5,695.79','Completed',{when:'29 Nov 2026, 14:00:15 UTC',coin:'−5,700 USDT · $5,696.53 sent',to:'TT7GP7zUqdxJWmdzCxGwkbTimytsWwhk2z',mono:1,net:'TRON (TRC20)',fee:'13.0285 TRX · $3.88',hash:'5ea64b4de3b18324fc026f812149af3e94fee9aff9423f4da505b57109039298',url:'https://tronscan.org/#/transaction/5ea64b4de3b18324fc026f812149af3e94fee9aff9423f4da505b57109039298'}],
+ ['29 Nov 2026','Withdrawal','USDT to TT7GP7…hk2z','−$5,696.53','Completed',{when:'29 Nov 2026, 14:00:15 UTC',coin:'−5,700 USDT',to:'TT7GP7zUqdxJWmdzCxGwkbTimytsWwhk2z',mono:1,net:'TRON (TRC20)',fee:'13.0285 TRX · $3.88',hash:'5ea64b4de3b18324fc026f812149af3e94fee9aff9423f4da505b57109039298',url:'https://tronscan.org/#/transaction/5ea64b4de3b18324fc026f812149af3e94fee9aff9423f4da505b57109039298'}],
  ['20 Nov 2026','Trade','Invested deposit to Balance weights, day 3','$1,666.67','Completed'],
  ['19 Nov 2026','Trade','Invested deposit to Balance weights, day 2','$1,666.67','Completed'],
  ['18 Nov 2026','Trade','Invested deposit to Balance weights, day 1','$1,666.66','Completed'],
