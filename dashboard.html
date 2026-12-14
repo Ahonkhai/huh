@@ -306,6 +306,7 @@ td,th{padding-left:8px;padding-right:8px}
 .tk,.set{list-style:none;margin:0;padding:0}
 .tk li,.set li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tk li:last-child,.set li:last-child{border-bottom:0}
+.wrow:hover{background:var(--line)}
 .tk small,.set small{display:block;color:var(--mute);font-size:13px}
 .sw{position:relative;width:46px;height:26px;flex:none;cursor:pointer}
 .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -487,8 +488,8 @@ td,th{padding-left:8px;padding-right:8px}
           </form>
         </div>
         <div class="card">
-          <div class="ch"><h2>Pending requests</h2></div>
-          <ul class="tk" id="wpend"><li class="mute" id="wnone">You have no pending withdrawals.</li></ul>
+          <div class="ch"><h2>Your withdrawals</h2></div>
+          <ul class="tk" id="wpend"><li class="mute" id="wnone">You have no withdrawals yet.</li></ul>
           <div class="box" style="margin-top:18px"><b>Your money is protected</b><p class="mute">Withdrawals only go to accounts and wallets in your name. The first withdrawal to a new wallet address is confirmed by email before it is sent.</p></div>
         </div>
       </div>
@@ -636,6 +637,15 @@ td,th{padding-left:8px;padding-right:8px}
       <p class="msg" id="wcdone"></p>
       <div class="row"><a class="btn sec" href="#transactions" id="wctx">View transactions</a><button class="btn pri" type="button" id="wcclose">Done</button></div>
     </div>
+  </div>
+</div>
+<div class="ov" id="wdet" hidden>
+  <div class="modal dm" role="dialog" aria-modal="true" aria-labelledby="wdt">
+    <div class="dh"><span class="lbl">Withdrawal</span><button class="ib" type="button" id="wdx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h2 id="wdt" class="num"></h2>
+    <p class="msg" id="wdsub"></p>
+    <dl class="cf" id="wdl"></dl>
+    <div class="row"><a class="btn sec" href="#transactions" id="wdtx">View in transactions</a><button class="btn pri" type="button" id="wdok">Done</button></div>
   </div>
 </div>
 <div class="ov" id="daily" hidden>
@@ -805,7 +815,7 @@ const A=[
  ['out','Withdrawal','To bank account ending 4417','3 Dec 2026','−$1,350.00','dn'],
  ['swap','Rebalanced to policy','Sold 0.012 BTC, bought 0.41 ETH','2 Dec 2026','$1,102.18',''],
  ['fee','Management fee','November 2026','1 Dec 2026','−$58.12','dn'],
- ['out','Withdrawal','To bank account ending 4417','29 Nov 2026','−$5,695.79','dn'],
+ ['out','Withdrawal','USDT to TT7GP7…hk2z','29 Nov 2026','−$5,695.79','dn'],
  ['in','Deposit','Bank transfer ending 4417','18 Nov 2026','+$5,000.00','up'],
  ['swap','Invested deposit','Bought to Balance weights over 3 days','18–20 Nov 2026','$5,000.00',''],
  ['fee','Management fee','October 2026','1 Nov 2026','−$51.40','dn']
@@ -829,10 +839,10 @@ for(const f of document.querySelectorAll('form[data-msg]'))f.addEventListener('s
  r.textContent=f.dataset.msg;r.className='res up'});
 /* transactions */
 const TX=[
- ['3 Dec 2026','Withdrawal','To bank account ending 4417, 16:35 UTC','−$1,350.00','Completed'],
+ ['3 Dec 2026','Withdrawal','To bank account ending 4417','−$1,350.00','Completed',{when:'3 Dec 2026, 16:35:27 UTC',to:'Bank account ending 4417'}],
  ['2 Dec 2026','Trade','Rebalance: sold 0.012 BTC, bought 0.41 ETH','$1,102.18','Completed'],
  ['1 Dec 2026','Fee','Management fee, November','−$58.12','Completed'],
- ['29 Nov 2026','Withdrawal','To bank account ending 4417, 16:00','−$5,695.79','Completed'],
+ ['29 Nov 2026','Withdrawal','USDT to TT7GP7…hk2z','−$5,695.79','Completed',{when:'29 Nov 2026, 16:00',coin:'−5,700 USDT',to:'TT7GP7zUqdxJWmdzCxGwkbTimytsWwhk2z',mono:1,net:'TRON (TRC20)',fee:'13.02 TRX · $3.88',hash:'5ea64b4de3b18324fc…f4da505b57109039298'}],
  ['20 Nov 2026','Trade','Invested deposit to Balance weights, day 3','$1,666.67','Completed'],
  ['19 Nov 2026','Trade','Invested deposit to Balance weights, day 2','$1,666.67','Completed'],
  ['18 Nov 2026','Trade','Invested deposit to Balance weights, day 1','$1,666.66','Completed'],
@@ -963,10 +973,24 @@ $('wcok').onclick=()=>{const i=wLast,cr=i.m==='crypto',d=new Date().toLocaleDate
   const dest=cr?i.addr.slice(0,6)+'…'+i.addr.slice(-4):i.to;
   $('wcdone').textContent='We are processing your withdrawal of '+usd(i.amt)+'. You will receive '+i.rec+(cr?' at '+dest+' on '+i.net:' in your '+i.to.toLowerCase())+'. We will email you when it is sent.';
   $('wc1').hidden=true;$('wc2').hidden=false;$('wcclose').focus();
-  const n=$('wnone');if(n)n.remove();
-  $('wpend').insertAdjacentHTML('afterbegin','<li><div><b>'+usd(i.amt)+(cr?' · '+i.rec:'')+'</b><small>'+(cr?i.net+' to '+dest:i.to)+' · '+d+'</small></div><span class="badge">Processing</span></li>');
-  TX.unshift([d,'Withdrawal',(cr?i.c+' to '+dest:'To '+i.to.toLowerCase()),'−'+usd(i.amt),'Processing']);txr();
+  TX.unshift([d,'Withdrawal',(cr?i.c+' to '+dest:'To '+i.to.toLowerCase()),'−'+usd(i.amt),'Processing',{when:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),coin:cr?i.rec:'',to:cr?i.addr:i.to,mono:cr,net:cr?i.net:'',fee:usd(i.fee),hash:'Pending'}]);txr();renderW();
   wf.reset();wUpdate()};
+function renderW(){const ws=TX.filter(r=>r[1]==='Withdrawal');
+  $('wpend').innerHTML=ws.length?ws.map((r,k)=>'<li class="wrow" tabindex="0" role="link" data-k="'+k+'" style="cursor:pointer"><div><b>'+r[3].replace('−','')+'</b><small>'+r[2]+' · '+r[0]+'</small></div><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></li>').join(''):'<li class="mute" id="wnone">You have no withdrawals yet.</li>';
+  window._ws=ws}
+const wdClose=()=>{$('wdet').hidden=true};
+function openW(li){const r=window._ws[li.dataset.k];if(!r)return;const d=r[5]||{},NA='Not available';
+  $('wdt').textContent=r[3];$('wdsub').textContent=(d.coin?d.coin+' · ':'')+'Sent on '+(d.when||r[0]);
+  const rows=[['Status',r[4]],[d.mono?'Recipient address':'Recipient',d.to||r[2],d.mono],['Network',d.net||NA],['Network fee',d.fee||NA],['Transaction ID',d.hash||NA,!!d.hash&&d.hash!=='Pending'],['Date',d.when||r[0]]];
+  $('wdl').innerHTML=rows.map(x=>'<div><dt>'+x[0]+'</dt><dd'+(x[2]?' class="mono"':'')+'>'+x[1]+'</dd></div>').join('');
+  tf='Withdrawal';for(const x of $('tf').children)x.setAttribute('aria-pressed',x.dataset.f===tf);$('tq').value=r[0];txr();
+  $('wdet').hidden=false;$('wdok').focus()}
+$('wdx').onclick=wdClose;$('wdok').onclick=wdClose;$('wdtx').addEventListener('click',wdClose);
+$('wdet').addEventListener('click',e=>{if(e.target===$('wdet'))wdClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')wdClose()});
+$('wpend').addEventListener('click',e=>{const li=e.target.closest('.wrow');if(li)openW(li)});
+$('wpend').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('.wrow');if(li){e.preventDefault();openW(li)}}});
+renderW();
 wUpdate();
 /* ===== DEPOSIT ADDRESSES: edit these ===================================
    Replace each value with the real address for that coin or network.
