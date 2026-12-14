@@ -749,7 +749,8 @@ $('avail').textContent=usd(total);
 
 const MULT={'1D':1,'1M':2,'3M':1.5,'1Y':1.2,'ALL':1},BOOST=1.15;
 let liveTotal=total,range='1Y',animNext=true,lastW=0;
-const adj=ZERO?0:(total-hist[0])*(BOOST-1);
+const WITHDRAWN=5695.79+1350; /* master account withdrawals listed in transactions */
+const adj=ZERO?0:(total-hist[0])*(BOOST-1)-WITHDRAWN;
 
 function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent=dep?'+'+((v/dep-1)*100).toFixed(1)+'% on money deposited':'No deposits yet'}
 function draw(){
@@ -801,8 +802,10 @@ $('hold').innerHTML=H.map((a,i)=>'<tr data-i="'+i+'"><td><div class="asset"><spa
 
 /* activity */
 const A=[
+ ['out','Withdrawal','To bank account ending 4417','3 Dec 2026','−$1,350.00','dn'],
  ['swap','Rebalanced to policy','Sold 0.012 BTC, bought 0.41 ETH','2 Dec 2026','$1,102.18',''],
  ['fee','Management fee','November 2026','1 Dec 2026','−$58.12','dn'],
+ ['out','Withdrawal','To bank account ending 4417','29 Nov 2026','−$5,695.79','dn'],
  ['in','Deposit','Bank transfer ending 4417','18 Nov 2026','+$5,000.00','up'],
  ['swap','Invested deposit','Bought to Balance weights over 3 days','18–20 Nov 2026','$5,000.00',''],
  ['fee','Management fee','October 2026','1 Nov 2026','−$51.40','dn']
