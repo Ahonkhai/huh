@@ -749,7 +749,8 @@ $('avail').textContent=usd(total);
 
 const MULT={'1D':1,'1M':2,'3M':1.5,'1Y':1.2,'ALL':1},BOOST=1.15;
 let liveTotal=total,range='1Y',animNext=true,lastW=0;
-const adj=ZERO?0:(total-hist[0])*(BOOST-1);
+const WITHDRAWN=5695.79+1350; /* master account withdrawals listed in transactions */
+const adj=ZERO?0:(total-hist[0])*(BOOST-1)-WITHDRAWN;
 
 function showBal(base){const v=base+adj;$('bal').textContent=usd(v);$('avail').textContent=usd(v);$('gain').textContent='+'+usd(v-dep);$('gainp').textContent=dep?'+'+((v/dep-1)*100).toFixed(1)+'% on money deposited':'No deposits yet'}
 function draw(){
