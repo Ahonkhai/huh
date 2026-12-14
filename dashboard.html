@@ -858,7 +858,7 @@ const TX=[
 if(ZERO)TX.length=0;
 let tf='all';
 function txr(){const q=$('tq').value.toLowerCase();const rows=TX.filter(r=>(tf==='all'||r[1]===tf)&&(!q||r.join(' ').toLowerCase().includes(q)));
- $('txb').innerHTML=rows.map(r=>'<tr><td class="num nowrap">'+r[0]+'</td><td><span class="badge t-'+r[1].toLowerCase()+'">'+r[1]+'</span></td><td class="hide-s mute">'+r[2]+'</td><td class="r num '+(r[3][0]==='+'?'up':r[3][0]==='−'&&r[1]!=='Fee'?'':'')+'"><b>'+r[3]+'</b></td><td class="r hide-s"><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></td></tr>').join('')||'<tr><td colspan="5" class="mute">No transactions match.</td></tr>';
+ $('txb').innerHTML=rows.map(r=>'<tr'+(r[1]==='Withdrawal'?' class="wrow" tabindex="0" role="button" data-i="'+TX.indexOf(r)+'" style="cursor:pointer"':'')+'><td class="num nowrap">'+r[0]+'</td><td><span class="badge t-'+r[1].toLowerCase()+'">'+r[1]+'</span></td><td class="hide-s mute">'+r[2]+'</td><td class="r num '+(r[3][0]==='+'?'up':r[3][0]==='−'&&r[1]!=='Fee'?'':'')+'"><b>'+r[3]+'</b></td><td class="r hide-s"><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></td></tr>').join('')||'<tr><td colspan="5" class="mute">No transactions match.</td></tr>';
  $('txn').textContent='Showing '+rows.length+' of '+TX.length+' transactions.'}
 $('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.f;for(const x of $('tf').children)x.setAttribute('aria-pressed',x===b);txr()});
 $('tq').addEventListener('input',txr);txr();
@@ -979,12 +979,14 @@ function renderW(){const ws=TX.filter(r=>r[1]==='Withdrawal');
   $('wpend').innerHTML=ws.length?ws.map((r,k)=>'<li class="wrow" tabindex="0" role="link" data-k="'+k+'" style="cursor:pointer"><div><b>'+r[3].replace('−','')+'</b><small>'+r[2]+' · '+r[0]+'</small></div><span class="badge '+(r[4]==='Completed'?'ok2':'')+'">'+r[4]+'</span></li>').join(''):'<li class="mute" id="wnone">You have no withdrawals yet.</li>';
   window._ws=ws}
 const wdClose=()=>{$('wdet').hidden=true};
-function openW(li){const r=window._ws[li.dataset.k];if(!r)return;const d=r[5]||{},NA='Not available';
+function showW(r){const d=r[5]||{},NA='Not available';
   $('wdt').textContent=r[3];$('wdsub').textContent=(d.coin?d.coin+' · ':'')+'Sent on '+(d.when||r[0]);
   const rows=[['Status',r[4]],[d.mono?'Recipient address':'Recipient',d.to||r[2],d.mono],['Network',d.net||NA],['Network fee',d.fee||NA],['Transaction ID',d.url?'<a href="'+d.url+'" target="_blank" rel="noopener">'+d.hash+'</a>':(d.hash||NA),!!d.hash&&d.hash!=='Pending'],['Date',d.when||r[0]]];
   $('wdl').innerHTML=rows.map(x=>'<div><dt>'+x[0]+'</dt><dd'+(x[2]?' class="mono"':'')+'>'+x[1]+'</dd></div>').join('');
-  tf='Withdrawal';for(const x of $('tf').children)x.setAttribute('aria-pressed',x.dataset.f===tf);$('tq').value=r[0];txr();
   $('wdet').hidden=false;$('wdok').focus()}
+function openW(li){const r=window._ws[li.dataset.k];if(!r)return;tf='Withdrawal';for(const x of $('tf').children)x.setAttribute('aria-pressed',x.dataset.f===tf);$('tq').value=r[0];txr();showW(r)}
+$('txb').addEventListener('click',e=>{const tr=e.target.closest('.wrow');if(tr)showW(TX[tr.dataset.i])});
+$('txb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('.wrow');if(tr){e.preventDefault();showW(TX[tr.dataset.i])}}});
 $('wdx').onclick=wdClose;$('wdok').onclick=wdClose;$('wdtx').addEventListener('click',wdClose);
 $('wdet').addEventListener('click',e=>{if(e.target===$('wdet'))wdClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape')wdClose()});
